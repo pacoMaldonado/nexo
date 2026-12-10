@@ -269,10 +269,10 @@
     <string name="board_done">OK</string>
     <string name="board_share_title">Partager le tableau</string>
     <string name="board_link_help">Les personnes disposant de ce lien voient le tableau et y dessinent en direct, depuis n\'importe quel navigateur. La session est chiffrée de bout en bout.</string>
-    <string name="board_clip_label">Tableau en direct Folio</string>
+    <string name="board_clip_label">Tableau en direct Nexo</string>
     <string name="board_copied">Copié</string>
     <string name="board_copy_link">Copier le lien</string>
-    <string name="board_join_message">Rejoignez mon tableau Folio : %1$s</string>
+    <string name="board_join_message">Rejoignez mon tableau Nexo : %1$s</string>
     <string name="board_send_live_link">Envoyer le lien en direct</string>
     <string name="board_send_link">Envoyer le lien…</string>
     <string name="board_stop_session">Arrêter la session…</string>

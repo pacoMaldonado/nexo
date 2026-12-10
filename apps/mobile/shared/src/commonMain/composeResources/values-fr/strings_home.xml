@@ -173,7 +173,7 @@
     <string name="home_edit_folder">Modifier le dossier</string>
     <string name="home_export_pdf">PDF · toutes les pages</string>
     <string name="home_export_png">PNG · page actuelle</string>
-    <string name="home_export_folio">Sauvegarde Folio (.folio) · modifiable</string>
+    <string name="home_export_folio">Sauvegarde Nexo (.folio) · modifiable</string>
     <string name="home_rename_notebook">Renommer le carnet</string>
     <string name="home_notebook_name">Nom du carnet</string>
 
@@ -238,7 +238,7 @@
     </plurals>
     <string name="home_delete_permanently_title">Supprimer définitivement ?</string>
     <string name="home_delete_folder_forever">Le dossier « %1$s » est supprimé. Ses carnets et livres restent dans votre bibliothèque, hors dossier.</string>
-    <string name="home_delete_book_forever">« %1$s » et ses surlignages, notes et position de lecture sont supprimés de Folio. Le fichier d'origine que vous avez importé n'est pas modifié.</string>
+    <string name="home_delete_book_forever">« %1$s » et ses surlignages, notes et position de lecture sont supprimés de Nexo. Le fichier d'origine que vous avez importé n'est pas modifié.</string>
     <string name="home_delete_note_forever">« %1$s » et toutes ses pages sont supprimés de cet appareil. Cette action est irréversible.</string>
     <string name="home_empty_trash_title">Vider la corbeille ?</string>
     <plurals name="home_empty_trash_text">
@@ -381,7 +381,7 @@
     <string name="prefs_usage_title">Partager les statistiques d'utilisation et les rapports de plantage</string>
     <string name="prefs_usage_detail">Statistiques d'utilisation anonymes et rapports de plantage via Google Analytics et Crashlytics. Jamais le contenu, les titres ou les noms de vos notes et livres.</string>
     <string name="prefs_trash_title">Corbeille</string>
-    <string name="prefs_trash_detail">Les éléments supprimés restent dans la corbeille pendant cette durée, puis sont effacés au démarrage de Folio.</string>
+    <string name="prefs_trash_detail">Les éléments supprimés restent dans la corbeille pendant cette durée, puis sont effacés au démarrage de Nexo.</string>
     <string name="prefs_ink_search_title">Rechercher dans l’écriture manuscrite</string>
     <string name="prefs_ink_search_detail">Trouvez des mots dans les pages manuscrites. Lues sur cet appareil ; télécharge une fois votre langue d’écriture</string>
     <plurals name="prefs_retention_days">
@@ -421,10 +421,10 @@
     <string name="about_made_at_allient">Créé chez Allient</string>
     <string name="about_privacy_title">Vos notes restent sur cet appareil</string>
     <string name="about_privacy_body">Pas de compte ni de synchronisation cloud. Les carnets, dossiers et notes de lecture sont stockés dans l'espace privé de l'application : activez les sauvegardes intelligentes ou exportez un fichier .folio avant de désinstaller l'application ou d'effacer ses données.</string>
-    <string name="about_privacy_internet">Folio utilise Internet uniquement pour les tableaux en direct, le téléchargement du modèle d'écriture manuscrite, les polices des documents dans certaines langues, les mises à jour Google Play et les statistiques d'utilisation anonymes, que vous pouvez désactiver dans les préférences.</string>
+    <string name="about_privacy_internet">Nexo utilise Internet uniquement pour les tableaux en direct, le téléchargement du modèle d'écriture manuscrite, les polices des documents dans certaines langues, les mises à jour Google Play et les statistiques d'utilisation anonymes, que vous pouvez désactiver dans les préférences.</string>
     <string name="about_links">Liens</string>
     <string name="about_link_docs">Documentation et plus d'infos</string>
-    <string name="about_link_star">Vous aimez Folio ? Ajoutez une étoile sur GitHub</string>
+    <string name="about_link_star">Basé sur allient/folio, le projet d’origine</string>
     <string name="about_link_issues">Signaler un problème</string>
     <string name="about_link_issues_detail">Ouvrir un ticket sur GitHub</string>
     <string name="about_link_privacy">Politique de confidentialité</string>
@@ -438,7 +438,7 @@
     <string name="about_lib_zstd">Compression des sauvegardes</string>
     <string name="about_lib_lucide">Icônes (ISC)</string>
     <string name="about_lib_geist">Police de l'interface (SIL OFL)</string>
-    <string name="about_footer">Folio est open source sous licence Apache 2.0. Créé par Allient.</string>
+    <string name="about_footer">Nexo est un projet de Maldolabs basé sur allient/folio d’Allient, sous licence Apache 2.0.</string>
 
     <!-- Paramètres de sauvegarde -->
     <string name="backup_settings_title">Paramètres de sauvegarde</string>
@@ -447,7 +447,7 @@
     <string name="backup_smart_title">Sauvegardes intelligentes</string>
     <string name="backup_on_status">Activée : sauvegarde après les modifications</string>
     <string name="backup_choose_to_start">Choisissez un dossier pour commencer</string>
-    <string name="backup_on_detail">Votre première sauvegarde démarre après le choix du dossier. Pendant les longues sessions, Folio sauvegarde aussi environ toutes les 15 minutes, et vérifie toutes les quelques heures au cas où quelque chose aurait été oublié. Android peut retarder les tâches en arrière-plan.</string>
+    <string name="backup_on_detail">Votre première sauvegarde démarre après le choix du dossier. Pendant les longues sessions, Nexo sauvegarde aussi environ toutes les 15 minutes, et vérifie toutes les quelques heures au cas où quelque chose aurait été oublié. Android peut retarder les tâches en arrière-plan.</string>
     <string name="backup_off_detail">Activez les sauvegardes pour choisir un dossier. Annuler le choix du dossier laisse les sauvegardes désactivées.</string>
     <string name="backup_files_kept">Les fichiers de sauvegarde existants sont conservés quand la sauvegarde est désactivée.</string>
     <string name="backup_folder">Dossier de sauvegarde</string>

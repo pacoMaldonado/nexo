@@ -155,7 +155,7 @@
     <string name="home_edit_folder">编辑文件夹</string>
     <string name="home_export_pdf">PDF · 所有页面</string>
     <string name="home_export_png">PNG · 当前页面</string>
-    <string name="home_export_folio">Folio 备份（.folio）· 可编辑</string>
+    <string name="home_export_folio">Nexo 备份（.folio）· 可编辑</string>
     <string name="home_rename_notebook">重命名笔记本</string>
     <string name="home_notebook_name">笔记本名称</string>
 
@@ -208,7 +208,7 @@
     </plurals>
     <string name="home_delete_permanently_title">永久删除？</string>
     <string name="home_delete_folder_forever">文件夹“%1$s”将被移除。其中的笔记本和书籍会留在资料库中，不再属于任何文件夹。</string>
-    <string name="home_delete_book_forever">“%1$s”及其高亮、笔记和阅读位置将从 Folio 中移除。你导入的原文件不会被更改。</string>
+    <string name="home_delete_book_forever">“%1$s”及其高亮、笔记和阅读位置将从 Nexo 中移除。你导入的原文件不会被更改。</string>
     <string name="home_delete_note_forever">“%1$s”及其所有页面将从本设备中移除。此操作无法撤销。</string>
     <string name="home_empty_trash_title">清空回收站？</string>
     <plurals name="home_empty_trash_text">
@@ -349,7 +349,7 @@
     <string name="prefs_usage_title">分享使用统计和崩溃报告</string>
     <string name="prefs_usage_detail">通过 Google Analytics 和 Crashlytics 发送匿名使用统计和崩溃报告。绝不包含笔记和书籍的内容、标题或名称。</string>
     <string name="prefs_trash_title">回收站</string>
-    <string name="prefs_trash_detail">已删除的项目会在回收站中保留这么长时间，之后在 Folio 启动时删除。</string>
+    <string name="prefs_trash_detail">已删除的项目会在回收站中保留这么长时间，之后在 Nexo 启动时删除。</string>
     <string name="prefs_ink_search_title">搜索手写内容</string>
     <string name="prefs_ink_search_detail">在手写页面中查找文字。在本设备上识别；首次需下载手写语言</string>
     <plurals name="prefs_retention_days">
@@ -387,10 +387,10 @@
     <string name="about_made_at_allient">由 Allient 出品</string>
     <string name="about_privacy_title">你的笔记只保存在本设备上</string>
     <string name="about_privacy_body">没有账号，也没有云同步。笔记本、文件夹和阅读笔记保存在应用的私有存储空间中，因此在卸载应用或清除应用数据之前，请开启智能备份或导出 .folio 文件。</string>
-    <string name="about_privacy_internet">Folio 仅在使用实时白板、下载手写识别模型、下载某些语言文档所需的字体、Google Play 更新和发送匿名使用统计时才会联网，你可以在偏好设置中关闭使用统计。</string>
+    <string name="about_privacy_internet">Nexo 仅在使用实时白板、下载手写识别模型、下载某些语言文档所需的字体、Google Play 更新和发送匿名使用统计时才会联网，你可以在偏好设置中关闭使用统计。</string>
     <string name="about_links">链接</string>
     <string name="about_link_docs">文档和更多信息</string>
-    <string name="about_link_star">喜欢 Folio？在 GitHub 上为它加星</string>
+    <string name="about_link_star">基于原始项目 allient/folio</string>
     <string name="about_link_issues">报告问题</string>
     <string name="about_link_issues_detail">在 GitHub 上提交问题</string>
     <string name="about_link_privacy">隐私政策</string>
@@ -404,7 +404,7 @@
     <string name="about_lib_zstd">备份压缩</string>
     <string name="about_lib_lucide">图标（ISC）</string>
     <string name="about_lib_geist">界面字体（SIL OFL）</string>
-    <string name="about_footer">Folio 基于 Apache License 2.0 开源。由 Allient 出品。</string>
+    <string name="about_footer">Nexo 是 Maldolabs 的项目，基于 Allient 的 allient/folio，采用 Apache License 2.0 许可。</string>
 
     <!-- Backup settings -->
     <string name="backup_settings_title">备份设置</string>
@@ -413,7 +413,7 @@
     <string name="backup_smart_title">智能备份</string>
     <string name="backup_on_status">已开启：更改后自动备份</string>
     <string name="backup_choose_to_start">选择一个文件夹以开始</string>
-    <string name="backup_on_detail">选择文件夹后将开始首次备份。长时间使用时，Folio 还会大约每 15 分钟备份一次，并每隔几小时检查一次是否有遗漏。Android 可能会延迟后台任务。</string>
+    <string name="backup_on_detail">选择文件夹后将开始首次备份。长时间使用时，Nexo 还会大约每 15 分钟备份一次，并每隔几小时检查一次是否有遗漏。Android 可能会延迟后台任务。</string>
     <string name="backup_off_detail">开启备份以选择文件夹。取消选择文件夹将保持备份关闭。</string>
     <string name="backup_files_kept">关闭备份后，现有的备份文件仍会保留。</string>
     <string name="backup_folder">备份文件夹</string>

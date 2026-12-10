@@ -33,7 +33,7 @@ internal fun HomeSidebar(folders: List<NoteFolder>, current: String, trashCount:
     Column(modifier.background(HomeSidebarBackground).padding(horizontal = 12.dp).testTag("home-sidebar")) {
         Row(Modifier.padding(start = 12.dp, top = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             com.allient.folio.FolioSymbol(Modifier.size(width = 25.dp, height = 28.dp))
-            Text("Folio", Modifier.padding(start = 10.dp), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, letterSpacing = (-.3).sp)
+            Text("Nexo", Modifier.padding(start = 10.dp), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, letterSpacing = (-.3).sp)
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             SidebarItem(Symbol.Notes, stringResource(Res.string.sidebar_notes), current == "home", { onSelect("home") }, tag = "notes")

@@ -6,7 +6,7 @@
     <string name="backup_label_selected_folder">Pasta selecionada</string>
     <!-- Smart backups -->
     <string name="error_backup_failed">Não foi possível criar o backup. Verifique a pasta e o armazenamento disponível.</string>
-    <string name="error_backup_low_space">Não há espaço livre suficiente para um backup: são necessários cerca de %1$s e há %2$s livres. Libere espaço; o Folio tentará novamente após sua próxima alteração. Os backups existentes foram mantidos.</string>
+    <string name="error_backup_low_space">Não há espaço livre suficiente para um backup: são necessários cerca de %1$s e há %2$s livres. Libere espaço; o Nexo tentará novamente após sua próxima alteração. Os backups existentes foram mantidos.</string>
     <string name="error_backup_folder_access">O acesso à pasta não está mais disponível. Escolha a pasta de backup novamente.</string>
     <string name="error_backup_verify">A cópia salva não corresponde ao arquivo. Os backups anteriores foram mantidos.</string>
     <string name="error_backup_memory">Não há memória suficiente para o backup. Feche outros apps e tente de novo.</string>
@@ -15,7 +15,7 @@
     <string name="error_backup_documents_folder">Não foi possível concluir o backup. Escolha uma pasta em Documentos neste dispositivo.</string>
     <string name="error_backup_open">Não foi possível abrir o backup.</string>
     <string name="error_backup_folder_not_local">Escolha uma pasta neste dispositivo.</string>
-    <string name="error_backup_folder_read_only">O Folio não pode gravar nesta pasta. Escolha outra pasta.</string>
+    <string name="error_backup_folder_read_only">O Nexo não pode gravar nesta pasta. Escolha outra pasta.</string>
     <string name="error_backup_folder_open">Não foi possível abrir esta pasta. Escolha outra pasta.</string>
     <string name="error_backup_folder_unusable">Não foi possível usar esta pasta. Escolha outra.</string>
     <!-- Backups and imports -->
@@ -26,10 +26,10 @@
     <string name="error_backup_attachment_too_large">Um anexo ultrapassa o limite de 128 MiB dos backups.</string>
     <string name="error_backup_attachment_too_large_named">Um anexo ultrapassa o limite de 128 MiB dos backups: %1$s</string>
     <string name="error_backup_too_large">O backup ultrapassa o limite de 2 GiB.</string>
-    <string name="error_backup_unsupported">Esta versão do Folio não é compatível com o formato deste backup.</string>
-    <string name="error_backup_not_library">Este não é um backup de biblioteca do Folio compatível.</string>
+    <string name="error_backup_unsupported">Esta versão do Nexo não é compatível com o formato deste backup.</string>
+    <string name="error_backup_not_library">Este não é um backup de biblioteca do Nexo compatível.</string>
     <string name="error_backup_is_library">Este é um backup da biblioteca inteira, então não pode ser importado como um único caderno.</string>
-    <string name="error_backup_damaged">Este backup está danificado ou não é um backup válido do Folio.</string>
+    <string name="error_backup_damaged">Este backup está danificado ou não é um backup válido do Nexo.</string>
     <string name="error_image_unsupported">Não é possível abrir este formato de imagem.</string>
     <string name="error_pdf_page_count">Importe um PDF de %1$d a %2$d páginas.</string>
     <string name="error_pdf_too_many_pages">Este PDF tem %1$d páginas, e um caderno comporta até %2$d. Para lê-lo, importe-o como livro.</string>
@@ -47,7 +47,7 @@
     <string name="error_import_document">Não foi possível importar o documento selecionado.</string>
     <string name="error_import_file">Não foi possível importar este arquivo.</string>
     <string name="error_insert_file">Não foi possível inserir este arquivo.</string>
-    <string name="error_library_restore">Não foi possível restaurar o backup da biblioteca do Folio.</string>
+    <string name="error_library_restore">Não foi possível restaurar o backup da biblioteca do Nexo.</string>
     <string name="error_import_load_blocked">Não foi possível carregar os cadernos existentes. O documento selecionado não foi importado.</string>
     <string name="error_import_destination_missing">O caderno ou a página de destino não existe mais.</string>
     <string name="error_import_layer">Escolha uma camada visível e desbloqueada antes de inserir uma imagem.</string>

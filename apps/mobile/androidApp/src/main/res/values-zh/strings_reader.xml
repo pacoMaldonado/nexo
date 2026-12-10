@@ -263,10 +263,10 @@
     <string name="board_done">完成</string>
     <string name="board_share_title">分享白板</string>
     <string name="board_link_help">拥有此链接的人可以在任何浏览器中查看白板并实时在上面绘图。会话采用端到端加密。</string>
-    <string name="board_clip_label">Folio 实时白板</string>
+    <string name="board_clip_label">Nexo 实时白板</string>
     <string name="board_copied">已复制</string>
     <string name="board_copy_link">复制链接</string>
-    <string name="board_join_message">加入我的 Folio 白板：%1$s</string>
+    <string name="board_join_message">加入我的 Nexo 白板：%1$s</string>
     <string name="board_send_live_link">发送实时链接</string>
     <string name="board_send_link">发送链接…</string>
     <string name="board_stop_session">结束会话…</string>

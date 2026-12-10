@@ -2,7 +2,7 @@
 <resources>
     <!-- Asked before a Word or PowerPoint import downloads fonts the phone lacks. %1$s: list of writing systems. -->
     <string name="font_download_title">下载字体？</string>
-    <string name="font_download_message">此文档使用了%1$s。Folio 可以从 Google Fonts 下载免费的 Noto 字体，让文字正确显示。只会发送字体名称，绝不会发送你的文档。</string>
+    <string name="font_download_message">此文档使用了%1$s。Nexo 可以从 Google Fonts 下载免费的 Noto 字体，让文字正确显示。只会发送字体名称，绝不会发送你的文档。</string>
     <string name="font_download_accept">下载</string>
     <string name="font_download_decline">不下载直接导入</string>
     <!-- Writing system names, listed in font_download_message. -->

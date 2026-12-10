@@ -7,7 +7,7 @@
     <string name="backup_label_selected_folder">Dossier sélectionné</string>
     <!-- Sauvegardes intelligentes -->
     <string name="error_backup_failed">Impossible de créer la sauvegarde. Vérifiez le dossier et l\'espace disponible.</string>
-    <string name="error_backup_low_space">Espace libre insuffisant pour une sauvegarde : environ %1$s nécessaires, %2$s disponibles. Libérez de l\'espace ; Folio réessaiera après votre prochaine modification. Les sauvegardes existantes ont été conservées.</string>
+    <string name="error_backup_low_space">Espace libre insuffisant pour une sauvegarde : environ %1$s nécessaires, %2$s disponibles. Libérez de l\'espace ; Nexo réessaiera après votre prochaine modification. Les sauvegardes existantes ont été conservées.</string>
     <string name="error_backup_folder_access">L\'accès au dossier n\'est plus disponible. Choisissez à nouveau le dossier de sauvegarde.</string>
     <string name="error_backup_verify">La copie de sauvegarde ne correspond pas à l\'archive. Les sauvegardes précédentes ont été conservées.</string>
     <string name="error_backup_memory">Mémoire insuffisante pour la sauvegarde. Fermez d\'autres applications et réessayez.</string>
@@ -16,7 +16,7 @@
     <string name="error_backup_documents_folder">Impossible de terminer la sauvegarde. Choisissez un dossier dans Documents sur cet appareil.</string>
     <string name="error_backup_open">Impossible d\'ouvrir la sauvegarde.</string>
     <string name="error_backup_folder_not_local">Choisissez un dossier sur cet appareil.</string>
-    <string name="error_backup_folder_read_only">Folio ne peut pas écrire dans ce dossier. Choisissez-en un autre.</string>
+    <string name="error_backup_folder_read_only">Nexo ne peut pas écrire dans ce dossier. Choisissez-en un autre.</string>
     <string name="error_backup_folder_open">Impossible d\'ouvrir ce dossier. Choisissez-en un autre.</string>
     <string name="error_backup_folder_unusable">Impossible d\'utiliser ce dossier. Choisissez-en un autre.</string>
     <!-- Sauvegardes et importations -->
@@ -27,10 +27,10 @@
     <string name="error_backup_attachment_too_large">Une pièce jointe dépasse la limite de sauvegarde de 128 Mio.</string>
     <string name="error_backup_attachment_too_large_named">Une pièce jointe dépasse la limite de sauvegarde de 128 Mio : %1$s</string>
     <string name="error_backup_too_large">La sauvegarde dépasse la limite de 2 Gio.</string>
-    <string name="error_backup_unsupported">Ce format de sauvegarde n\'est pas pris en charge par cette version de Folio.</string>
-    <string name="error_backup_not_library">Ce n\'est pas une sauvegarde de bibliothèque Folio prise en charge.</string>
+    <string name="error_backup_unsupported">Ce format de sauvegarde n\'est pas pris en charge par cette version de Nexo.</string>
+    <string name="error_backup_not_library">Ce n\'est pas une sauvegarde de bibliothèque Nexo prise en charge.</string>
     <string name="error_backup_is_library">Il s\'agit d\'une sauvegarde de toute la bibliothèque : elle ne peut pas être importée comme un seul carnet.</string>
-    <string name="error_backup_damaged">Cette sauvegarde est endommagée ou n\'est pas une sauvegarde Folio valide.</string>
+    <string name="error_backup_damaged">Cette sauvegarde est endommagée ou n\'est pas une sauvegarde Nexo valide.</string>
     <string name="error_image_unsupported">Impossible d\'ouvrir ce format d\'image.</string>
     <string name="error_pdf_page_count">Importez un PDF de %1$d à %2$d pages.</string>
     <string name="error_pdf_too_many_pages">Ce PDF compte %1$d pages, et un carnet en contient au plus %2$d. Pour le lire, importez-le plutôt comme livre.</string>
@@ -48,7 +48,7 @@
     <string name="error_import_document">Impossible d\'importer le document sélectionné.</string>
     <string name="error_import_file">Impossible d\'importer ce fichier.</string>
     <string name="error_insert_file">Impossible d\'insérer ce fichier.</string>
-    <string name="error_library_restore">Impossible de restaurer la sauvegarde de la bibliothèque Folio.</string>
+    <string name="error_library_restore">Impossible de restaurer la sauvegarde de la bibliothèque Nexo.</string>
     <string name="error_import_load_blocked">Impossible de charger les carnets existants. Le document sélectionné n\'a pas été importé.</string>
     <string name="error_import_destination_missing">Le carnet ou la page de destination n\'existe plus.</string>
     <string name="error_import_layer">Choisissez un calque visible et déverrouillé avant d\'insérer une image.</string>

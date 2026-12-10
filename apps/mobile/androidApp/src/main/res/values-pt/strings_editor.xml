@@ -198,7 +198,7 @@
     <string name="editor_add_link">Adicionar link</string>
     <string name="editor_save_pdf">Salvar PDF</string>
     <string name="editor_save_png">Salvar PNG</string>
-    <string name="editor_save_backup">Salvar backup do Folio (.folio)</string>
+    <string name="editor_save_backup">Salvar backup do Nexo (.folio)</string>
     <string name="editor_save_backup_detail">Caderno editável com a mídia local</string>
     <string name="editor_share_pdf">Compartilhar PDF</string>
     <string name="editor_share_current_page">Compartilhar a página atual</string>
@@ -343,7 +343,7 @@
     </plurals>
     <string name="pen_detected_finger_writing_off">Caneta detectada: seus dedos e a palma da mão não escrevem mais, servem para rolar e dar zoom. Você pode reativar «Escrever com o dedo» em Gestos.</string>
     <string name="pen_test_title">Teste dos botões da caneta</string>
-    <string name="pen_test_help">Aperte cada botão da caneta com ela perto da tela, tocando nela e longe dela. Abaixo aparece tudo o que chega ao Folio.</string>
+    <string name="pen_test_help">Aperte cada botão da caneta com ela perto da tela, tocando nela e longe dela. Abaixo aparece tudo o que chega ao Nexo.</string>
     <string name="pen_test_now">Agora: %1$s · botões: %2$s</string>
     <string name="pen_buttons_title">Botões da caneta</string>
     <string name="pen_button_primary_click">Botão principal (clique)</string>
@@ -378,7 +378,7 @@
     <string name="editor_font_remove">Remover %1$s</string>
     <string name="editor_font_not_font">Esse arquivo não é uma fonte TrueType ou OpenType.</string>
     <string name="editor_font_too_large">A fonte tem mais de %1$d MB.</string>
-    <string name="editor_font_unreadable">O Folio não conseguiu ler esse arquivo. Tente novamente.</string>
+    <string name="editor_font_unreadable">O Nexo não conseguiu ler esse arquivo. Tente novamente.</string>
     <string name="editor_beautify">Embelezar escrita</string>
     <string name="editor_beautify_short">Embelezar</string>
     <string name="editor_beautify_size">Tamanho do texto</string>

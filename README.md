@@ -1,3 +1,13 @@
+# Nexo
+
+Nexo is a Maldolabs fork of [allient/folio](https://github.com/allient/folio) by [Allient](https://allient.io),
+licensed under the [Apache License 2.0](LICENSE). It adapts the app to Huawei tablets (HarmonyOS, M-Pencil) and
+adds its own features. Application ID: `com.maldolabs.nexo`.
+
+The rest of this file is the original project's README, kept for reference.
+
+---
+
 <a href="https://allient.io"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/made-at-allient-dark.svg"><img src=".github/assets/made-at-allient.svg" alt="Made at Allient" align="right"></picture></a>
 
 <p align="center">

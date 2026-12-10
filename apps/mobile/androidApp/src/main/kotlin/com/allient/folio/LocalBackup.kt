@@ -187,9 +187,9 @@ internal fun deleteBackup(folder: BackupFolder, store: LocalBackupStore, id: Str
 internal data class BackupVersion(val id: String, val name: String, val createdAt: Long, val size: Long, val partial: Boolean = false)
 
 internal object BackupNames {
-    private val pattern = Regex("""^(Folio|Knotes)-Backup-(\d{8}-\d{6})(?:-(\d{3}))?\.(?:folio|knotes)(\.partial)?$""")
+    private val pattern = Regex("""^(Nexo|Folio|Knotes)-Backup-(\d{8}-\d{6})(?:-(\d{3}))?\.(?:folio|knotes)(\.partial)?$""")
     fun create(now: Long): String =
-        "Folio-Backup-${java.text.SimpleDateFormat("yyyyMMdd-HHmmss-SSS", java.util.Locale.US).format(java.util.Date(now))}.${FolioFormat.EXTENSION}"
+        "Nexo-Backup-${java.text.SimpleDateFormat("yyyyMMdd-HHmmss-SSS", java.util.Locale.US).format(java.util.Date(now))}.${FolioFormat.EXTENSION}"
     fun isOwned(name: String) = pattern.matches(name)
     fun isPartial(name: String) = name.endsWith(".partial") && isOwned(name)
     /** The creation time in the name (local time, as written), or null for a name this app did not create. */

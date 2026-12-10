@@ -124,10 +124,12 @@ internal object HandwritingRecognizer {
 
     /**
      * Text candidates for [strokes], best first. Strokes use the page's normalized coordinates; they
-     * are scaled to document units so the recognizer sees the real proportions of the writing.
+     * are scaled to document units so the recognizer sees the real proportions of the writing. [shape] is the page's
+     * height / width: a wide page is shorter than 960 units, and reading it as 960 stretched its letters upright.
      */
-    suspend fun recognize(strokes: List<InkStroke>, tag: String): List<String> {
-        HandwritingEngines.read(strokes, tag)?.let { return it }
+    suspend fun recognize(strokes: List<InkStroke>, tag: String, shape: Float = PORTRAIT_SHAPE): List<String> {
+        val docHeight = JetpackInkEngine.heightUnits(1f, shape)
+        HandwritingEngines.read(strokes, tag, docHeight)?.let { return it }
         val model = model(tag) ?: throw UserInputException(R.string.error_handwriting_language, "Handwriting in this language isn't supported.")
         val manager = RemoteModelManager.getInstance()
         if (!manager.isModelDownloaded(model).await()) manager.download(model, DownloadConditions.Builder().build()).await()
@@ -135,14 +137,14 @@ internal object HandwritingRecognizer {
             var clock = 0L // Strokes keep their own timing; consecutive strokes get increasing times.
             strokes.filter { it.points.isNotEmpty() }.forEach { stroke ->
                 val builder = Ink.Stroke.builder()
-                stroke.points.forEach { p -> builder.addPoint(Ink.Point.create(p.x * DOC_WIDTH, p.y * DOC_HEIGHT, clock + p.elapsedMillis)) }
+                stroke.points.forEach { p -> builder.addPoint(Ink.Point.create(p.x * DOC_WIDTH, p.y * docHeight, clock + p.elapsedMillis)) }
                 addStroke(builder.build())
                 clock += (stroke.points.last().elapsedMillis) + 200L
             }
         }.build()
         val points = strokes.flatMap { it.points }
         val width = ((points.maxOf { it.x } - points.minOf { it.x }) * DOC_WIDTH).coerceAtLeast(1f)
-        val height = ((points.maxOf { it.y } - points.minOf { it.y }) * DOC_HEIGHT).coerceAtLeast(1f)
+        val height = ((points.maxOf { it.y } - points.minOf { it.y }) * docHeight).coerceAtLeast(1f)
         val recognizer = DigitalInkRecognition.getClient(DigitalInkRecognizerOptions.builder(model).build())
         try {
             val context = RecognitionContext.builder().setPreContext("").setWritingArea(WritingArea(width, height)).build()
@@ -156,10 +158,10 @@ internal object HandwritingRecognizer {
      * [recognize] one written line at a time, which the recognizer reads far better than a paragraph, keeping the line
      * breaks. Other readings are offered only for a single line.
      */
-    suspend fun recognizeLines(strokes: List<InkStroke>, tag: String): List<String> {
+    suspend fun recognizeLines(strokes: List<InkStroke>, tag: String, shape: Float = PORTRAIT_SHAPE): List<String> {
         val lines = HandwritingLayout.lines(strokes)
-        if (lines.size <= 1) return recognize(strokes, tag)
-        val text = lines.mapNotNull { recognize(it, tag).firstOrNull() }.joinToString("\n")
+        if (lines.size <= 1) return recognize(strokes, tag, shape)
+        val text = lines.mapNotNull { recognize(it, tag, shape).firstOrNull() }.joinToString("\n")
         return listOfNotNull(text.takeIf { it.isNotBlank() })
     }
 
@@ -167,7 +169,8 @@ internal object HandwritingRecognizer {
         DigitalInkRecognitionModelIdentifier.fromLanguageTag(tag)?.let { DigitalInkRecognitionModel.builder(it).build() }
 
     private const val DOC_WIDTH = 600f
-    private const val DOC_HEIGHT = 960f
+    /** A portrait page's height / width as page coordinates assume it (600 x 960 units). */
+    const val PORTRAIT_SHAPE = 1.6f
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { continuation ->
@@ -181,7 +184,7 @@ private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { conti
  * replaces the handwriting with a text box ([onReplace]) or adds the text next to it ([onAdd]).
  */
 @Composable
-internal fun ConvertToTextPanel(strokes: List<InkStroke>, onReplace: (String, FontChoice) -> Unit, onAdd: (String, FontChoice) -> Unit) {
+internal fun ConvertToTextPanel(strokes: List<InkStroke>, shape: Float, onReplace: (String, FontChoice) -> Unit, onAdd: (String, FontChoice) -> Unit) {
     val context = LocalContext.current
     var font by remember { mutableStateOf(HandFont.saved(context)) }
     fun pick(choice: FontChoice) { font = choice; HandFont.save(context, choice) }
@@ -204,7 +207,7 @@ internal fun ConvertToTextPanel(strokes: List<InkStroke>, onReplace: (String, Fo
         status = if (HandwritingRecognizer.isDownloaded(language)) resources.getString(R.string.tools_hw_reading)
             else resources.getString(R.string.tools_hw_downloading, displayName(language))
         try {
-            candidates = HandwritingRecognizer.recognizeLines(strokes, language)
+            candidates = HandwritingRecognizer.recognizeLines(strokes, language, shape)
             text = candidates.firstOrNull().orEmpty()
             status = if (candidates.isEmpty()) resources.getString(R.string.tools_hw_no_text) else null
             AppAnalytics.event("handwriting_converted", "language" to language.substringBefore('-'))

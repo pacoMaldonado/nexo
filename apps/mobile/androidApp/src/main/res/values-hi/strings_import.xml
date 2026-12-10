@@ -2,7 +2,7 @@
 <resources>
     <!-- Asked before a Word or PowerPoint import downloads fonts the phone lacks. %1$s: list of writing systems. -->
     <string name="font_download_title">फ़ॉन्ट डाउनलोड करें?</string>
-    <string name="font_download_message">यह दस्तावेज़ %1$s का उपयोग करता है। टेक्स्ट सही दिखे, इसके लिए Folio Google Fonts से मुफ़्त Noto फ़ॉन्ट डाउनलोड कर सकता है। सिर्फ़ फ़ॉन्ट के नाम भेजे जाते हैं, आपका दस्तावेज़ कभी नहीं।</string>
+    <string name="font_download_message">यह दस्तावेज़ %1$s का उपयोग करता है। टेक्स्ट सही दिखे, इसके लिए Nexo Google Fonts से मुफ़्त Noto फ़ॉन्ट डाउनलोड कर सकता है। सिर्फ़ फ़ॉन्ट के नाम भेजे जाते हैं, आपका दस्तावेज़ कभी नहीं।</string>
     <string name="font_download_accept">डाउनलोड करें</string>
     <string name="font_download_decline">इनके बिना आयात करें</string>
     <!-- Writing system names, listed in font_download_message. -->

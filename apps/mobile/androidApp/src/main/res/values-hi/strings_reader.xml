@@ -266,10 +266,10 @@
     <string name="board_done">हो गया</string>
     <string name="board_share_title">बोर्ड शेयर करें</string>
     <string name="board_link_help">इस लिंक वाले लोग किसी भी ब्राउज़र से बोर्ड देख सकते हैं और उस पर लाइव बना सकते हैं। सेशन एंड-टू-एंड एन्क्रिप्टेड है।</string>
-    <string name="board_clip_label">Folio लाइव बोर्ड</string>
+    <string name="board_clip_label">Nexo लाइव बोर्ड</string>
     <string name="board_copied">कॉपी हो गया</string>
     <string name="board_copy_link">लिंक कॉपी करें</string>
-    <string name="board_join_message">मेरे Folio बोर्ड से जुड़ें: %1$s</string>
+    <string name="board_join_message">मेरे Nexo बोर्ड से जुड़ें: %1$s</string>
     <string name="board_send_live_link">लाइव लिंक भेजें</string>
     <string name="board_send_link">लिंक भेजें…</string>
     <string name="board_stop_session">सेशन बंद करें…</string>

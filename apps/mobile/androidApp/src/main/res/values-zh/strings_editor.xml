@@ -198,7 +198,7 @@
     <string name="editor_add_link">添加链接</string>
     <string name="editor_save_pdf">保存 PDF</string>
     <string name="editor_save_png">保存 PNG</string>
-    <string name="editor_save_backup">保存 Folio 备份（.folio）</string>
+    <string name="editor_save_backup">保存 Nexo 备份（.folio）</string>
     <string name="editor_save_backup_detail">可编辑的笔记本，包含本地媒体文件</string>
     <string name="editor_share_pdf">分享 PDF</string>
     <string name="editor_share_current_page">分享当前页面</string>
@@ -333,7 +333,7 @@
     </plurals>
     <string name="pen_detected_finger_writing_off">已检测到触控笔：手指和手掌不再书写，而是用于滚动和缩放。可在“手势”中重新开启“用手指书写”。</string>
     <string name="pen_test_title">触控笔按键测试</string>
-    <string name="pen_test_help">请分别在笔悬停、触碰屏幕和远离屏幕时按下每个笔按键。到达 Folio 的所有事件都会列在下方。</string>
+    <string name="pen_test_help">请分别在笔悬停、触碰屏幕和远离屏幕时按下每个笔按键。到达 Nexo 的所有事件都会列在下方。</string>
     <string name="pen_test_now">当前：%1$s · 按键：%2$s</string>
     <string name="pen_buttons_title">笔按键</string>
     <string name="pen_button_primary_click">主按键（单击）</string>
@@ -368,7 +368,7 @@
     <string name="editor_font_remove">移除 %1$s</string>
     <string name="editor_font_not_font">该文件不是 TrueType 或 OpenType 字体。</string>
     <string name="editor_font_too_large">字体大于 %1$d MB。</string>
-    <string name="editor_font_unreadable">Folio 无法读取该文件，请重试。</string>
+    <string name="editor_font_unreadable">Nexo 无法读取该文件，请重试。</string>
     <string name="editor_beautify">美化手写</string>
     <string name="editor_beautify_short">美化</string>
     <string name="editor_beautify_size">文字大小</string>

@@ -7,7 +7,7 @@
     <string name="backup_label_selected_folder">चुना गया फ़ोल्डर</string>
     <!-- Smart backups -->
     <string name="error_backup_failed">बैकअप नहीं बनाया जा सका। फ़ोल्डर और उपलब्ध स्टोरेज जांचें।</string>
-    <string name="error_backup_low_space">बैकअप के लिए पर्याप्त जगह नहीं है: लगभग %1$s चाहिए और %2$s खाली है। कुछ जगह खाली करें; आपके अगले बदलाव के बाद Folio फिर से कोशिश करेगा। मौजूदा बैकअप सुरक्षित रखे गए हैं।</string>
+    <string name="error_backup_low_space">बैकअप के लिए पर्याप्त जगह नहीं है: लगभग %1$s चाहिए और %2$s खाली है। कुछ जगह खाली करें; आपके अगले बदलाव के बाद Nexo फिर से कोशिश करेगा। मौजूदा बैकअप सुरक्षित रखे गए हैं।</string>
     <string name="error_backup_folder_access">फ़ोल्डर का ऐक्सेस अब उपलब्ध नहीं है। बैकअप फ़ोल्डर फिर से चुनें।</string>
     <string name="error_backup_verify">बैकअप कॉपी आर्काइव से मेल नहीं खाती। पिछले बैकअप सुरक्षित रखे गए हैं।</string>
     <string name="error_backup_memory">बैकअप के लिए पर्याप्त मेमोरी नहीं है। दूसरे ऐप बंद करके फिर कोशिश करें।</string>
@@ -16,7 +16,7 @@
     <string name="error_backup_documents_folder">बैकअप पूरा नहीं हो सका। इस डिवाइस पर Documents में कोई फ़ोल्डर चुनें।</string>
     <string name="error_backup_open">बैकअप खोला नहीं जा सका।</string>
     <string name="error_backup_folder_not_local">इस डिवाइस पर कोई फ़ोल्डर चुनें।</string>
-    <string name="error_backup_folder_read_only">Folio इस फ़ोल्डर में सेव नहीं कर सकता। कोई दूसरा फ़ोल्डर चुनें।</string>
+    <string name="error_backup_folder_read_only">Nexo इस फ़ोल्डर में सेव नहीं कर सकता। कोई दूसरा फ़ोल्डर चुनें।</string>
     <string name="error_backup_folder_open">यह फ़ोल्डर खोला नहीं जा सका। कोई दूसरा फ़ोल्डर चुनें।</string>
     <string name="error_backup_folder_unusable">इस फ़ोल्डर का इस्तेमाल नहीं किया जा सका। कृपया कोई दूसरा चुनें।</string>
     <!-- Backups and imports -->
@@ -27,10 +27,10 @@
     <string name="error_backup_attachment_too_large">एक अटैचमेंट 128 MiB की बैकअप सीमा से बड़ा है।</string>
     <string name="error_backup_attachment_too_large_named">एक अटैचमेंट 128 MiB की बैकअप सीमा से बड़ा है: %1$s</string>
     <string name="error_backup_too_large">बैकअप 2 GiB की सीमा से बड़ा है।</string>
-    <string name="error_backup_unsupported">Folio का यह वर्शन इस बैकअप फ़ॉर्मैट के साथ काम नहीं करता।</string>
-    <string name="error_backup_not_library">यह Folio लाइब्रेरी का समर्थित बैकअप नहीं है।</string>
+    <string name="error_backup_unsupported">Nexo का यह वर्शन इस बैकअप फ़ॉर्मैट के साथ काम नहीं करता।</string>
+    <string name="error_backup_not_library">यह Nexo लाइब्रेरी का समर्थित बैकअप नहीं है।</string>
     <string name="error_backup_is_library">यह पूरी लाइब्रेरी का बैकअप है, इसलिए इसे एक नोटबुक के रूप में इंपोर्ट नहीं किया जा सकता।</string>
-    <string name="error_backup_damaged">यह बैकअप खराब है या मान्य Folio बैकअप नहीं है।</string>
+    <string name="error_backup_damaged">यह बैकअप खराब है या मान्य Nexo बैकअप नहीं है।</string>
     <string name="error_image_unsupported">यह इमेज फ़ॉर्मैट खोला नहीं जा सकता।</string>
     <string name="error_pdf_page_count">%1$d–%2$d पेज वाली PDF इंपोर्ट करें।</string>
     <string name="error_pdf_too_many_pages">इस PDF में %1$d पेज हैं, जबकि नोटबुक में अधिकतम %2$d पेज हो सकते हैं। इसे पढ़ने के लिए किताब के रूप में इंपोर्ट करें।</string>
@@ -48,7 +48,7 @@
     <string name="error_import_document">चुना गया दस्तावेज़ इंपोर्ट नहीं किया जा सका।</string>
     <string name="error_import_file">यह फ़ाइल इंपोर्ट नहीं की जा सकी।</string>
     <string name="error_insert_file">यह फ़ाइल जोड़ी नहीं जा सकी।</string>
-    <string name="error_library_restore">Folio लाइब्रेरी का बैकअप रीस्टोर नहीं किया जा सका।</string>
+    <string name="error_library_restore">Nexo लाइब्रेरी का बैकअप रीस्टोर नहीं किया जा सका।</string>
     <string name="error_import_load_blocked">मौजूदा नोटबुक लोड नहीं हो सकीं। चुना गया दस्तावेज़ इंपोर्ट नहीं किया गया।</string>
     <string name="error_import_destination_missing">लक्ष्य नोटबुक या पेज अब मौजूद नहीं है।</string>
     <string name="error_import_layer">इमेज जोड़ने से पहले कोई दिखने वाली, अनलॉक लेयर चुनें।</string>

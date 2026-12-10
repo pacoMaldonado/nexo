@@ -2,7 +2,7 @@
 <resources>
     <!-- Asked before a Word or PowerPoint import downloads fonts the phone lacks. %1$s: list of writing systems. -->
     <string name="font_download_title">Download fonts?</string>
-    <string name="font_download_message">This document uses %1$s. Folio can download the free Noto fonts for them from Google Fonts so the text looks right. Only the font names are sent, never your document.</string>
+    <string name="font_download_message">This document uses %1$s. Nexo can download the free Noto fonts for them from Google Fonts so the text looks right. Only the font names are sent, never your document.</string>
     <string name="font_download_accept">Download</string>
     <string name="font_download_decline">Import without</string>
     <!-- Writing system names, listed in font_download_message. -->

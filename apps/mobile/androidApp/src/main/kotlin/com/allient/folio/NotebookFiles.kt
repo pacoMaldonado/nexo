@@ -201,7 +201,7 @@ internal class NotebookFiles(
             .put("libraryPath", "library.json.zst")
             .put("notebookCount", notebooks.size)
         try {
-            writeArchive("Folio Library Backup", verify = { beforeVerify(it); verifyLibraryBackup(it, notebooks, checkActive, marks) }, checkActive = checkActive) { archive ->
+            writeArchive("Nexo Library Backup", verify = { beforeVerify(it); verifyLibraryBackup(it, notebooks, checkActive, marks) }, checkActive = checkActive) { archive ->
                 archive.stored("manifest.json", manifest.toString().toByteArray(Charsets.UTF_8))
                 val index = JSONArray()
                 notebooks.forEach { note ->

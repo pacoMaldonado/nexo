@@ -161,7 +161,7 @@
     <string name="home_edit_folder">Editar carpeta</string>
     <string name="home_export_pdf">PDF · todas las páginas</string>
     <string name="home_export_png">PNG · página actual</string>
-    <string name="home_export_folio">Copia de Folio (.folio) · editable</string>
+    <string name="home_export_folio">Copia de Nexo (.folio) · editable</string>
     <string name="home_rename_notebook">Renombrar cuaderno</string>
     <string name="home_notebook_name">Nombre del cuaderno</string>
 
@@ -218,7 +218,7 @@
     </plurals>
     <string name="home_delete_permanently_title">¿Eliminar para siempre?</string>
     <string name="home_delete_folder_forever">Se elimina la carpeta "%1$s". Sus cuadernos y libros se quedan en tu biblioteca, sin carpeta.</string>
-    <string name="home_delete_book_forever">"%1$s" y sus resaltados, notas y posición de lectura se eliminan de Folio. El archivo original que importaste no cambia.</string>
+    <string name="home_delete_book_forever">"%1$s" y sus resaltados, notas y posición de lectura se eliminan de Nexo. El archivo original que importaste no cambia.</string>
     <string name="home_delete_note_forever">"%1$s" y todas sus páginas se eliminan de este dispositivo. Esta acción no se puede deshacer.</string>
     <string name="home_empty_trash_title">¿Vaciar la papelera?</string>
     <plurals name="home_empty_trash_text">
@@ -358,7 +358,7 @@
     <string name="prefs_usage_title">Compartir estadísticas de uso e informes de fallos</string>
     <string name="prefs_usage_detail">Datos de uso e informes de fallos anónimos mediante Google Analytics y Crashlytics. Nunca el contenido, los títulos ni los nombres de tus notas y libros.</string>
     <string name="prefs_trash_title">Papelera</string>
-    <string name="prefs_trash_detail">Los elementos eliminados se guardan en la papelera durante este tiempo y luego se borran cuando Folio se inicia.</string>
+    <string name="prefs_trash_detail">Los elementos eliminados se guardan en la papelera durante este tiempo y luego se borran cuando Nexo se inicia.</string>
     <string name="prefs_ink_search_title">Buscar en la escritura a mano</string>
     <string name="prefs_ink_search_detail">Encuentra palabras en páginas escritas a mano. Se leen en este dispositivo; descarga tu idioma de escritura una vez</string>
     <plurals name="prefs_retention_days">
@@ -397,10 +397,10 @@
     <string name="about_made_at_allient">Hecho en Allient</string>
     <string name="about_privacy_title">Tus notas se quedan en este dispositivo</string>
     <string name="about_privacy_body">No hay cuentas ni sincronización en la nube. Los cuadernos, las carpetas y las notas de lectura se guardan en el almacenamiento privado de la app, así que activa las copias inteligentes o exporta un archivo .folio antes de desinstalar la app o borrar sus datos.</string>
-    <string name="about_privacy_internet">Folio usa internet solo para las pizarras en vivo, la descarga del modelo de escritura a mano, las fuentes para documentos en algunos idiomas, las actualizaciones de Google Play y las estadísticas de uso anónimas, que puedes desactivar en Preferencias.</string>
+    <string name="about_privacy_internet">Nexo usa internet solo para las pizarras en vivo, la descarga del modelo de escritura a mano, las fuentes para documentos en algunos idiomas, las actualizaciones de Google Play y las estadísticas de uso anónimas, que puedes desactivar en Preferencias.</string>
     <string name="about_links">Enlaces</string>
     <string name="about_link_docs">Documentación y más información</string>
-    <string name="about_link_star">¿Te gusta Folio? Dale una estrella en GitHub</string>
+    <string name="about_link_star">Basado en allient/folio, el proyecto original</string>
     <string name="about_link_issues">Informar un problema</string>
     <string name="about_link_issues_detail">Abre un issue en GitHub</string>
     <string name="about_link_privacy">Política de privacidad</string>
@@ -414,7 +414,7 @@
     <string name="about_lib_zstd">Compresión de copias de seguridad</string>
     <string name="about_lib_lucide">Íconos (ISC)</string>
     <string name="about_lib_geist">Tipografía de la interfaz (SIL OFL)</string>
-    <string name="about_footer">Folio es de código abierto bajo la licencia Apache 2.0. Hecho por Allient.</string>
+    <string name="about_footer">Nexo es un proyecto de Maldolabs basado en allient/folio de Allient, con licencia Apache 2.0.</string>
 
     <!-- Backup settings -->
     <string name="backup_settings_title">Ajustes de copia de seguridad</string>
@@ -423,7 +423,7 @@
     <string name="backup_smart_title">Copias inteligentes</string>
     <string name="backup_on_status">Activado: hace copias después de los cambios</string>
     <string name="backup_choose_to_start">Elige una carpeta para empezar</string>
-    <string name="backup_on_detail">Tu primera copia empieza después de elegir la carpeta. En sesiones largas, Folio también hace una copia cada 15 minutos aproximadamente y revisa cada pocas horas por si se omitió algo. Android puede retrasar el trabajo en segundo plano.</string>
+    <string name="backup_on_detail">Tu primera copia empieza después de elegir la carpeta. En sesiones largas, Nexo también hace una copia cada 15 minutos aproximadamente y revisa cada pocas horas por si se omitió algo. Android puede retrasar el trabajo en segundo plano.</string>
     <string name="backup_off_detail">Activa las copias para elegir una carpeta. Si cancelas la selección de carpeta, las copias quedan desactivadas.</string>
     <string name="backup_files_kept">Los archivos de copia existentes se conservan cuando las copias están desactivadas.</string>
     <string name="backup_folder">Carpeta de copias</string>

@@ -268,10 +268,10 @@
     <string name="board_done">Listo</string>
     <string name="board_share_title">Compartir pizarra</string>
     <string name="board_link_help">Las personas con este enlace ven la pizarra y dibujan en ella en vivo, desde cualquier navegador. La sesión está cifrada de extremo a extremo.</string>
-    <string name="board_clip_label">Pizarra en vivo de Folio</string>
+    <string name="board_clip_label">Pizarra en vivo de Nexo</string>
     <string name="board_copied">Copiado</string>
     <string name="board_copy_link">Copiar enlace</string>
-    <string name="board_join_message">Únete a mi pizarra de Folio: %1$s</string>
+    <string name="board_join_message">Únete a mi pizarra de Nexo: %1$s</string>
     <string name="board_send_live_link">Enviar enlace en vivo</string>
     <string name="board_send_link">Enviar enlace…</string>
     <string name="board_stop_session">Detener sesión…</string>

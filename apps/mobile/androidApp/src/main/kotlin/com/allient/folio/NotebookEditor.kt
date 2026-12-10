@@ -1215,7 +1215,7 @@ internal fun NotebookEditor(
                     val strokes = page.strokes.filter { it.id in selectedIds && editableLayer(it.layerId) }
                     fun textBox(text: String, below: Boolean, choice: FontChoice) =
                         handwritingTextBox(context, strokes, text, below, choice, notebook.infiniteCanvas, canvas?.pageShape ?: 1.6f)
-                    ConvertToTextPanel(strokes,
+                    ConvertToTextPanel(strokes, canvas?.pageShape ?: HandwritingRecognizer.PORTRAIT_SHAPE,
                         onReplace = { text, choice ->
                             canvas?.flushInput()
                             applyPage(page.copy(strokes = page.strokes.filterNot { stroke -> strokes.any { it.id == stroke.id } }, texts = page.texts + textBox(text, below = false, choice)))
@@ -1674,7 +1674,7 @@ internal fun NotebookEditor(
         fun close() { templatePdf = null; importPageId = null }
         PdfPageDialog(templatePdfPages, key = uri, onUse = { number -> if (target != null) repository.importTemplate(Uri.parse(uri), notebook.id, target, number - 1, templateForAll); close() }, onDismiss = ::close)
     }
-    message?.let { text -> AlertDialog(onDismissRequest = { message = null }, title = { Text("Folio") }, text = { Text(text) }, confirmButton = { TextButton(onClick = { message = null }) { Text(stringResource(R.string.editor_ok)) } }) }
+    message?.let { text -> AlertDialog(onDismissRequest = { message = null }, title = { Text(stringResource(R.string.app_name)) }, text = { Text(text) }, confirmButton = { TextButton(onClick = { message = null }) { Text(stringResource(R.string.editor_ok)) } }) }
     pendingPin?.let { location -> AlertDialog(onDismissRequest = { pendingPin = null }, title = { Text(if (editingPin == null) stringResource(R.string.editor_add_pin) else stringResource(R.string.editor_rename_pin)) },
         text = { OutlinedTextField(pinName, { pinName = it }, label = { Text(stringResource(R.string.editor_pin_name)) }, singleLine = true) },
         confirmButton = { TextButton(enabled = pinName.isNotBlank(), onClick = {
@@ -2015,6 +2015,7 @@ internal fun NotebookEditor(
                     if (effectivePageLayout == "Scroll" && !notebook.infiniteCanvas) FastScrollHandle(fastScroll, pageListState, Modifier.padding(vertical = 8.dp), onDragging = { fastScrolling = it })
                     if (beautify && selectedIds.isEmpty() && !laser.on) LiveBeautify(page, beautifyHandled,
                         editable = { editableLayer(it.layerId) }, writing = { canvas?.writing == true },
+                        shape = { canvas?.pageShape ?: HandwritingRecognizer.PORTRAIT_SHAPE },
                         replace = { strokes, text ->
                             val shape = canvas?.pageShape ?: 1.6f
                             val sizeOf = { auto: Float ->

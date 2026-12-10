@@ -198,7 +198,7 @@
     <string name="editor_add_link">Agregar enlace</string>
     <string name="editor_save_pdf">Guardar PDF</string>
     <string name="editor_save_png">Guardar PNG</string>
-    <string name="editor_save_backup">Guardar copia de seguridad de Folio (.folio)</string>
+    <string name="editor_save_backup">Guardar copia de seguridad de Nexo (.folio)</string>
     <string name="editor_save_backup_detail">Cuaderno editable con su contenido multimedia local</string>
     <string name="editor_share_pdf">Compartir PDF</string>
     <string name="editor_share_current_page">Compartir la página actual</string>
@@ -343,7 +343,7 @@
     </plurals>
     <string name="pen_detected_finger_writing_off">Lápiz detectado: tus dedos y la palma ya no escriben, sirven para desplazar y hacer zoom. Puedes volver a activar «Escribir con el dedo» en Gestos.</string>
     <string name="pen_test_title">Prueba de botones del lápiz</string>
-    <string name="pen_test_help">Pulsa cada botón del lápiz con el lápiz cerca de la pantalla, tocándola y lejos de ella. Abajo aparece todo lo que llega a Folio.</string>
+    <string name="pen_test_help">Pulsa cada botón del lápiz con el lápiz cerca de la pantalla, tocándola y lejos de ella. Abajo aparece todo lo que llega a Nexo.</string>
     <string name="pen_test_now">Ahora: %1$s · botones: %2$s</string>
     <string name="pen_buttons_title">Botones del lápiz</string>
     <string name="pen_button_primary_click">Botón principal (clic)</string>
@@ -378,7 +378,7 @@
     <string name="editor_font_remove">Quitar %1$s</string>
     <string name="editor_font_not_font">Ese archivo no es una fuente TrueType u OpenType.</string>
     <string name="editor_font_too_large">La fuente supera los %1$d MB.</string>
-    <string name="editor_font_unreadable">Folio no pudo leer ese archivo. Inténtalo de nuevo.</string>
+    <string name="editor_font_unreadable">Nexo no pudo leer ese archivo. Inténtalo de nuevo.</string>
     <string name="editor_beautify">Embellecer escritura</string>
     <string name="editor_beautify_short">Embellecer</string>
     <string name="editor_beautify_size">Tamaño del texto</string>

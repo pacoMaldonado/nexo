@@ -7,7 +7,7 @@
     <string name="backup_label_selected_folder">Ausgewählter Ordner</string>
     <!-- Smart backups -->
     <string name="error_backup_failed">Die Sicherung konnte nicht erstellt werden. Prüfe den Ordner und den freien Speicher.</string>
-    <string name="error_backup_low_space">Nicht genug freier Speicher für eine Sicherung: Benötigt werden etwa %1$s, frei sind %2$s. Gib etwas Speicher frei; Folio versucht es nach deiner nächsten Änderung erneut. Vorhandene Sicherungen wurden behalten.</string>
+    <string name="error_backup_low_space">Nicht genug freier Speicher für eine Sicherung: Benötigt werden etwa %1$s, frei sind %2$s. Gib etwas Speicher frei; Nexo versucht es nach deiner nächsten Änderung erneut. Vorhandene Sicherungen wurden behalten.</string>
     <string name="error_backup_folder_access">Der Zugriff auf den Ordner ist nicht mehr möglich. Wähle den Sicherungsordner erneut aus.</string>
     <string name="error_backup_verify">Die Sicherungskopie stimmt nicht mit dem Archiv überein. Die vorherigen Sicherungen wurden behalten.</string>
     <string name="error_backup_memory">Nicht genug Speicher für die Sicherung. Schließe andere Apps und versuche es erneut.</string>
@@ -16,7 +16,7 @@
     <string name="error_backup_documents_folder">Die Sicherung konnte nicht abgeschlossen werden. Wähle einen Ordner in „Documents“ auf diesem Gerät.</string>
     <string name="error_backup_open">Die Sicherung konnte nicht geöffnet werden.</string>
     <string name="error_backup_folder_not_local">Wähle einen Ordner auf diesem Gerät.</string>
-    <string name="error_backup_folder_read_only">Folio kann nicht in diesen Ordner schreiben. Wähle einen anderen Ordner.</string>
+    <string name="error_backup_folder_read_only">Nexo kann nicht in diesen Ordner schreiben. Wähle einen anderen Ordner.</string>
     <string name="error_backup_folder_open">Dieser Ordner konnte nicht geöffnet werden. Wähle einen anderen Ordner.</string>
     <string name="error_backup_folder_unusable">Dieser Ordner kann nicht verwendet werden. Bitte wähle einen anderen.</string>
     <!-- Backups and imports -->
@@ -27,10 +27,10 @@
     <string name="error_backup_attachment_too_large">Ein Anhang überschreitet das Sicherungslimit von 128 MiB.</string>
     <string name="error_backup_attachment_too_large_named">Ein Anhang überschreitet das Sicherungslimit von 128 MiB: %1$s</string>
     <string name="error_backup_too_large">Die Sicherung überschreitet das Limit von 2 GiB.</string>
-    <string name="error_backup_unsupported">Dieses Sicherungsformat wird von dieser Folio-Version nicht unterstützt.</string>
-    <string name="error_backup_not_library">Dies ist keine unterstützte Sicherung einer Folio-Bibliothek.</string>
+    <string name="error_backup_unsupported">Dieses Sicherungsformat wird von dieser Nexo-Version nicht unterstützt.</string>
+    <string name="error_backup_not_library">Dies ist keine unterstützte Sicherung einer Nexo-Bibliothek.</string>
     <string name="error_backup_is_library">Dies ist eine Sicherung der gesamten Bibliothek und kann daher nicht als einzelnes Notizbuch importiert werden.</string>
-    <string name="error_backup_damaged">Diese Sicherung ist beschädigt oder keine gültige Folio-Sicherung.</string>
+    <string name="error_backup_damaged">Diese Sicherung ist beschädigt oder keine gültige Nexo-Sicherung.</string>
     <string name="error_image_unsupported">Dieses Bildformat kann nicht geöffnet werden.</string>
     <string name="error_pdf_page_count">Importiere ein PDF mit %1$d–%2$d Seiten.</string>
     <string name="error_pdf_too_many_pages">Dieses PDF hat %1$d Seiten, ein Notizbuch fasst höchstens %2$d. Importiere es zum Lesen stattdessen als Buch.</string>
@@ -48,7 +48,7 @@
     <string name="error_import_document">Das ausgewählte Dokument konnte nicht importiert werden.</string>
     <string name="error_import_file">Diese Datei konnte nicht importiert werden.</string>
     <string name="error_insert_file">Diese Datei konnte nicht eingefügt werden.</string>
-    <string name="error_library_restore">Die Sicherung der Folio-Bibliothek konnte nicht wiederhergestellt werden.</string>
+    <string name="error_library_restore">Die Sicherung der Nexo-Bibliothek konnte nicht wiederhergestellt werden.</string>
     <string name="error_import_load_blocked">Vorhandene Notizbücher konnten nicht geladen werden. Das ausgewählte Dokument wurde nicht importiert.</string>
     <string name="error_import_destination_missing">Das Zielnotizbuch oder die Zielseite existiert nicht mehr.</string>
     <string name="error_import_layer">Wähle eine sichtbare, nicht gesperrte Ebene, bevor du ein Bild einfügst.</string>

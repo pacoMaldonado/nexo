@@ -198,7 +198,7 @@
     <string name="editor_add_link">Link hinzufügen</string>
     <string name="editor_save_pdf">Als PDF speichern</string>
     <string name="editor_save_png">Als PNG speichern</string>
-    <string name="editor_save_backup">Folio-Sicherung speichern (.folio)</string>
+    <string name="editor_save_backup">Nexo-Sicherung speichern (.folio)</string>
     <string name="editor_save_backup_detail">Bearbeitbares Notizbuch inklusive lokaler Medien</string>
     <string name="editor_share_pdf">PDF teilen</string>
     <string name="editor_share_current_page">Aktuelle Seite teilen</string>
@@ -338,7 +338,7 @@
     </plurals>
     <string name="pen_detected_finger_writing_off">Stift erkannt: Finger und Handballen schreiben nicht mehr, sie scrollen und zoomen. „Mit dem Finger schreiben“ lässt sich unter Gesten wieder einschalten.</string>
     <string name="pen_test_title">Stifttasten testen</string>
-    <string name="pen_test_help">Drücke jede Stifttaste, während der Stift über dem Bildschirm schwebt, ihn berührt und weit weg ist. Unten steht alles, was bei Folio ankommt.</string>
+    <string name="pen_test_help">Drücke jede Stifttaste, während der Stift über dem Bildschirm schwebt, ihn berührt und weit weg ist. Unten steht alles, was bei Nexo ankommt.</string>
     <string name="pen_test_now">Jetzt: %1$s · Tasten: %2$s</string>
     <string name="pen_buttons_title">Stifttasten</string>
     <string name="pen_button_primary_click">Haupttaste (Klick)</string>
@@ -373,7 +373,7 @@
     <string name="editor_font_remove">%1$s entfernen</string>
     <string name="editor_font_not_font">Diese Datei ist keine TrueType- oder OpenType-Schriftart.</string>
     <string name="editor_font_too_large">Die Schriftart ist größer als %1$d MB.</string>
-    <string name="editor_font_unreadable">Folio konnte die Datei nicht lesen. Versuche es erneut.</string>
+    <string name="editor_font_unreadable">Nexo konnte die Datei nicht lesen. Versuche es erneut.</string>
     <string name="editor_beautify">Handschrift verschönern</string>
     <string name="editor_beautify_short">Schönschrift</string>
     <string name="editor_beautify_size">Textgröße</string>

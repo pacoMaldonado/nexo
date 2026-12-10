@@ -164,7 +164,7 @@
     <string name="home_edit_folder">फ़ोल्डर बदलें</string>
     <string name="home_export_pdf">PDF · सभी पेज</string>
     <string name="home_export_png">PNG · मौजूदा पेज</string>
-    <string name="home_export_folio">Folio बैकअप (.folio) · बदला जा सकता है</string>
+    <string name="home_export_folio">Nexo बैकअप (.folio) · बदला जा सकता है</string>
     <string name="home_rename_notebook">नोटबुक का नाम बदलें</string>
     <string name="home_notebook_name">नोटबुक का नाम</string>
 
@@ -223,7 +223,7 @@
     </plurals>
     <string name="home_delete_permanently_title">हमेशा के लिए मिटाएं?</string>
     <string name="home_delete_folder_forever">फ़ोल्डर "%1$s" हटा दिया जाएगा। इसकी नोटबुक और किताबें बिना फ़ोल्डर के आपकी लाइब्रेरी में रहेंगी।</string>
-    <string name="home_delete_book_forever">"%1$s" और उसके हाइलाइट, नोट और पढ़ने की जगह Folio से हटा दिए जाएंगे। आपकी इंपोर्ट की गई मूल फ़ाइल नहीं बदलती।</string>
+    <string name="home_delete_book_forever">"%1$s" और उसके हाइलाइट, नोट और पढ़ने की जगह Nexo से हटा दिए जाएंगे। आपकी इंपोर्ट की गई मूल फ़ाइल नहीं बदलती।</string>
     <string name="home_delete_note_forever">"%1$s" और उसके सभी पेज इस डिवाइस से हटा दिए जाएंगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="home_empty_trash_title">ट्रैश खाली करें?</string>
     <plurals name="home_empty_trash_text">
@@ -365,7 +365,7 @@
     <string name="prefs_usage_title">इस्तेमाल के आंकड़े और क्रैश रिपोर्ट शेयर करें</string>
     <string name="prefs_usage_detail">Google Analytics और Crashlytics के ज़रिए अनाम इस्तेमाल और क्रैश रिपोर्ट। आपके नोट और किताबों का कॉन्टेंट, शीर्षक या नाम कभी नहीं।</string>
     <string name="prefs_trash_title">ट्रैश</string>
-    <string name="prefs_trash_detail">मिटाए गए आइटम इतने समय तक ट्रैश में रहते हैं, फिर Folio शुरू होने पर मिट जाते हैं।</string>
+    <string name="prefs_trash_detail">मिटाए गए आइटम इतने समय तक ट्रैश में रहते हैं, फिर Nexo शुरू होने पर मिट जाते हैं।</string>
     <string name="prefs_ink_search_title">हस्तलेख में खोजें</string>
     <string name="prefs_ink_search_detail">हाथ से लिखे पन्नों में शब्द खोजें। इसी डिवाइस पर पढ़े जाते हैं; आपकी लेखन भाषा एक बार डाउनलोड होती है</string>
     <plurals name="prefs_retention_days">
@@ -404,10 +404,10 @@
     <string name="about_made_at_allient">Allient द्वारा बनाया गया</string>
     <string name="about_privacy_title">आपके नोट इसी डिवाइस पर रहते हैं</string>
     <string name="about_privacy_body">कोई अकाउंट और कोई क्लाउड सिंक नहीं है। नोटबुक, फ़ोल्डर और रीडिंग नोट्स ऐप के निजी स्टोरेज में रहते हैं, इसलिए ऐप अनइंस्टॉल करने या उसका डेटा साफ़ करने से पहले स्मार्ट बैकअप चालू करें या .folio फ़ाइल एक्सपोर्ट करें।</string>
-    <string name="about_privacy_internet">Folio इंटरनेट का इस्तेमाल सिर्फ़ लाइव बोर्ड, हैंडराइटिंग मॉडल डाउनलोड, कुछ भाषाओं के दस्तावेज़ों के फ़ॉन्ट, Google Play अपडेट और अनाम इस्तेमाल के आंकड़ों के लिए करता है, जिन्हें आप सेटिंग में बंद कर सकते हैं।</string>
+    <string name="about_privacy_internet">Nexo इंटरनेट का इस्तेमाल सिर्फ़ लाइव बोर्ड, हैंडराइटिंग मॉडल डाउनलोड, कुछ भाषाओं के दस्तावेज़ों के फ़ॉन्ट, Google Play अपडेट और अनाम इस्तेमाल के आंकड़ों के लिए करता है, जिन्हें आप सेटिंग में बंद कर सकते हैं।</string>
     <string name="about_links">लिंक</string>
     <string name="about_link_docs">दस्तावेज़ और ज़्यादा जानकारी</string>
-    <string name="about_link_star">Folio पसंद है? GitHub पर स्टार दें</string>
+    <string name="about_link_star">मूल प्रोजेक्ट allient/folio पर आधारित</string>
     <string name="about_link_issues">समस्या की रिपोर्ट करें</string>
     <string name="about_link_issues_detail">GitHub पर इश्यू खोलें</string>
     <string name="about_link_privacy">निजता नीति</string>
@@ -421,7 +421,7 @@
     <string name="about_lib_zstd">बैकअप कंप्रेशन</string>
     <string name="about_lib_lucide">आइकॉन (ISC)</string>
     <string name="about_lib_geist">इंटरफ़ेस टाइपफ़ेस (SIL OFL)</string>
-    <string name="about_footer">Folio, Apache License 2.0 के तहत ओपन सोर्स है। Allient द्वारा बनाया गया।</string>
+    <string name="about_footer">Nexo, Maldolabs का प्रोजेक्ट है, जो Allient के allient/folio पर आधारित है और Apache License 2.0 के तहत है।</string>
 
     <!-- Backup settings -->
     <string name="backup_settings_title">बैकअप सेटिंग</string>
@@ -430,7 +430,7 @@
     <string name="backup_smart_title">स्मार्ट बैकअप</string>
     <string name="backup_on_status">चालू: बदलावों के बाद बैकअप लेता है</string>
     <string name="backup_choose_to_start">शुरू करने के लिए कोई फ़ोल्डर चुनें</string>
-    <string name="backup_on_detail">फ़ोल्डर चुनने के बाद आपका पहला बैकअप शुरू होता है। लंबे सेशन में Folio लगभग हर 15 मिनट में भी बैकअप लेता है, और कुछ छूट गया हो तो हर कुछ घंटों में जांचता है। Android बैकग्राउंड के काम में देरी कर सकता है।</string>
+    <string name="backup_on_detail">फ़ोल्डर चुनने के बाद आपका पहला बैकअप शुरू होता है। लंबे सेशन में Nexo लगभग हर 15 मिनट में भी बैकअप लेता है, और कुछ छूट गया हो तो हर कुछ घंटों में जांचता है। Android बैकग्राउंड के काम में देरी कर सकता है।</string>
     <string name="backup_off_detail">फ़ोल्डर चुनने के लिए बैकअप चालू करें। फ़ोल्डर चुनना रद्द करने पर बैकअप बंद रहता है।</string>
     <string name="backup_files_kept">बैकअप बंद होने पर मौजूदा बैकअप फ़ाइलें बनी रहती हैं।</string>
     <string name="backup_folder">बैकअप फ़ोल्डर</string>

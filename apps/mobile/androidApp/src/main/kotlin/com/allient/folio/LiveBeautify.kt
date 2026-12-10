@@ -71,6 +71,7 @@ internal suspend fun readBeautifyLines(lines: List<List<InkStroke>>, order: (Ink
 @Composable
 internal fun LiveBeautify(
     page: NotebookPage, handled: MutableSet<String>, editable: (InkStroke) -> Boolean, writing: () -> Boolean,
+    shape: () -> Float = { HandwritingRecognizer.PORTRAIT_SHAPE },
     replace: (strokes: List<InkStroke>, text: String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -104,7 +105,7 @@ internal fun LiveBeautify(
             // What is not handwriting stays ink and is not looked at again.
             if (lines.isEmpty()) { handled += fresh.map { it.id }; return@LaunchedEffect }
             val order = page.strokes.withIndex().associate { it.value.id to it.index }
-            val read = readBeautifyLines(lines, { order[it.id] ?: 0 }) { HandwritingRecognizer.recognize(it, language).firstOrNull() }
+            val read = readBeautifyLines(lines, { order[it.id] ?: 0 }) { HandwritingRecognizer.recognize(it, language, shape()).firstOrNull() }
             if (writing()) return@LaunchedEffect
             if (read == null) { handled += lines.flatten().map { it.id }; return@LaunchedEffect }
             handled += read.strokes.map { it.id }

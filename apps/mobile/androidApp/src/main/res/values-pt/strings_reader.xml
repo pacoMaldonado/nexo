@@ -268,10 +268,10 @@
     <string name="board_done">Concluído</string>
     <string name="board_share_title">Compartilhar quadro</string>
     <string name="board_link_help">Quem tiver este link vê o quadro e desenha nele ao vivo, em qualquer navegador. A sessão tem criptografia de ponta a ponta.</string>
-    <string name="board_clip_label">Quadro ao vivo do Folio</string>
+    <string name="board_clip_label">Quadro ao vivo do Nexo</string>
     <string name="board_copied">Copiado</string>
     <string name="board_copy_link">Copiar link</string>
-    <string name="board_join_message">Entre no meu quadro do Folio: %1$s</string>
+    <string name="board_join_message">Entre no meu quadro do Nexo: %1$s</string>
     <string name="board_send_live_link">Enviar link ao vivo</string>
     <string name="board_send_link">Enviar link…</string>
     <string name="board_stop_session">Encerrar sessão…</string>

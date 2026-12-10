@@ -299,10 +299,7 @@ internal fun AboutScreen(version: String, onBack: () -> Unit) {
     val penButtonTest = com.allient.folio.LocalPenButtonTest.current
     fun openAllient() { inAppBrowser?.invoke(com.allient.folio.FolioLinks.ALLIENT) ?: uriHandler.openUri(com.allient.folio.FolioLinks.ALLIENT) }
     val links = listOf(
-        AboutLink("website", Lucide.Globe, stringResource(Res.string.about_link_docs), "folio.allient.io", com.allient.folio.FolioLinks.SITE),
         AboutLink("github", Lucide.Github, stringResource(Res.string.about_link_star), "github.com/allient/folio", com.allient.folio.FolioLinks.GITHUB),
-        AboutLink("issues", Lucide.Bug, stringResource(Res.string.about_link_issues), stringResource(Res.string.about_link_issues_detail), com.allient.folio.FolioLinks.ISSUES),
-        AboutLink("privacy", Lucide.Shield, stringResource(Res.string.about_link_privacy), "folio.allient.io/privacy", com.allient.folio.FolioLinks.PRIVACY),
         AboutLink("license", Lucide.Scale, stringResource(Res.string.about_link_license), "Apache License 2.0", com.allient.folio.FolioLinks.LICENSE),
     )
     val libraries = listOf("Jetpack Ink" to stringResource(Res.string.about_lib_ink), "PDFium" to stringResource(Res.string.about_lib_pdfium), "PdfBox-Android" to stringResource(Res.string.about_lib_pdfbox),
@@ -320,24 +317,11 @@ internal fun AboutScreen(version: String, onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                     com.allient.folio.FolioIcon(Modifier.size(84.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Folio", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, letterSpacing = (-.5).sp)
+                        Text("Nexo", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, letterSpacing = (-.5).sp)
                         Text(stringResource(Res.string.about_tagline), Modifier.padding(top = 2.dp), fontSize = 15.sp, color = com.allient.folio.FolioBrand.Sage)
                         Text(stringResource(Res.string.about_version, version), Modifier.padding(top = 10.dp).clip(RoundedCornerShape(style.pill)).background(style.soft).padding(horizontal = 12.dp, vertical = 4.dp).testTag("about-version")
                             .then(if (penButtonTest != null) Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { penButtonTest() }) } else Modifier),
                             fontSize = 13.sp, color = HomeInk)
-                    }
-                    // Small "Made at Allient" badge, like the one in the README; opens allient.io inside the app.
-                    val openAllientLabel = stringResource(Res.string.about_open_allient)
-                    val madeAtAllient = stringResource(Res.string.about_made_at_allient)
-                    Row(Modifier.align(Alignment.Top).padding(top = 6.dp).clip(RoundedCornerShape(4.dp)).height(IntrinsicSize.Min)
-                        .clickable(role = Role.Button, onClickLabel = openAllientLabel) { openAllient() }
-                        .semantics(mergeDescendants = true) { contentDescription = madeAtAllient }.testTag("about-maintainer"),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(Res.string.about_made_at), Modifier.fillMaxHeight().background(Color(0xFFE4E7EB)).padding(horizontal = 8.dp, vertical = 4.dp),
-                            fontSize = 12.sp, color = Color(0xFF4B5563))
-                        Box(Modifier.fillMaxHeight().background(Color(0xFFF3F4F6)).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                            com.allient.folio.AllientLogo(Modifier.height(13.dp))
-                        }
                     }
                 }
                 Column(Modifier.padding(top = 24.dp).fillMaxWidth().clip(RoundedCornerShape(style.card)).background(style.soft.copy(alpha = .5f)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

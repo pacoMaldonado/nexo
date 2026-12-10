@@ -272,7 +272,7 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                 pendingLibraryBackup = archive.absolutePath
                 val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date())
                 backupPickerOpenedAt = System.currentTimeMillis()
-                saveLibraryBackup.launch("Folio-Full-Library-$stamp.${FolioFormat.EXTENSION}")
+                saveLibraryBackup.launch("Nexo-Full-Library-$stamp.${FolioFormat.EXTENSION}")
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) { backupExportMessage = error.userMessage(resources, R.string.main_backup_create_failed) }
         }

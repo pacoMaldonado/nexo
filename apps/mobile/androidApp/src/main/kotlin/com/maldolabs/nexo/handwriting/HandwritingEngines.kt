@@ -26,9 +26,8 @@ internal enum class HandwritingEngine {
 internal object HandwritingEngines {
     private const val PREFS = "nexo-handwriting"
     private const val ENGINE = "engine"
-    // Page coordinates are fractions of a 600 x 960 page, as in HandwritingRecognizer.
+    // Page coordinates are fractions of a page 600 units wide, as in HandwritingRecognizer.
     private const val DOC_WIDTH = 600f
-    private const val DOC_HEIGHT = 960f
 
     @Volatile private var appContext: Context? = null
     @Volatile private var engine = HandwritingEngine.Google
@@ -52,15 +51,15 @@ internal object HandwritingEngines {
     /** Whether reading [tag] needs no download first: always for Huawei, whose model ships in the app. */
     fun readyWithoutDownload(): Boolean = engine == HandwritingEngine.Huawei
 
-    /** The text in [strokes] read with Huawei's engine, or null when Google's is picked. */
-    suspend fun read(strokes: List<InkStroke>, tag: String): List<String>? {
+    /** The text in [strokes] read with Huawei's engine, or null when Google's is picked. [docHeight] is the page's height in units. */
+    suspend fun read(strokes: List<InkStroke>, tag: String, docHeight: Float): List<String>? {
         if (engine != HandwritingEngine.Huawei) return null
         val context = appContext ?: return null
         if (HmsOcrEngine.hmsLanguage(tag) == null) throw UserInputException(R.string.error_handwriting_language, "Handwriting in this language isn't supported.")
         val bitmap = withContext(Dispatchers.Default) {
             StrokeRasterizer.render(strokes.filter { it.points.isNotEmpty() }.map { stroke ->
                 FloatArray(stroke.points.size * 2).also { out ->
-                    stroke.points.forEachIndexed { i, p -> out[2 * i] = p.x * DOC_WIDTH; out[2 * i + 1] = p.y * DOC_HEIGHT }
+                    stroke.points.forEachIndexed { i, p -> out[2 * i] = p.x * DOC_WIDTH; out[2 * i + 1] = p.y * docHeight }
                 }
             })
         } ?: return emptyList()

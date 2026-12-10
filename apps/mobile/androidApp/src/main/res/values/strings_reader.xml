@@ -266,10 +266,10 @@
     <string name="board_done">Done</string>
     <string name="board_share_title">Share board</string>
     <string name="board_link_help">People with this link see the board and draw on it live, from any browser. The session is end-to-end encrypted.</string>
-    <string name="board_clip_label">Folio live board</string>
+    <string name="board_clip_label">Nexo live board</string>
     <string name="board_copied">Copied</string>
     <string name="board_copy_link">Copy link</string>
-    <string name="board_join_message">Join my Folio board: %1$s</string>
+    <string name="board_join_message">Join my Nexo board: %1$s</string>
     <string name="board_send_live_link">Send live link</string>
     <string name="board_send_link">Send link…</string>
     <string name="board_stop_session">Stop session…</string>

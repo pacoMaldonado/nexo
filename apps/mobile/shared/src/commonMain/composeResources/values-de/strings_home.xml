@@ -164,7 +164,7 @@
     <string name="home_edit_folder">Ordner bearbeiten</string>
     <string name="home_export_pdf">PDF · alle Seiten</string>
     <string name="home_export_png">PNG · aktuelle Seite</string>
-    <string name="home_export_folio">Folio-Sicherung (.folio) · bearbeitbar</string>
+    <string name="home_export_folio">Nexo-Sicherung (.folio) · bearbeitbar</string>
     <string name="home_rename_notebook">Notizbuch umbenennen</string>
     <string name="home_notebook_name">Name des Notizbuchs</string>
 
@@ -223,7 +223,7 @@
     </plurals>
     <string name="home_delete_permanently_title">Endgültig löschen?</string>
     <string name="home_delete_folder_forever">Der Ordner „%1$s“ wird entfernt. Seine Notizbücher und Bücher bleiben ohne Ordner in deiner Bibliothek.</string>
-    <string name="home_delete_book_forever">„%1$s“ und seine Markierungen, Notizen und Leseposition werden aus Folio entfernt. Die importierte Originaldatei wird nicht verändert.</string>
+    <string name="home_delete_book_forever">„%1$s“ und seine Markierungen, Notizen und Leseposition werden aus Nexo entfernt. Die importierte Originaldatei wird nicht verändert.</string>
     <string name="home_delete_note_forever">„%1$s“ und alle Seiten werden von diesem Gerät entfernt. Das kann nicht rückgängig gemacht werden.</string>
     <string name="home_empty_trash_title">Papierkorb leeren?</string>
     <plurals name="home_empty_trash_text">
@@ -365,7 +365,7 @@
     <string name="prefs_usage_title">Nutzungsstatistiken und Absturzberichte teilen</string>
     <string name="prefs_usage_detail">Anonyme Nutzungs- und Absturzberichte über Google Analytics und Crashlytics. Niemals Inhalte, Titel oder Namen deiner Notizen und Bücher.</string>
     <string name="prefs_trash_title">Papierkorb</string>
-    <string name="prefs_trash_detail">Gelöschte Elemente bleiben so lange im Papierkorb und werden dann beim Start von Folio gelöscht.</string>
+    <string name="prefs_trash_detail">Gelöschte Elemente bleiben so lange im Papierkorb und werden dann beim Start von Nexo gelöscht.</string>
     <string name="prefs_ink_search_title">Handschrift durchsuchen</string>
     <string name="prefs_ink_search_detail">Wörter auf handschriftlichen Seiten finden. Gelesen auf diesem Gerät; lädt deine Schreibsprache einmal herunter</string>
     <plurals name="prefs_retention_days">
@@ -404,10 +404,10 @@
     <string name="about_made_at_allient">Entwickelt bei Allient</string>
     <string name="about_privacy_title">Deine Notizen bleiben auf diesem Gerät</string>
     <string name="about_privacy_body">Es gibt keine Konten und keine Cloud-Synchronisierung. Notizbücher, Ordner und Lesenotizen liegen im privaten Speicher der App. Aktiviere daher intelligente Sicherungen oder exportiere eine .folio-Datei, bevor du die App deinstallierst oder ihre Daten löschst.</string>
-    <string name="about_privacy_internet">Folio nutzt das Internet nur für Live-Boards, den Download des Handschriftmodells, Schriftarten für Dokumente in manchen Sprachen, Updates über Google Play und anonyme Nutzungsstatistiken, die du in den Einstellungen ausschalten kannst.</string>
+    <string name="about_privacy_internet">Nexo nutzt das Internet nur für Live-Boards, den Download des Handschriftmodells, Schriftarten für Dokumente in manchen Sprachen, Updates über Google Play und anonyme Nutzungsstatistiken, die du in den Einstellungen ausschalten kannst.</string>
     <string name="about_links">Links</string>
     <string name="about_link_docs">Dokumentation und weitere Infos</string>
-    <string name="about_link_star">Gefällt dir Folio? Gib einen Stern auf GitHub</string>
+    <string name="about_link_star">Basiert auf allient/folio, dem Originalprojekt</string>
     <string name="about_link_issues">Problem melden</string>
     <string name="about_link_issues_detail">Ein Issue auf GitHub eröffnen</string>
     <string name="about_link_privacy">Datenschutzerklärung</string>
@@ -421,7 +421,7 @@
     <string name="about_lib_zstd">Komprimierung der Sicherungen</string>
     <string name="about_lib_lucide">Symbole (ISC)</string>
     <string name="about_lib_geist">Schriftart der Oberfläche (SIL OFL)</string>
-    <string name="about_footer">Folio ist Open Source unter der Apache License 2.0. Entwickelt von Allient.</string>
+    <string name="about_footer">Nexo ist ein Projekt von Maldolabs auf Basis von allient/folio von Allient, unter der Apache-Lizenz 2.0.</string>
 
     <!-- Backup settings -->
     <string name="backup_settings_title">Sicherungseinstellungen</string>
@@ -430,7 +430,7 @@
     <string name="backup_smart_title">Intelligente Sicherungen</string>
     <string name="backup_on_status">An: sichert nach Änderungen</string>
     <string name="backup_choose_to_start">Wähle einen Ordner, um zu beginnen</string>
-    <string name="backup_on_detail">Deine erste Sicherung startet nach der Ordnerauswahl. Bei langen Sitzungen sichert Folio außerdem etwa alle 15 Minuten und prüft alle paar Stunden, ob etwas verpasst wurde. Android kann Hintergrundarbeit verzögern.</string>
+    <string name="backup_on_detail">Deine erste Sicherung startet nach der Ordnerauswahl. Bei langen Sitzungen sichert Nexo außerdem etwa alle 15 Minuten und prüft alle paar Stunden, ob etwas verpasst wurde. Android kann Hintergrundarbeit verzögern.</string>
     <string name="backup_off_detail">Aktiviere Sicherungen, um einen Ordner auszuwählen. Wird die Ordnerauswahl abgebrochen, bleiben Sicherungen aus.</string>
     <string name="backup_files_kept">Vorhandene Sicherungsdateien bleiben erhalten, wenn die Sicherung aus ist.</string>
     <string name="backup_folder">Sicherungsordner</string>

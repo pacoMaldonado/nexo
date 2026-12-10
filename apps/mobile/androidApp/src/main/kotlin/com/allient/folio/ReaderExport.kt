@@ -86,7 +86,7 @@ internal object ReaderExport {
                         else -> PDAnnotationText().apply { rectangle=PDRectangle(page.cropBox.lowerLeftX+20,page.cropBox.upperRightY-44,24f,24f);name=PDAnnotationText.NAME_NOTE }
                     }
                     annotation.annotationName=a.id;annotation.color=rgb;annotation.contents=a.note.ifBlank { a.quote };annotation.setPrinted(true);annotation.page=page
-                    if(annotation is PDAnnotationMarkup)annotation.titlePopup="Folio"
+                    if(annotation is PDAnnotationMarkup)annotation.titlePopup="Nexo"
                     page.annotations.add(annotation)
                     // PDFBox gives every annotation it draws its own 400 KB buffer, so a few thousand strokes ran out of memory even when thinned:
                     // ink is drawn here into the document's shared one instead.

@@ -13,7 +13,7 @@ val googleServices = file("google-services.json")
 if (googleServices.exists()) {
     apply(plugin = "com.google.gms.google-services")
     apply(plugin = "com.google.firebase.crashlytics")
-    // Dev builds (com.allient.folio.dev) never ship: no Firebase config is generated for them, so
+    // Dev builds (com.maldolabs.nexo.dev) never ship: no Firebase config is generated for them, so
     // Analytics and Crashlytics stay off and testing never reaches the real statistics.
     tasks.matching { it.name == "processDebugGoogleServices" }.configureEach { enabled = false }
 }
@@ -92,7 +92,7 @@ android {
     bundle { language { enableSplit = false } }
 
     defaultConfig {
-        applicationId = "com.allient.folio"
+        applicationId = "com.maldolabs.nexo"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         // fastlane passes -PversionCode (next code on Play) and -PversionName.
@@ -117,7 +117,7 @@ android {
         }
     }
     buildTypes {
-        // Debug builds install next to the store app: own ID, name "Folio Dev" (src/debug/res).
+        // Debug builds install next to the release app: own ID, name "Nexo Dev" (src/debug/res).
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
