@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">Capa</string>
+    <string name="nexo_cover_colour">Cor</string>
+    <string name="nexo_cover_material">Material</string>
+    <string name="nexo_cover_show">Mostrar capas na biblioteca</string>
+    <string name="nexo_cover_show_detail">Desligado: os cadernos mostram a primeira página, como antes</string>
+    <string name="nexo_cover_done">Pronto</string>
+    <string name="nexo_cover_sage">Sálvia</string>
+    <string name="nexo_cover_navy">Azul-marinho</string>
+    <string name="nexo_cover_wine">Vinho</string>
+    <string name="nexo_cover_mustard">Mostarda</string>
+    <string name="nexo_cover_blush">Rosa antigo</string>
+    <string name="nexo_cover_kraft">Papel kraft</string>
+    <string name="nexo_cover_linen">Linho</string>
+    <string name="nexo_cover_leather">Couro preto</string>
+    <string name="nexo_cover_pages_canvas">Tela</string>
+</resources>

@@ -49,6 +49,11 @@ import com.allient.folio.InfinitePaper
 import com.allient.folio.LucideGlyph
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.composables.icons.lucide.*
+import com.maldolabs.nexo.home.CoverPickerDialog
+import com.maldolabs.nexo.home.NotebookCovers
+import com.maldolabs.nexo.home.NotebookObject
+import knotes.shared.generated.resources.nexo_cover
+import knotes.shared.generated.resources.nexo_cover_pages_canvas
 import androidx.compose.foundation.shape.CircleShape
 import com.allient.folio.NotebookTemplateCatalog
 import com.allient.folio.NewNoteMemory
@@ -78,7 +83,7 @@ internal enum class Symbol(val icon: ImageVector) {
     Search(Lucide.Search), Menu(Lucide.Menu), Back(Lucide.ArrowLeft), Plus(Lucide.Plus), Close(Lucide.X), More(Lucide.Menu),
     Download(Lucide.Download), Sidebar(Lucide.PanelLeft), ChevronDown(Lucide.ChevronDown), Smartphone(Lucide.Smartphone), ChevronRight(Lucide.ChevronRight),
     Check(Lucide.Check), Gear(Lucide.Settings), Info(Lucide.Info), Book(Lucide.BookOpen), Notes(Lucide.NotebookText),
-    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink),
+    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink), Cover(Lucide.Palette),
     // Create menu: one distinct icon per action.
     NewNotebook(Lucide.NotebookPen), NewCanvas(Lucide.Infinity), NewFolder(Lucide.FolderPlus),
     ImportBook(Lucide.BookPlus), ImportAsNotebook(Lucide.FileInput), ImportBackup(Lucide.ArchiveRestore),
@@ -139,6 +144,8 @@ fun NotebookHome(
     onMoveBook: (String, String?) -> Unit = { _, _ -> }, onFavoriteBook: (String, Boolean) -> Unit = { _, _ -> },
     onRestore: (String, String) -> Unit = { _, _ -> }, onDeleteForever: (String, Set<String>) -> Unit = { _, _ -> }, onEmptyTrash: () -> Unit = {},
     preferences: HomePreferences = HomePreferences(), onPreferencesChange: (HomePreferences) -> Unit = {},
+    /** Nexo: stores a notebook's cover id. */
+    onCover: (String, String) -> Unit = { _, _ -> },
     now: () -> Long = { 0L }, formatDate: (Long) -> String = { "" }, appVersion: String = "",
 ) {
     var screen by rememberSaveable { mutableStateOf("home") }
@@ -156,6 +163,7 @@ fun NotebookHome(
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
     var sidebarPinned by rememberSaveable { mutableStateOf(true) }
     var selecting by rememberSaveable { mutableStateOf(false) }
+    var coverNoteId by rememberSaveable { mutableStateOf<String?>(null) }
     var selected by rememberSaveable(saver = listSaver<MutableState<Set<String>>, String>({ it.value.toList() }, { mutableStateOf(it.toSet()) })) { mutableStateOf(setOf()) }
     var folds by remember { mutableStateOf(mapOf<String, Boolean>()) }
     var bulkMove by rememberSaveable { mutableStateOf(false) }
@@ -431,14 +439,17 @@ fun NotebookHome(
                             val grid = preferences.viewMode != "list"
                             val compact = maxWidth < 480.dp
                             val pad = if (compact) 16.dp else 28.dp
-                            val gap = if (!grid) 12.dp else if (compact) 14.dp else 22.dp
-                            val cell = if (compact) 100.dp else 112.dp
+                            val covers = grid && preferences.showCovers
+                            val gap = if (!grid) 12.dp else if (covers) (if (compact) 18.dp else 26.dp) else if (compact) 14.dp else 22.dp
+                            // Covers are objects that need room to read as such: two columns on a phone, three beside the sidebar and four
+                            // across a portrait tablet.
+                            val cell = if (covers) (if (compact) 140.dp else 130.dp) else if (compact) 100.dp else 112.dp
                             val columns = if (grid) ((maxWidth - pad * 2 + gap) / (cell + gap)).toInt().coerceAtLeast(2) else if (maxWidth >= 720.dp) 2 else 1
                             val itemSections = sections.count { it.key != "folders" && it.key != "parent" }
                             if (segment == "boards" && onOpenBoard != null) BoardsGrid(boards.filter { query.isEmpty() || it.title.contains(query, true) },
                                 grid, columns, pad, gap, boardPreview, formatDate, onOpenBoard, onRenameBoard, onDeleteBoard)
                             else LazyVerticalGrid(columns = GridCells.Fixed(columns), modifier = Modifier.fillMaxSize().testTag("notebook-grid"), contentPadding = PaddingValues(start = pad, end = pad, top = 4.dp, bottom = 112.dp),
-                                horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(if (grid) 16.dp else 8.dp)) {
+                                horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(if (covers) 22.dp else if (grid) 16.dp else 8.dp)) {
                                 sections.forEach { section ->
                                     val limit = if (grid) columns else columns * 4
                                     val foldKey = "$segment:${section.key}"
@@ -472,7 +483,10 @@ fun NotebookHome(
                                                 var cardBounds by remember { mutableStateOf(Rect.Zero) }
                                                 val openLabel = stringResource(Res.string.home_open_item, note.title)
                                                 val pages = if (note.infinite) stringResource(Res.string.home_infinite_badge) else "${note.currentPage.coerceIn(1, note.pageCount.coerceAtLeast(1))}/${note.pageCount}"
-                                                LibraryTile(grid, note.title, if (grid) note.dateLabel else "${if (note.favorite) "★ " else ""}${note.dateLabel} · $pages", stringResource(Res.string.home_options_for, note.title), { detailsNoteId = note.id },
+                                                val covers = preferences.showCovers
+                                                // With covers the object says what it is, so the page count moves into the line under the title.
+                                                val coverLine = if (note.infinite) stringResource(Res.string.nexo_cover_pages_canvas) else pluralStringResource(Res.plurals.home_page_count, note.pageCount, note.pageCount)
+                                                LibraryTile(grid, note.title, if (grid) (if (covers) "$coverLine, ${note.dateLabel}" else note.dateLabel) else "${if (note.favorite && !covers) "★ " else ""}${note.dateLabel} · $pages", stringResource(Res.string.home_options_for, note.title), { detailsNoteId = note.id },
                                                     Modifier.onGloballyPositioned { cardBounds = it.boundsInRoot() }
                                                         .then(if (dragArmedId == note.id) Modifier.pointerInput(note.id, folderId, folders) {
                                                             detectDragGestures(
@@ -488,9 +502,10 @@ fun NotebookHome(
                                                         } else Modifier.combinedClickable(onClick = { if (selecting) toggle(entry.key) else onOpen(note.id) }, onLongClickLabel = stringResource(Res.string.home_notebook_options),
                                                             onLongClick = { if (selecting) toggle(entry.key) else detailsNoteId = note.id }))
                                                         .testTag("notebook-${note.id}").semantics { contentDescription = openLabel },
-                                                    mark, highlighted = dragArmedId == note.id) {
-                                                    thumbnail(note.id, Modifier.fillMaxSize().padding(if (grid) 8.dp else 3.dp))
-                                                    if (grid) {
+                                                    mark, highlighted = dragArmedId == note.id, framed = !covers) {
+                                                    if (covers) NotebookObject(NotebookCovers.of(note.cover, note.id), note.infinite, note.favorite, Modifier.fillMaxWidth())
+                                                    else thumbnail(note.id, Modifier.fillMaxSize().padding(if (grid) 8.dp else 3.dp))
+                                                    if (grid && !covers) {
                                                         TileBadge(pages, Modifier.align(Alignment.BottomStart))
                                                         TileBadge(stringResource(if (note.infinite) Res.string.home_badge_canvas else Res.string.home_badge_note), Modifier.align(Alignment.TopStart), filled = note.infinite, tag = "notebook-kind-${note.id}")
                                                         if (note.favorite && mark == null) HomeSymbol(Symbol.Star, Modifier.align(Alignment.TopEnd).padding(8.dp).size(18.dp), folderFill = true)
@@ -598,9 +613,14 @@ fun NotebookHome(
                 DetailAction(Symbol.Folder, stringResource(Res.string.home_move), "move") { detailsNoteId = null; moveId = id },
                 DetailAction(Symbol.Copy, stringResource(Res.string.home_copy), "copy") { detailsNoteId = null; onCopy(id) },
                 DetailAction(Symbol.Rename, stringResource(Res.string.home_rename), "rename") { detailsNoteId = null; renameTitle = note.title; renameId = id },
+                DetailAction(Symbol.Cover, stringResource(Res.string.nexo_cover), "cover") { detailsNoteId = null; coverNoteId = id },
                 DetailAction(Symbol.Share, stringResource(Res.string.home_share_export), "share-and-export") { detailsNoteId = null; exportId = id },
                 DetailAction(Symbol.Star, stringResource(if (note.favorite) Res.string.home_unfavorite else Res.string.home_favorites_action), if (note.favorite) "unfavorite" else "favorites", active = note.favorite) { onFavorite(id) },
             ))
+    } }
+    coverNoteId?.let { id -> liveNotes.firstOrNull { it.id == id }?.let { note ->
+        CoverPickerDialog(note.title, note.infinite, note.favorite, NotebookCovers.of(note.cover, note.id), style.accent,
+            preferences.showCovers, { onPreferencesChange(preferences.copy(showCovers = it)) }, { onCover(id, it.id) }) { coverNoteId = null }
     } }
     detailsBookId?.let { id -> liveBooks.firstOrNull { it.id == id }?.let { book ->
         LibraryDetailsDialog(book.title, listOfNotNull(book.author.takeIf { it.isNotBlank() }, if (book.format == "pdf") pluralStringResource(Res.plurals.home_page_count, book.pageCount, book.pageCount) else null,

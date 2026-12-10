@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">Portada</string>
+    <string name="nexo_cover_colour">Color</string>
+    <string name="nexo_cover_material">Material</string>
+    <string name="nexo_cover_show">Mostrar portadas en la biblioteca</string>
+    <string name="nexo_cover_show_detail">Apagado: los cuadernos muestran su primera página, como antes</string>
+    <string name="nexo_cover_done">Listo</string>
+    <string name="nexo_cover_sage">Salvia</string>
+    <string name="nexo_cover_navy">Azul marino</string>
+    <string name="nexo_cover_wine">Vino</string>
+    <string name="nexo_cover_mustard">Mostaza</string>
+    <string name="nexo_cover_blush">Rosa palo</string>
+    <string name="nexo_cover_kraft">Papel kraft</string>
+    <string name="nexo_cover_linen">Lino</string>
+    <string name="nexo_cover_leather">Cuero negro</string>
+    <string name="nexo_cover_pages_canvas">Lienzo</string>
+</resources>

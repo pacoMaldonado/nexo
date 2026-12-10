@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">Cover</string>
+    <string name="nexo_cover_colour">Colour</string>
+    <string name="nexo_cover_material">Material</string>
+    <string name="nexo_cover_show">Show covers in the library</string>
+    <string name="nexo_cover_show_detail">Off: notebooks show their first page, as before</string>
+    <string name="nexo_cover_done">Done</string>
+    <string name="nexo_cover_sage">Sage</string>
+    <string name="nexo_cover_navy">Navy</string>
+    <string name="nexo_cover_wine">Wine</string>
+    <string name="nexo_cover_mustard">Mustard</string>
+    <string name="nexo_cover_blush">Blush</string>
+    <string name="nexo_cover_kraft">Kraft paper</string>
+    <string name="nexo_cover_linen">Linen</string>
+    <string name="nexo_cover_leather">Black leather</string>
+    <string name="nexo_cover_pages_canvas">Canvas</string>
+</resources>

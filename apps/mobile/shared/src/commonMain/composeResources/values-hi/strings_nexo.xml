@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">कवर</string>
+    <string name="nexo_cover_colour">रंग</string>
+    <string name="nexo_cover_material">सामग्री</string>
+    <string name="nexo_cover_show">लाइब्रेरी में कवर दिखाएँ</string>
+    <string name="nexo_cover_show_detail">बंद: नोटबुक पहले की तरह अपना पहला पेज दिखाती हैं</string>
+    <string name="nexo_cover_done">हो गया</string>
+    <string name="nexo_cover_sage">सेज</string>
+    <string name="nexo_cover_navy">नेवी</string>
+    <string name="nexo_cover_wine">वाइन</string>
+    <string name="nexo_cover_mustard">सरसों</string>
+    <string name="nexo_cover_blush">हल्का गुलाबी</string>
+    <string name="nexo_cover_kraft">क्राफ़्ट पेपर</string>
+    <string name="nexo_cover_linen">लिनन</string>
+    <string name="nexo_cover_leather">काला चमड़ा</string>
+    <string name="nexo_cover_pages_canvas">कैनवस</string>
+</resources>

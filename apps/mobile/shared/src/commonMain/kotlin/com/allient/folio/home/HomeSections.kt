@@ -77,18 +77,25 @@ internal fun SelectionMark(selected: Boolean, modifier: Modifier = Modifier) {
 internal fun LibraryTile(
     grid: Boolean, title: String, subtitle: String, menuLabel: String, onMenu: () -> Unit, modifier: Modifier,
     selected: Boolean?, highlighted: Boolean = false, subtitleColor: Color = HomeMuted, previewBackground: Color = Color.White,
+    /** False for objects that draw their own shape and shadow (Nexo's notebook covers): no white card, border or clip. */
+    framed: Boolean = true,
     preview: @Composable BoxScope.() -> Unit,
 ) {
     val style = LocalHomeStyle.current
     val marked = highlighted || selected == true
     if (grid) Column(modifier.fillMaxWidth()) {
         val shape = RoundedCornerShape(style.card)
-        Box(Modifier.fillMaxWidth().aspectRatio(.75f).clip(shape).border(if (marked) 2.dp else 1.dp, if (marked) style.accent else HomeLine, shape)
+        if (framed) Box(Modifier.fillMaxWidth().aspectRatio(.75f).clip(shape).border(if (marked) 2.dp else 1.dp, if (marked) style.accent else HomeLine, shape)
             .background(if (highlighted) style.soft else previewBackground), contentAlignment = Alignment.Center) {
             preview()
             if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd).padding(7.dp))
         }
-        Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        else Box(Modifier.fillMaxWidth().aspectRatio(.75f).then(if (marked) Modifier.border(2.dp, style.accent, shape) else Modifier)
+            .background(if (highlighted) style.soft else Color.Transparent, shape).padding(6.dp), contentAlignment = Alignment.BottomCenter) {
+            preview()
+            if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd).padding(4.dp))
+        }
+        Row(Modifier.fillMaxWidth().padding(top = if (framed) 2.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f), fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = HomeInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (selected == null) MenuCaret(menuLabel, onMenu, Modifier.offset(x = 10.dp))
         }
@@ -98,8 +105,9 @@ internal fun LibraryTile(
         Row(Modifier.fillMaxWidth().clip(shape).background(if (marked) style.soft else Color(0xFFF8F8F8)).then(modifier).padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (selected != null) SelectionMark(selected, Modifier.padding(end = 10.dp))
-            Box(Modifier.width(44.dp).aspectRatio(.75f).clip(RoundedCornerShape(style.item / 2)).border(1.dp, HomeLine, RoundedCornerShape(style.item / 2)).background(previewBackground),
+            if (framed) Box(Modifier.width(44.dp).aspectRatio(.75f).clip(RoundedCornerShape(style.item / 2)).border(1.dp, HomeLine, RoundedCornerShape(style.item / 2)).background(previewBackground),
                 contentAlignment = Alignment.Center) { preview() }
+            else Box(Modifier.width(44.dp).aspectRatio(.75f), contentAlignment = Alignment.BottomCenter) { preview() }
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(title, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, color = HomeInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(subtitle, Modifier.padding(top = 2.dp), fontSize = 11.sp, lineHeight = 14.sp, color = subtitleColor, maxLines = 1, overflow = TextOverflow.Ellipsis)

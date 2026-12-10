@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">Couverture</string>
+    <string name="nexo_cover_colour">Couleur</string>
+    <string name="nexo_cover_material">Matière</string>
+    <string name="nexo_cover_show">Afficher les couvertures dans la bibliothèque</string>
+    <string name="nexo_cover_show_detail">Désactivé : les carnets montrent leur première page, comme avant</string>
+    <string name="nexo_cover_done">OK</string>
+    <string name="nexo_cover_sage">Sauge</string>
+    <string name="nexo_cover_navy">Bleu marine</string>
+    <string name="nexo_cover_wine">Bordeaux</string>
+    <string name="nexo_cover_mustard">Moutarde</string>
+    <string name="nexo_cover_blush">Vieux rose</string>
+    <string name="nexo_cover_kraft">Papier kraft</string>
+    <string name="nexo_cover_linen">Lin</string>
+    <string name="nexo_cover_leather">Cuir noir</string>
+    <string name="nexo_cover_pages_canvas">Canevas</string>
+</resources>

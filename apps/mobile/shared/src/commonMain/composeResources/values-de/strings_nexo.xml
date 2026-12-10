@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_cover">Einband</string>
+    <string name="nexo_cover_colour">Farbe</string>
+    <string name="nexo_cover_material">Material</string>
+    <string name="nexo_cover_show">Einbände in der Bibliothek zeigen</string>
+    <string name="nexo_cover_show_detail">Aus: Notizbücher zeigen wie bisher ihre erste Seite</string>
+    <string name="nexo_cover_done">Fertig</string>
+    <string name="nexo_cover_sage">Salbei</string>
+    <string name="nexo_cover_navy">Marineblau</string>
+    <string name="nexo_cover_wine">Weinrot</string>
+    <string name="nexo_cover_mustard">Senf</string>
+    <string name="nexo_cover_blush">Altrosa</string>
+    <string name="nexo_cover_kraft">Kraftpapier</string>
+    <string name="nexo_cover_linen">Leinen</string>
+    <string name="nexo_cover_leather">Schwarzes Leder</string>
+    <string name="nexo_cover_pages_canvas">Leinwand</string>
+</resources>

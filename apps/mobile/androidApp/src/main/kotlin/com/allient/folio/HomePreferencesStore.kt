@@ -19,6 +19,7 @@ internal class HomePreferencesStore(private val context: Context) {
             sort = preferences.getString(SORT, null)?.takeIf { id -> HomeSort.all.any { it.first == id } } ?: defaults.sort,
             startFullscreen = preferences.getBoolean(FULLSCREEN, defaults.startFullscreen),
             searchHandwriting = preferences.getBoolean(INK_SEARCH, defaults.searchHandwriting),
+            showCovers = preferences.getBoolean(SHOW_COVERS, defaults.showCovers),
             trashRetentionDays = preferences.getInt(RETENTION, defaults.trashRetentionDays).takeIf { it in setOf(0, 7, 30) } ?: defaults.trashRetentionDays,
             // The language lives with the platform (AppLocales), so Android 13's per-app setting and this one stay the same.
             language = AppLocales.choice(context),
@@ -27,7 +28,8 @@ internal class HomePreferencesStore(private val context: Context) {
 
     fun write(value: HomePreferences) {
         preferences.edit().putString(ACCENT, value.accent).putString(CORNERS, value.corners).putString(VIEW, value.viewMode)
-            .putString(SORT, value.sort).putBoolean(FULLSCREEN, value.startFullscreen).putBoolean(INK_SEARCH, value.searchHandwriting).putInt(RETENTION, value.trashRetentionDays).apply()
+            .putString(SORT, value.sort).putBoolean(FULLSCREEN, value.startFullscreen).putBoolean(INK_SEARCH, value.searchHandwriting).putInt(RETENTION, value.trashRetentionDays)
+            .putBoolean(SHOW_COVERS, value.showCovers).apply()
     }
 
     companion object {
@@ -38,6 +40,7 @@ internal class HomePreferencesStore(private val context: Context) {
         const val SORT = "sort"
         const val FULLSCREEN = "start_fullscreen"
         private const val INK_SEARCH = "search-handwriting"
+        private const val SHOW_COVERS = "nexo-show-covers"
         const val RETENTION = "trash_retention_days"
     }
 }

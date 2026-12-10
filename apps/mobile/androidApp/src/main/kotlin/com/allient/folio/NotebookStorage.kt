@@ -177,6 +177,8 @@ internal data class Notebook(
      * 0 means the device's own portrait page. Written only when set, so older versions read a normal notebook.
      */
     val pageAspect: Float = 0f,
+    /** Nexo: the cover id shown in the library ([com.maldolabs.nexo.home.NotebookCovers]); "" picks one from the id. Written only when set. */
+    val cover: String = "",
 )
 
 /** Page shapes a notebook may have besides the default portrait one: wide pages, from 1:4 to square. */
@@ -1112,6 +1114,7 @@ internal class NotebookStorage(context: Context) {
         createdAt = note.optLong("createdAt", 0).takeIf { it > 0 } ?: note.optLong("updatedAt", System.currentTimeMillis()).coerceAtLeast(0),
         deletedAt = note.optLong("deletedAt", 0).coerceAtLeast(0),
         pageAspect = note.optDouble("pageAspect", 0.0).toFloat().takeIf { it in WIDE_PAGE_ASPECT_RANGE } ?: 0f,
+        cover = com.maldolabs.nexo.home.NotebookCovers.stored(note.optString("cover", "")),
         pins = note.objects("pins").map { CanvasPin(it.id(), it.optString("name", "Pin"), it.number("x", .5f, -100000f, 100000f), it.number("y", .5f, -100000f, 100000f), it.number("zoom", 1f, .1f, 5f)) },
         tags = note.strings("tags"),
         attachments = note.objects("attachments").map {
@@ -1129,6 +1132,7 @@ internal class NotebookStorage(context: Context) {
         .put("canvasVersion", note.canvasVersion)
         .put("createdAt", note.createdAt).put("deletedAt", note.deletedAt)
         .apply { note.widePageAspect?.let { put("pageAspect", it.toDouble()) } }
+        .apply { if (note.cover.isNotEmpty()) put("cover", note.cover) }
         .put("pins", array(note.pins.map { JSONObject().put("id", it.id).put("name", it.name).put("x", it.x).put("y", it.y).put("zoom", it.zoom) }))
         .put("folderId", note.folderId ?: "").put("favorite", note.favorite).put("openedAt", note.openedAt)
         .put("tags", array(note.tags)).put("attachments", array(note.attachments.map {

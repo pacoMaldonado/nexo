@@ -60,6 +60,8 @@ data class HomeNotebook(
     val favorite: Boolean, val openedAt: Long, val updatedAt: Long, val dateLabel: String,
     val tags: List<String>, val searchableText: String, val currentPage: Int = 1,
     val infinite: Boolean = false, val createdAt: Long = updatedAt, val deletedAt: Long = 0,
+    /** Nexo: the cover id the notebook stores, "" for the one picked from its id ([com.maldolabs.nexo.home.NotebookCovers]). */
+    val cover: String = "",
 )
 data class HomeBook(
     val id: String, val title: String, val author: String, val format: String, val folderId: String?,
@@ -95,6 +97,8 @@ data class HomePreferences(
     val shareUsageStats: Boolean = true,
     /** Read handwritten pages on the device so the library search finds them. Off until asked: it downloads a language model. */
     val searchHandwriting: Boolean = false,
+    /** Nexo: notebooks and canvases show their cover in the library; off shows their first page as before. */
+    val showCovers: Boolean = true,
 )
 
 /** [id] is stored; [name] is the English fallback, the UI shows [accentName]. */
