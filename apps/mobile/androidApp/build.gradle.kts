@@ -29,6 +29,9 @@ dependencies {
     implementation("com.google.mlkit:digital-ink-recognition:19.0.0")
     // On-device: tells which language a converted text is in, so the matching handwriting model reads it.
     implementation("com.google.mlkit:language-id:17.0.6")
+    // Huawei on-device text recognition with the Latin model bundled: a second handwriting reader (image based).
+    implementation("com.huawei.hms:ml-computer-vision-ocr:3.18.1.302")
+    implementation("com.huawei.hms:ml-computer-vision-ocr-latin-model:3.18.1.302")
     implementation("io.legere:pdfiumandroid:2.0.3")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("org.readium.kotlin-toolkit:readium-shared:3.4.0")
@@ -137,5 +140,6 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }

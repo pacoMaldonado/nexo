@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.doOnLayout
+import com.maldolabs.nexo.pen.HuaweiPenKeys
 
 /** What a short press (click) of a pen button does while the pen touches or hovers over the page. */
 internal enum class PenClickAction(val key: String) {
@@ -58,6 +59,8 @@ internal data class PenButtonSettings(
         PenKey.LongPress -> awayLong
         PenKey.NextPage -> PenAwayAction.NextPage
         PenKey.PreviousPage -> PenAwayAction.PreviousPage
+        // A tap on the pen itself (Huawei M-Pencil) is used like a click of its button, not like a remote's page key.
+        PenKey.DoubleTap -> PenAwayAction.entries.firstOrNull { it.click == primaryClick } ?: PenAwayAction.None
     }
 
     fun save(preferences: SharedPreferences) {
@@ -129,7 +132,7 @@ internal class PenButtonTracker {
 }
 
 /** What a key press stands for: a pen button (a long press is the Lenovo pen's third gesture), or a page key from a keyboard. */
-internal enum class PenKey { Primary, Secondary, LongPress, NextPage, PreviousPage }
+internal enum class PenKey { Primary, Secondary, LongPress, NextPage, PreviousPage, DoubleTap }
 
 /**
  * Pens reach apps in two ways: Android 14+ sends `KEYCODE_STYLUS_BUTTON_*`; many Bluetooth pens (Redmi Smart Pen, page-turn
@@ -148,6 +151,7 @@ internal fun penKey(event: KeyEvent): PenKey? = when (event.keyCode) {
     LENOVO_PEN_LONG_PRESS -> if (isPenDevice(event)) PenKey.LongPress else null
     // Not isPenDevice: what device HyperOS reports for the squeeze is unknown, so only game controllers are ruled out.
     KeyEvent.KEYCODE_BUTTON_7 -> if (isGameController(event)) null else PenKey.Primary
+    HuaweiPenKeys.DOUBLE_TAP -> if (isPenDevice(event)) PenKey.DoubleTap else null
     else -> null
 }
 
@@ -156,7 +160,8 @@ private const val LENOVO_PEN_DOUBLE_CLICK = 601
 private const val LENOVO_PEN_LONG_PRESS = 603
 
 /** Those vendor keys arrive as a key-up only, so they act on release; every other pen key acts on press. */
-internal fun KeyEvent.isVendorPenKey() = keyCode == LENOVO_PEN_CLICK || keyCode == LENOVO_PEN_DOUBLE_CLICK || keyCode == LENOVO_PEN_LONG_PRESS
+internal fun KeyEvent.isVendorPenKey() = keyCode == LENOVO_PEN_CLICK || keyCode == LENOVO_PEN_DOUBLE_CLICK || keyCode == LENOVO_PEN_LONG_PRESS ||
+    HuaweiPenKeys.isDoubleTap(this)
 
 private fun isGameController(event: KeyEvent) =
     event.isFromSource(InputDevice.SOURCE_GAMEPAD) || event.isFromSource(InputDevice.SOURCE_JOYSTICK)
@@ -254,7 +259,7 @@ internal fun View.keepPenKeys() {
  * swallowed and only the key-up arrives, so a key-up without its key-down acts too.
  */
 internal fun handlePenAwayKey(event: KeyEvent, handler: ((PenKey) -> Boolean)?): Boolean {
-    val key = penKey(event) ?: return false
+    val key = penKey(event) ?: return false.also { HuaweiPenKeys.logUnknown(event) }
     if (event.action == KeyEvent.ACTION_UP && event.keyCode == heldPenKey) releasePenKeys()
     if (handler == null) return false
     val holdable = (key == PenKey.Primary || key == PenKey.Secondary) && !event.isVendorPenKey() && isHoldablePenKey(event)
@@ -269,6 +274,6 @@ internal fun handlePenAwayKey(event: KeyEvent, handler: ((PenKey) -> Boolean)?):
         event.action == KeyEvent.ACTION_DOWN -> event.repeatCount == 0
         else -> released && event.downTime != penKeyPress
     }
-    if (fires) handler(key)
+    if (fires && !HuaweiPenKeys.isRepeat(event)) handler(key)
     return true
 }

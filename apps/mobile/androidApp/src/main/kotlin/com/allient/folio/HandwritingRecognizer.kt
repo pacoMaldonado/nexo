@@ -2,6 +2,8 @@ package com.allient.folio
 
 import com.google.mlkit.nl.languageid.LanguageIdentificationOptions
 import com.google.mlkit.nl.languageid.LanguageIdentification
+import com.maldolabs.nexo.handwriting.EngineSelectorRow
+import com.maldolabs.nexo.handwriting.HandwritingEngines
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.border
@@ -118,13 +120,14 @@ internal object HandwritingRecognizer {
             ?: matching.firstOrNull()
     }
 
-    suspend fun isDownloaded(tag: String): Boolean = model(tag)?.let { RemoteModelManager.getInstance().isModelDownloaded(it).await() } ?: false
+    suspend fun isDownloaded(tag: String): Boolean = HandwritingEngines.readyWithoutDownload() || model(tag)?.let { RemoteModelManager.getInstance().isModelDownloaded(it).await() } ?: false
 
     /**
      * Text candidates for [strokes], best first. Strokes use the page's normalized coordinates; they
      * are scaled to document units so the recognizer sees the real proportions of the writing.
      */
     suspend fun recognize(strokes: List<InkStroke>, tag: String): List<String> {
+        HandwritingEngines.read(strokes, tag)?.let { return it }
         val model = model(tag) ?: throw UserInputException(R.string.error_handwriting_language, "Handwriting in this language isn't supported.")
         val manager = RemoteModelManager.getInstance()
         if (!manager.isModelDownloaded(model).await()) manager.download(model, DownloadConditions.Builder().build()).await()
@@ -184,6 +187,7 @@ internal fun ConvertToTextPanel(strokes: List<InkStroke>, onReplace: (String, Fo
     fun pick(choice: FontChoice) { font = choice; HandFont.save(context, choice) }
     val resources = LocalResources.current
     var language by remember { mutableStateOf(HandwritingRecognizer.language(context)) }
+    var engine by remember { mutableStateOf(HandwritingEngines.selected) }
     // Detection runs once per selection and never after the user picked a language here.
     var detected by remember(strokes) { mutableStateOf(false) }
     var picked by remember(strokes) { mutableStateOf(false) }
@@ -221,7 +225,7 @@ internal fun ConvertToTextPanel(strokes: List<InkStroke>, onReplace: (String, Fo
         }
     }
     // Restarted (and the older reading cancelled) whenever the language changes.
-    LaunchedEffect(language, strokes) { if (strokes.isNotEmpty()) run() }
+    LaunchedEffect(language, strokes, engine) { if (strokes.isNotEmpty()) run() }
 
     fun choose(tag: String) {
         choosing = false
@@ -237,6 +241,7 @@ internal fun ConvertToTextPanel(strokes: List<InkStroke>, onReplace: (String, Fo
         // Starts with the last language chosen, then switches by itself if the text is clearly another one; one tap opens the list with the recent ones first and a search.
         SelectorRow(stringResource(R.string.tools_hw_language),
             if (detected) stringResource(R.string.tools_hw_detected, displayName(language)) else displayName(language), "hw-language") { choosing = true }
+        EngineSelectorRow(engine) { HandwritingEngines.select(context, it); engine = it }
         if (strokes.isEmpty()) Text(stringResource(R.string.tools_hw_select_first), fontSize = 13.sp, color = ChromeMuted)
         status?.let { message ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

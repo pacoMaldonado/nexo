@@ -24,6 +24,10 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // Huawei HMS ML Kit (on-device text recognition for devices without Google services).
+        maven("https://developer.huawei.com/repo/") {
+            mavenContent { includeGroupAndSubgroups("com.huawei") }
+        }
     }
 }
 

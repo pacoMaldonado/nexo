@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_hw_engine">Motor</string>
+    <string name="nexo_hw_engine_google">Google</string>
+    <string name="nexo_hw_engine_google_detail">Lê os traços como você os escreveu</string>
+    <string name="nexo_hw_engine_huawei">Huawei</string>
+    <string name="nexo_hw_engine_huawei_detail">Lê uma imagem da escrita, sem os serviços do Google</string>
+</resources>

@@ -78,6 +78,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         PenSettings.init(this)
+        com.maldolabs.nexo.handwriting.HandwritingEngines.init(this)
         AppAnalytics.init(this)
         enableEdgeToEdge()
         hideSystemBars()

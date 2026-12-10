@@ -37,3 +37,12 @@
 # Office import: PdfPrinter subclasses print callbacks whose constructors are package-private, so it and its
 # anonymous callbacks must stay in android.print, unrenamed.
 -keep class android.print.PdfPrinter* { *; }
+
+# Huawei HMS ML Kit (Nexo's second handwriting reader): classes are loaded by name and read from native code,
+# as Huawei's integration guide lists.
+-keepattributes *Annotation*,Exceptions,InnerClasses,Signature
+-keep class com.huawei.hianalytics.** { *; }
+-keep class com.huawei.updatesdk.** { *; }
+-keep class com.huawei.hms.** { *; }
+-keep class com.huawei.hmf.** { *; }
+-dontwarn com.huawei.**
