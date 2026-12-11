@@ -21,6 +21,7 @@ internal class HomePreferencesStore(private val context: Context) {
             startFullscreen = preferences.getBoolean(FULLSCREEN, defaults.startFullscreen),
             searchHandwriting = preferences.getBoolean(INK_SEARCH, defaults.searchHandwriting),
             showCovers = preferences.getBoolean(SHOW_COVERS, defaults.showCovers),
+            penInFields = com.maldolabs.nexo.penfields.PenFieldInput.enabled(context),
             trashRetentionDays = preferences.getInt(RETENTION, defaults.trashRetentionDays).takeIf { it in setOf(0, 7, 30) } ?: defaults.trashRetentionDays,
             // The language lives with the platform (AppLocales), so Android 13's per-app setting and this one stay the same.
             language = AppLocales.choice(context),
@@ -31,6 +32,7 @@ internal class HomePreferencesStore(private val context: Context) {
         preferences.edit().putString(ACCENT, value.accent).putString(CORNERS, value.corners).putString(VIEW, value.viewMode)
             .putString(SORT, value.sort).putBoolean(FULLSCREEN, value.startFullscreen).putBoolean(INK_SEARCH, value.searchHandwriting).putInt(RETENTION, value.trashRetentionDays)
             .putBoolean(SHOW_COVERS, value.showCovers).apply()
+        com.maldolabs.nexo.penfields.PenFieldInput.setEnabled(context, value.penInFields)
     }
 
     companion object {

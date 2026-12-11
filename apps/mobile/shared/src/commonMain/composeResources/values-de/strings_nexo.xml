@@ -36,4 +36,6 @@
     <string name="nexo_about_origin_credit">Die Tinten-Engine, der PDF- und EPUB-Reader, das .folio-Format und das meiste, was diese App ausmacht, sind die Arbeit von Allient, geteilt unter der Apache-Lizenz 2.0. Danke.</string>
     <string name="nexo_about_origin_github">Folio auf GitHub</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">Stift schreibt in Textfelder</string>
+    <string name="nexo_pref_pen_fields_detail">Ein Tippen mit dem Stift auf einen Namen, eine Suche oder ein anderes Textfeld öffnet ein Schreibfeld statt der Tastatur. Mit dem Finger erscheint weiter die Tastatur.</string>
 </resources>

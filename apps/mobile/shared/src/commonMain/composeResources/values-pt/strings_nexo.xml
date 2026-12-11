@@ -36,4 +36,6 @@
     <string name="nexo_about_origin_credit">O motor de tinta, o leitor de PDF e EPUB, o formato .folio e quase tudo o que faz este app funcionar são trabalho da Allient, compartilhado sob a licença Apache 2.0. Obrigado.</string>
     <string name="nexo_about_origin_github">Folio no GitHub</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">A caneta escreve nos campos de texto</string>
+    <string name="nexo_pref_pen_fields_detail">Tocar com a caneta em um nome, uma busca ou qualquer campo de texto abre uma faixa para escrever em vez do teclado. Com o dedo, o teclado continua aparecendo.</string>
 </resources>

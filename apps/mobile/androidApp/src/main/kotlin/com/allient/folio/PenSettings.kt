@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.content.Context
@@ -60,11 +61,11 @@ private fun filterDialogOf(view: android.view.View) {
     while (parent != null && parent !is androidx.compose.ui.window.DialogWindowProvider) parent = parent.parent
     val window = (parent as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return
     val callback = window.callback ?: return
-    if (callback !is PenFilteringCallback) window.callback = PenFilteringCallback(callback)
+    if (callback !is PenFilteringCallback) window.callback = PenFilteringCallback(callback, window)
 }
 
-private class PenFilteringCallback(private val delegate: android.view.Window.Callback) : android.view.Window.Callback by delegate {
-    private val filter = PenPressureFilter()
+private class PenFilteringCallback(private val delegate: android.view.Window.Callback, window: android.view.Window) : android.view.Window.Callback by delegate {
+    private val filter = PenPressureFilter { window.decorView }
     override fun dispatchTouchEvent(event: MotionEvent): Boolean = filter.dispatch(event) { delegate.dispatchTouchEvent(it) }
 }
 
@@ -73,10 +74,14 @@ private class PenFilteringCallback(private val delegate: android.view.Window.Cal
  * notebooks. A touch that starts too lightly is held back and becomes a normal press (ACTION_DOWN)
  * the moment the pen presses firmly enough, so hovering never taps or drags anything.
  */
-internal class PenPressureFilter {
+internal class PenPressureFilter(
+    /** The window's root view; Nexo's pen-in-text-fields sees every touch through it ([com.maldolabs.nexo.penfields.PenFieldInput]). */
+    private val root: (() -> android.view.View?)? = null,
+) {
     private var engaged = false
 
     fun dispatch(event: MotionEvent, next: (MotionEvent) -> Boolean): Boolean {
+        root?.let { com.maldolabs.nexo.penfields.PenFieldInput.onTouch(event, it()) }
         val tool = event.getToolType(0)
         val pen = tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER
         if (!pen || event.pointerCount != 1) {

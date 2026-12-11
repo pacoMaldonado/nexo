@@ -5,4 +5,15 @@
     <string name="nexo_hw_engine_google_detail">按书写顺序识别笔画</string>
     <string name="nexo_hw_engine_huawei">Huawei</string>
     <string name="nexo_hw_engine_huawei_detail">识别手写内容的图片，无需 Google 服务</string>
+    <string name="nexo_pad_hint">用笔书写，停顿后会转换为文字</string>
+    <string name="nexo_pad_write_here">在此书写</string>
+    <string name="nexo_pad_reading">正在识别…</string>
+    <string name="nexo_pad_downloading">正在下载手写模型…</string>
+    <string name="nexo_pad_failed">无法识别，请重写。</string>
+    <string name="nexo_pad_move">移动</string>
+    <string name="nexo_pad_keyboard">键盘</string>
+    <string name="nexo_pad_close">关闭</string>
+    <string name="nexo_pad_delete">删除</string>
+    <string name="nexo_pad_space">空格</string>
+    <string name="nexo_pad_enter">回车</string>
 </resources>

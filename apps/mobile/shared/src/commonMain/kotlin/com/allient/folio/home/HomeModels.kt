@@ -100,6 +100,8 @@ data class HomePreferences(
     val searchHandwriting: Boolean = false,
     /** Nexo: notebooks and canvases show their cover in the library; off shows their first page as before. */
     val showCovers: Boolean = true,
+    /** Nexo: a pen tap on a text field opens a writing pad instead of the keyboard. Stored by the platform. */
+    val penInFields: Boolean = true,
 )
 
 /** [id] is stored; [name] is the English fallback, the UI shows [accentName]. */

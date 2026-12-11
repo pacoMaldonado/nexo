@@ -37,4 +37,6 @@
     <string name="nexo_about_origin_credit">The ink engine, the PDF and EPUB reader, the .folio format and most of what makes this app work are Allient's work, shared under the Apache License 2.0. Thank you.</string>
     <string name="nexo_about_origin_github">Folio on GitHub</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">Pen writes in text fields</string>
+    <string name="nexo_pref_pen_fields_detail">A pen tap on a name, a search or any text field opens a writing pad instead of the keyboard. A finger tap still opens the keyboard.</string>
 </resources>

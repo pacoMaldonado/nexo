@@ -5,4 +5,15 @@
     <string name="nexo_hw_engine_google_detail">आपके लिखे स्ट्रोक को उसी क्रम में पढ़ता है</string>
     <string name="nexo_hw_engine_huawei">Huawei</string>
     <string name="nexo_hw_engine_huawei_detail">Google सेवाओं के बिना लिखावट की तस्वीर पढ़ता है</string>
+    <string name="nexo_pad_hint">पेन से लिखें; रुकने पर यह टेक्स्ट बन जाता है</string>
+    <string name="nexo_pad_write_here">यहाँ लिखें</string>
+    <string name="nexo_pad_reading">पढ़ा जा रहा है…</string>
+    <string name="nexo_pad_downloading">लिखावट का मॉडल डाउनलोड हो रहा है…</string>
+    <string name="nexo_pad_failed">पढ़ा नहीं जा सका। फिर से लिखें।</string>
+    <string name="nexo_pad_move">खिसकाएँ</string>
+    <string name="nexo_pad_keyboard">कीबोर्ड</string>
+    <string name="nexo_pad_close">बंद करें</string>
+    <string name="nexo_pad_delete">मिटाएँ</string>
+    <string name="nexo_pad_space">स्पेस</string>
+    <string name="nexo_pad_enter">एंटर</string>
 </resources>

@@ -36,4 +36,6 @@
     <string name="nexo_about_origin_credit">इंक इंजन, PDF और EPUB रीडर, .folio फ़ॉर्मैट और इस ऐप को चलाने वाला ज़्यादातर काम Allient का है, जो Apache License 2.0 के तहत साझा किया गया है। धन्यवाद।</string>
     <string name="nexo_about_origin_github">GitHub पर Folio</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">पेन से टेक्स्ट फ़ील्ड में लिखें</string>
+    <string name="nexo_pref_pen_fields_detail">पेन से किसी नाम, खोज या टेक्स्ट फ़ील्ड पर टैप करने पर कीबोर्ड की जगह लिखने का पैड खुलता है। उंगली से टैप करने पर कीबोर्ड ही खुलता है।</string>
 </resources>

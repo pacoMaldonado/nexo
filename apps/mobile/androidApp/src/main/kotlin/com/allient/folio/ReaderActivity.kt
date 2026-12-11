@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 @file:OptIn(org.readium.r2.shared.ExperimentalReadiumApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 package com.allient.folio
 
@@ -104,7 +105,7 @@ class ReaderActivity : AppCompatActivity() {
     private var themeName by mutableStateOf("Light")
     private var scroll by mutableStateOf(false)
     private var lineHeight by mutableDoubleStateOf(1.5)
-    private val penFilter = PenPressureFilter()
+    private val penFilter = PenPressureFilter { window.decorView }
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean = penFilter.dispatch(event) { super.dispatchTouchEvent(it) }
 
     override fun onCreate(savedInstanceState: Bundle?) {

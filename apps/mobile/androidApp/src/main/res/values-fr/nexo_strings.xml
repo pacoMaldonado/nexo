@@ -5,4 +5,15 @@
     <string name="nexo_hw_engine_google_detail">Lit les traits tels que vous les avez écrits</string>
     <string name="nexo_hw_engine_huawei">Huawei</string>
     <string name="nexo_hw_engine_huawei_detail">Lit une image de l’écriture, sans les services Google</string>
+    <string name="nexo_pad_hint">Écrivez au stylet ; le texte apparaît quand vous faites une pause</string>
+    <string name="nexo_pad_write_here">Écrivez ici</string>
+    <string name="nexo_pad_reading">Lecture…</string>
+    <string name="nexo_pad_downloading">Téléchargement du modèle d’écriture…</string>
+    <string name="nexo_pad_failed">Illisible. Réécrivez-le.</string>
+    <string name="nexo_pad_move">Déplacer</string>
+    <string name="nexo_pad_keyboard">Clavier</string>
+    <string name="nexo_pad_close">Fermer</string>
+    <string name="nexo_pad_delete">Effacer</string>
+    <string name="nexo_pad_space">Espace</string>
+    <string name="nexo_pad_enter">Entrée</string>
 </resources>

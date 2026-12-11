@@ -36,4 +36,6 @@
     <string name="nexo_about_origin_credit">El motor de tinta, el lector de PDF y EPUB, el formato .folio y la mayor parte de lo que hace funcionar esta app son obra de Allient, compartida bajo la licencia Apache 2.0. Gracias.</string>
     <string name="nexo_about_origin_github">Folio en GitHub</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">El lápiz escribe en los campos de texto</string>
+    <string name="nexo_pref_pen_fields_detail">Tocar con el lápiz un nombre, una búsqueda o cualquier campo de texto abre una franja para escribir en vez del teclado. Con el dedo sigue apareciendo el teclado.</string>
 </resources>

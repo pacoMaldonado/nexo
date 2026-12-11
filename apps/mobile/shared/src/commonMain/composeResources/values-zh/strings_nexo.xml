@@ -36,4 +36,6 @@
     <string name="nexo_about_origin_credit">墨迹引擎、PDF 和 EPUB 阅读器、.folio 格式以及让本应用运行的大部分内容都是 Allient 的成果，以 Apache License 2.0 许可共享。谢谢。</string>
     <string name="nexo_about_origin_github">GitHub 上的 Folio</string>
     <string name="nexo_about_origin_web">allient.io</string>
+    <string name="nexo_pref_pen_fields">用笔在文本框中书写</string>
+    <string name="nexo_pref_pen_fields_detail">用笔点按名称、搜索或任何文本框时，会打开书写板而不是键盘。用手指点按仍会打开键盘。</string>
 </resources>

@@ -5,4 +5,15 @@
     <string name="nexo_hw_engine_google_detail">Reads the strokes as you wrote them</string>
     <string name="nexo_hw_engine_huawei">Huawei</string>
     <string name="nexo_hw_engine_huawei_detail">Reads a picture of the writing, without Google services</string>
+    <string name="nexo_pad_hint">Write with the pen; it is typed when you pause</string>
+    <string name="nexo_pad_write_here">Write here</string>
+    <string name="nexo_pad_reading">Reading…</string>
+    <string name="nexo_pad_downloading">Downloading the handwriting model…</string>
+    <string name="nexo_pad_failed">Couldn\'t read that. Write it again.</string>
+    <string name="nexo_pad_move">Move</string>
+    <string name="nexo_pad_keyboard">Keyboard</string>
+    <string name="nexo_pad_close">Close</string>
+    <string name="nexo_pad_delete">Delete</string>
+    <string name="nexo_pad_space">Space</string>
+    <string name="nexo_pad_enter">Enter</string>
 </resources>

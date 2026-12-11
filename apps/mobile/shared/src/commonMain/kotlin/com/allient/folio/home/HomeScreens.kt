@@ -256,6 +256,11 @@ internal fun PreferencesScreen(value: HomePreferences, onChange: (HomePreference
                         Modifier.toggleable(value.searchHandwriting, role = Role.Switch) { onChange(value.copy(searchHandwriting = it)) }.testTag("pref-ink-search")) {
                         PreferenceSwitch(value.searchHandwriting) { onChange(value.copy(searchHandwriting = it)) }
                     }
+                    PreferenceDivider()
+                    PreferenceRow(stringResource(Res.string.nexo_pref_pen_fields), stringResource(Res.string.nexo_pref_pen_fields_detail),
+                        Modifier.toggleable(value.penInFields, role = Role.Switch) { onChange(value.copy(penInFields = it)) }.testTag("pref-pen-fields")) {
+                        PreferenceSwitch(value.penInFields) { onChange(value.copy(penInFields = it)) }
+                    }
                 }
                 PreferenceGroup(stringResource(Res.string.prefs_group_appearance)) {
                     PreferenceRow(stringResource(Res.string.prefs_accent_title), stringResource(Res.string.prefs_accent_detail),

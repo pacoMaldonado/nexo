@@ -47,7 +47,7 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(AppLocales.wrap(newBase))
-    private val penFilter = PenPressureFilter()
+    private val penFilter = PenPressureFilter { window.decorView }
     private lateinit var updates: PlayUpdates
 
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean = penFilter.dispatch(event) { super.dispatchTouchEvent(it) }
