@@ -25,7 +25,8 @@ class NewNotePageTest {
     }
 
     @Test fun theTabsFollowTheAskedOrderAndEveryOneHasTemplates() {
-        assertEquals(listOf("Recommended", "General", "Learn", "Planner", "Write", "Work", "Art"), NewNotePage.tabs.filter { it != "Custom" })
+        // Nexo's own shelf comes first among the built-in ones.
+        assertEquals(listOf("Nexo", "Recommended", "General", "Learn", "Planner", "Write", "Work", "Art"), NewNotePage.tabs.filter { it != "Custom" })
         NewNotePage.tabs.filter { it != "Custom" }.forEach { assertTrue(NotebookTemplateCatalog.inCategory(it).isNotEmpty(), it) }
     }
 
