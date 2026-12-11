@@ -197,6 +197,8 @@ internal fun NotebookEditor(
     val latestNotebook by rememberUpdatedState(notebook)
     val latestOnChange by rememberUpdatedState(onNotebookChange)
     var pageIndex by rememberSaveable(notebook.id) { mutableStateOf(notebook.pages.indexOfFirst { it.id == notebook.lastViewedPageId }.coerceAtLeast(0)) }
+    /** Nexo: the next page change came from writing or selecting on that page in the Scroll layout, so the list stays put. */
+    val pageFromTouch = remember { BooleanArray(1) }
     val brushState = rememberBrushPresetsState(preferences, notebook.id)
     var selectedBrush by brushState::selected
     var previousPen by remember(notebook.id) { mutableStateOf(brushState.options.first()) }
@@ -428,6 +430,9 @@ internal fun NotebookEditor(
         if (page.layers.none { it.id == activeLayer }) activeLayer = startLayer(page.layers)
     }
     LaunchedEffect(effectivePageLayout, pageIndex, notebook.pages.size) {
+        // Nexo: a page the pen wrote on (or selected on) is already where the user put it; moving it would make them
+        // chase the place they were writing. Only page changes from elsewhere (arrows, page manager, new page) scroll.
+        if (pageFromTouch[0]) { pageFromTouch[0] = false; return@LaunchedEffect }
         val viewport = pageListState.layoutInfo
         val dominantIndex = viewport.visibleItemsInfo.maxByOrNull { item ->
             (minOf(item.offset + item.size, viewport.viewportEndOffset) - maxOf(item.offset, viewport.viewportStartOffset)).coerceAtLeast(0)
@@ -1889,10 +1894,10 @@ internal fun NotebookEditor(
                                             onCanvas = { view -> view.onImageDrop = { uri, point, aspect -> dropImage(uri, model.id, point, aspect) }; if (model.id == page.id) canvas = view },
                                             onPageChange = { changed ->
                                                 if (model.id == page.id) applyPage(changed) else replacePage(changed)
-                                                if (model.id != page.id) pageIndex = index
+                                                if (model.id != page.id) { pageFromTouch[0] = true; pageIndex = index }
                                             },
                                             onSelection = { ids ->
-                                                if (ids.isNotEmpty()) pageIndex = index
+                                                if (ids.isNotEmpty() && index != safeIndex) { pageFromTouch[0] = true; pageIndex = index }
                                                 selectedIds = ids
                                                 if (ids.isEmpty() && mode == CanvasMode.MoveSelection) mode = CanvasMode.Lasso
                                                 if (ids.isNotEmpty() && lassoAutoSwitch && mode == CanvasMode.Lasso) { selectedBrush = previousPen; mode = CanvasMode.Write }
