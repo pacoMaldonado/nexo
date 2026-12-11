@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.content.Context
@@ -1559,7 +1560,12 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             return
         }
         val drawingContact = gestureMode == CanvasMode.Write || gestureMode == CanvasMode.Shape
-        if (!drawingContact && (raw <= threshold || !raw.isFinite())) {
+        // Nexo: a leaning pen may start lighter, and a stroke under way only ends when the pen is really lifted, so
+        // momentary dips of pressure no longer cut lines in two (com.maldolabs.nexo.pen.PenContact).
+        val startAt = com.maldolabs.nexo.pen.PenContact.start(threshold, rawTilt)
+        val underWay = activePoints.isNotEmpty() || shapeStart != null || lastEraserPoint != null
+        val contactAt = if (drawingContact && underWay) com.maldolabs.nexo.pen.PenContact.release(threshold) else startAt
+        if (!drawingContact && (raw <= startAt || !raw.isFinite())) {
             // The pressure filter covers every pen action. A hovering or too-light pen must not move,
             // resize, rotate or select anything; wait for a firmer press without ending the gesture.
             if (movingSelection && dragBaseline != null && !resizingSelection && !rotatingSelection && stretchAxis == 0 && point.x.isFinite() && point.y.isFinite()) {
@@ -1568,7 +1574,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             if (point.x.isFinite() && point.y.isFinite()) lastPosition = point
             return
         }
-        if ((drawingContact && (raw <= threshold || !raw.isFinite())) || !point.x.isFinite() || !point.y.isFinite() ||
+        if ((drawingContact && (raw <= contactAt || !raw.isFinite())) || !point.x.isFinite() || !point.y.isFinite() ||
             (!infiniteCanvas && !movingSelection && (point.x !in 0f..1f || point.y !in 0f..1f))) {
             // A faulty stylus can keep emitting MOVE after lift. Finish this drag once
             // and wait for a new contact instead of turning the remaining MOVE into a lasso.
@@ -1577,7 +1583,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             lastEraserPoint = null; eraserCursor = null; resizingSelection = false; rotatingSelection = false; stretchAxis = 0
             return
         }
-        var filteredPressure = penPressure(raw, threshold, if (pressureCurveEnabled) pressureCurve else null)
+        var filteredPressure = penPressure(raw, startAt, if (pressureCurveEnabled) pressureCurve else null)
         val elapsed = (eventTime - lastSampleTime).coerceAtLeast(1L).toFloat()
         val distance = hypot((point.x - lastPosition.x) * width, (point.y - lastPosition.y) * width)
         val speed = (distance / elapsed / 1.5f).coerceIn(0f, 1f) // normalize around 1500 px/s

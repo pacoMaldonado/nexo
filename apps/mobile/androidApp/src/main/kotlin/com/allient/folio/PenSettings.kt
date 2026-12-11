@@ -88,7 +88,8 @@ internal class PenPressureFilter(
             if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) engaged = false
             return next(event)
         }
-        val firm = event.pressure > PenSettings.threshold
+        // Nexo: a leaning pen reports less pressure, so it counts as touching sooner (com.maldolabs.nexo.pen.PenContact).
+        val firm = event.pressure > com.maldolabs.nexo.pen.PenContact.start(PenSettings.threshold, event.getAxisValue(MotionEvent.AXIS_TILT))
         return when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> { engaged = firm; if (firm) next(event) else true }
             MotionEvent.ACTION_MOVE -> when {
