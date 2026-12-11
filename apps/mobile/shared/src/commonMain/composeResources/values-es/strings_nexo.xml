@@ -21,4 +21,14 @@
     <string name="nexo_continue">Continuar</string>
     <string name="nexo_continue_page">Página %1$d de %2$d</string>
     <string name="nexo_continue_read">%1$s leído</string>
+    <string name="nexo_tpl_grid_small">Cuadrícula fina</string>
+    <string name="nexo_paper_white">Blanco</string>
+    <string name="nexo_paper_blue">Azul</string>
+    <string name="nexo_paper_purple">Morado</string>
+    <string name="nexo_paper_green">Verde</string>
+    <string name="nexo_paper_yellow">Amarillo</string>
+    <string name="nexo_paper_red">Rojo</string>
+    <string name="nexo_paper_pink">Rosa</string>
+    <string name="nexo_paper_teal">Turquesa</string>
+    <string name="nexo_paper_grey">Gris</string>
 </resources>

@@ -21,4 +21,14 @@
     <string name="nexo_continue">继续</string>
     <string name="nexo_continue_page">第 %1$d 页，共 %2$d 页</string>
     <string name="nexo_continue_read">已读 %1$s</string>
+    <string name="nexo_tpl_grid_small">细网格</string>
+    <string name="nexo_paper_white">白色</string>
+    <string name="nexo_paper_blue">蓝色</string>
+    <string name="nexo_paper_purple">紫色</string>
+    <string name="nexo_paper_green">绿色</string>
+    <string name="nexo_paper_yellow">黄色</string>
+    <string name="nexo_paper_red">红色</string>
+    <string name="nexo_paper_pink">粉色</string>
+    <string name="nexo_paper_teal">青绿色</string>
+    <string name="nexo_paper_grey">灰色</string>
 </resources>

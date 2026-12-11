@@ -199,7 +199,7 @@ fun NotebookHome(
     var paperColor by rememberSaveable { mutableStateOf("white") }
     var pageSize by rememberSaveable { mutableStateOf(NewNotePage.DEFAULT_SIZE) }
     var landscape by rememberSaveable { mutableStateOf(false) }
-    var sheetTab by rememberSaveable { mutableStateOf("General") }
+    var sheetTab by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.SHELF) }
     // One tap on Create makes one note, however fast the second comes.
     var creating by remember { mutableStateOf(false) }
     // Resolved when shown, so the message is in the current app language.
@@ -234,7 +234,7 @@ fun NotebookHome(
     val nextCanvasName = stringResource(Res.string.home_default_canvas_name, liveNotes.size + 1)
     val newNote = { infinite: Boolean ->
         draftName = if (infinite) nextCanvasName else nextNotebookName; selection = "blank"; infiniteCanvas = infinite; infinitePattern = InfinitePaper().template
-        paperColor = newNoteMemory.colour; pageSize = newNoteMemory.sizeId; landscape = newNoteMemory.landscape; sheetTab = "General"; screen = "create"
+        paperColor = newNoteMemory.colour; pageSize = newNoteMemory.sizeId; landscape = newNoteMemory.landscape; sheetTab = com.maldolabs.nexo.templates.NexoPaper.SHELF; screen = "create"
     }
     val bounds = remember { mutableStateMapOf<String, Rect>() }
     var dragId by remember { mutableStateOf<String?>(null) }

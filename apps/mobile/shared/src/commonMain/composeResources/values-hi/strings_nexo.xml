@@ -21,4 +21,14 @@
     <string name="nexo_continue">जारी रखें</string>
     <string name="nexo_continue_page">पेज %1$d / %2$d</string>
     <string name="nexo_continue_read">%1$s पढ़ा</string>
+    <string name="nexo_tpl_grid_small">बारीक ग्रिड</string>
+    <string name="nexo_paper_white">सफ़ेद</string>
+    <string name="nexo_paper_blue">नीला</string>
+    <string name="nexo_paper_purple">बैंगनी</string>
+    <string name="nexo_paper_green">हरा</string>
+    <string name="nexo_paper_yellow">पीला</string>
+    <string name="nexo_paper_red">लाल</string>
+    <string name="nexo_paper_pink">गुलाबी</string>
+    <string name="nexo_paper_teal">फ़िरोज़ी</string>
+    <string name="nexo_paper_grey">स्लेटी</string>
 </resources>

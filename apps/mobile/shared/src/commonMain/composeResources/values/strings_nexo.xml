@@ -21,4 +21,15 @@
     <string name="nexo_continue">Continue</string>
     <string name="nexo_continue_page">Page %1$d of %2$d</string>
     <string name="nexo_continue_read">%1$s read</string>
+    <string name="nexo_tpl_grid_small">Fine grid</string>
+    <string name="nexo_tpl_shelf" translatable="false">Nexo</string>
+    <string name="nexo_paper_white">White</string>
+    <string name="nexo_paper_blue">Blue</string>
+    <string name="nexo_paper_purple">Purple</string>
+    <string name="nexo_paper_green">Green</string>
+    <string name="nexo_paper_yellow">Yellow</string>
+    <string name="nexo_paper_red">Red</string>
+    <string name="nexo_paper_pink">Pink</string>
+    <string name="nexo_paper_teal">Teal</string>
+    <string name="nexo_paper_grey">Grey</string>
 </resources>

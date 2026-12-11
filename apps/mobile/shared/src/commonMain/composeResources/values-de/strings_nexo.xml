@@ -21,4 +21,14 @@
     <string name="nexo_continue">Weitermachen</string>
     <string name="nexo_continue_page">Seite %1$d von %2$d</string>
     <string name="nexo_continue_read">%1$s gelesen</string>
+    <string name="nexo_tpl_grid_small">Feines Raster</string>
+    <string name="nexo_paper_white">Weiß</string>
+    <string name="nexo_paper_blue">Blau</string>
+    <string name="nexo_paper_purple">Lila</string>
+    <string name="nexo_paper_green">Grün</string>
+    <string name="nexo_paper_yellow">Gelb</string>
+    <string name="nexo_paper_red">Rot</string>
+    <string name="nexo_paper_pink">Rosa</string>
+    <string name="nexo_paper_teal">Türkis</string>
+    <string name="nexo_paper_grey">Grau</string>
 </resources>

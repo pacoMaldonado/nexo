@@ -418,6 +418,7 @@ internal object NotebookRenderer {
     }
 
     private fun drawTemplate(canvas: Canvas, template: String, w: Float, h: Float, paper: String) {
+        if (com.maldolabs.nexo.templates.NexoTemplateRenderer.draw(canvas, template, w, h, paper)) return
         val dark = PagePaper.dark(paper)
         if (template == "blank") return
         // Rules read clearly without competing with the ink; thumbnails (small) get a touch more contrast.

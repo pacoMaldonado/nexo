@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,8 +60,9 @@ internal fun ColumnScope.TemplatesPanel(
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val aspect = notebook.widePageAspect ?: 0f
     val shape = pageHeightRatio(aspect)
-    val tabs = listOf("Custom", "Recent", "General", "Learn", "Planner", "Write", "Work", "Art")
+    val tabs = listOf("Custom", com.maldolabs.nexo.templates.NexoPaper.SHELF, "Recent", "General", "Learn", "Planner", "Write", "Work", "Art")
     val active = tab.takeIf { it in tabs } ?: "General"
+    var nexoColour by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parse(page.template)?.second?.id ?: com.maldolabs.nexo.templates.NexoPaper.WHITE) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     deleting?.let { id -> DeleteOwnTemplateDialog(onConfirm = { own.api.onDelete(id); deleting = null }, onDismiss = { deleting = null }) }
     FlatBar(flow = false) {
@@ -89,7 +91,14 @@ internal fun ColumnScope.TemplatesPanel(
                     NotebookPageThumbnail(preview, Modifier.fillMaxSize(), bordered = false, pageAspect = itemAspect.takeIf { it > 0f })
                 }
             } else {
-                val shown = NotebookTemplateCatalog.inCategory(active, recent)
+                val nexo = active == com.maldolabs.nexo.templates.NexoPaper.SHELF
+                val shown = if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour) else NotebookTemplateCatalog.inCategory(active, recent)
+                if (nexo) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-colours") {
+                    com.maldolabs.nexo.templates.NexoColourChips(nexoColour, MaterialTheme.colorScheme.primary) { colour ->
+                        nexoColour = colour
+                        com.maldolabs.nexo.templates.NexoPaper.recoloured(page.template, colour)?.let(onBuiltIn)
+                    }
+                }
                 items(shown, key = { it.id }) { paper ->
                     val name = templateName(paper)
                     val on = page.template == paper.id

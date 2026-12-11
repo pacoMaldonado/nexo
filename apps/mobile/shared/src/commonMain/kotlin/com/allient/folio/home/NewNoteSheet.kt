@@ -133,7 +133,10 @@ internal fun NewNoteSheet(
     val orientation = stringResource(if (landscape) Res.string.new_note_horizontal else Res.string.new_note_vertical)
     deleting?.let { id -> DeleteOwnTemplateDialog(onConfirm = { own?.onDelete(id); deleting = null }, onDismiss = { deleting = null }) }
     val caption = NewNotePage.size(sizeId).let { stringResource(Res.string.new_note_shape_detail, it.id, if (landscape) it.heightMm else it.widthMm, if (landscape) it.widthMm else it.heightMm, orientation) }
-    val shown = if (activeTab == "Custom") emptyList() else NotebookTemplateCatalog.inCategory(activeTab)
+    // Nexo's shelf shows its four pages in the colour picked above them; that colour stays while the sheet is open.
+    var nexoColour by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parse(template)?.second?.id ?: com.maldolabs.nexo.templates.NexoPaper.WHITE) }
+    val nexo = activeTab == com.maldolabs.nexo.templates.NexoPaper.SHELF
+    val shown = if (activeTab == "Custom") emptyList() else if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour) else NotebookTemplateCatalog.inCategory(activeTab)
     SheetScaffold(
         title = stringResource(Res.string.new_note_title), name = name, onName = onName, onClose = onClose, onCreate = onCreate,
         previewShape = shape, previewTag = "new-note-preview", previewDescription = stringResource(Res.string.new_note_preview),
@@ -159,6 +162,12 @@ internal fun NewNoteSheet(
                     item(key = "custom-add") { AddOwnTemplateTile(shape) { source -> own.onAdd(source, sizeId, landscape) } }
                     ownTemplateTiles(OwnTemplates.matching(own.items, landscape), own.items, { NewNotePage.shape(sizeId, it.landscape) }, { template == NewNotePage.CUSTOM_PREFIX + it.id },
                         { onTemplate(NewNotePage.CUSTOM_PREFIX + it.id) }, { deleting = it }) { item -> draw(NewNotePage.CUSTOM_PREFIX + item.id, stored, NewNotePage.pageAspect(sizeId, item.landscape), Modifier.fillMaxSize()) }
+                }
+                if (nexo) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-colours") {
+                    com.maldolabs.nexo.templates.NexoColourChips(nexoColour, primary) { colour ->
+                        nexoColour = colour
+                        com.maldolabs.nexo.templates.NexoPaper.recoloured(template, colour)?.let(onTemplate)
+                    }
                 }
                 items(shown, key = { it.id }) { paper ->
                     val on = template == paper.id

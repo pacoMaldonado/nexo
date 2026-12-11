@@ -8,7 +8,9 @@ import org.jetbrains.compose.resources.stringResource
 // Display names for the built-in template catalog and infinite paper. The IDs (and the English names kept next to
 // them) are stored and compared; only these labels are translated. Unknown IDs fall back to the stored English name.
 
-internal fun templateNameRes(id: String): StringResource? = when (id) {
+internal fun templateNameRes(id: String): StringResource? = com.maldolabs.nexo.templates.NexoPaper.parse(id)?.let { (body, _) ->
+    when (body) { "blank" -> Res.string.template_blank; "lined" -> Res.string.template_lined; "grid" -> Res.string.template_grid; else -> Res.string.nexo_tpl_grid_small }
+} ?: when (id) {
     "blank" -> Res.string.template_blank; "lined" -> Res.string.template_lined; "wide-ruled" -> Res.string.template_wide_ruled
     "margin-ruled" -> Res.string.template_margin_ruled
     "grid" -> Res.string.template_grid; "big-grid" -> Res.string.template_big_grid; "dots" -> Res.string.template_dots
@@ -47,6 +49,7 @@ internal fun templateCategoryRes(category: String): StringResource? = when (cate
     "Planner" -> Res.string.template_category_planner; "Work" -> Res.string.template_category_work; "Learn" -> Res.string.template_category_learn
     "Art" -> Res.string.template_category_art; "Custom" -> Res.string.template_category_custom; "Recommended" -> Res.string.template_category_recommended
     "Write" -> Res.string.template_category_write
+    com.maldolabs.nexo.templates.NexoPaper.SHELF -> Res.string.nexo_tpl_shelf
     else -> null
 }
 
