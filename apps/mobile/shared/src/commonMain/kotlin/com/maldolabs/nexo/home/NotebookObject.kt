@@ -47,7 +47,9 @@ val SpiralOverhang: Dp = 8.dp
  * Nothing is clipped: the rings stand out of the cover by [SpiralOverhang].
  */
 @Composable
-fun NotebookObject(style: CoverStyle, canvas: Boolean, favorite: Boolean, modifier: Modifier = Modifier) {
+fun NotebookObject(style: CoverStyle, canvas: Boolean, favorite: Boolean, modifier: Modifier = Modifier,
+                   /** The notebook's own picture, drawn over the cover colour; the sheen still lies on top. */
+                   photo: (@Composable (Modifier) -> Unit)? = null) {
     // A canvas sits low in the space, resting on the shelf like the notebooks: resting on the shelf without leaving a hole above it.
     BoxWithConstraints(modifier.aspectRatio(.75f), contentAlignment = if (canvas) BiasAlignment(0f, .8f) else Alignment.BottomCenter) {
         // Sizes follow the object: a list thumbnail gets smaller rings than a grid tile.
@@ -77,8 +79,8 @@ fun NotebookObject(style: CoverStyle, canvas: Boolean, favorite: Boolean, modifi
                     val sheen = Brush.linearGradient(
                         0f to Color.White.copy(alpha = .16f), .4f to Color.Transparent, 1f to Color.Black.copy(alpha = .08f),
                         start = Offset.Zero, end = Offset(size.width, size.height * .9f))
-                    onDrawBehind { texture(); drawRect(sheen) }
-                })
+                    onDrawWithContent { if (photo == null) texture(); drawContent(); drawRect(sheen) }
+                }) { photo?.invoke(Modifier.matchParentSize()) }
             if (favorite) Canvas(Modifier.matchParentSize()) { drawRibbon(scale) }
             Canvas(Modifier.matchParentSize()) { drawSpiral(canvas, scale) }
         }

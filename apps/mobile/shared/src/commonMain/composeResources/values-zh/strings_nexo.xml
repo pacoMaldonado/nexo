@@ -15,4 +15,10 @@
     <string name="nexo_cover_linen">亚麻</string>
     <string name="nexo_cover_leather">黑色皮革</string>
     <string name="nexo_cover_pages_canvas">画布</string>
+    <string name="nexo_cover_photo">你的照片</string>
+    <string name="nexo_cover_gallery">图库</string>
+    <string name="nexo_cover_camera">相机</string>
+    <string name="nexo_continue">继续</string>
+    <string name="nexo_continue_page">第 %1$d 页，共 %2$d 页</string>
+    <string name="nexo_continue_read">已读 %1$s</string>
 </resources>

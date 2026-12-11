@@ -1459,8 +1459,10 @@ internal fun NotebookEditor(
                     }
                 }
                 "attachments" -> {
-                    if (notebook.attachments.isEmpty()) Text(stringResource(R.string.editor_no_attachments), fontSize = 13.sp, color = ChromeMuted)
-                    notebook.attachments.forEach { attachment ->
+                    // Nexo's cover photo is kept as an attachment but chosen from the library, so it is not listed here.
+                    val listed = notebook.attachments.filterNot(com.maldolabs.nexo.covers.CoverPhotos::isCover)
+                    if (listed.isEmpty()) Text(stringResource(R.string.editor_no_attachments), fontSize = 13.sp, color = ChromeMuted)
+                    listed.forEach { attachment ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(attachment.name, Modifier.weight(1f).clickable { runCatching { files.openAttachment(attachment) }.onFailure { message = resources.getString(R.string.editor_error_no_app) } }, fontSize = 13.sp)
                             InkToolButton(InkIcon.Trash, stringResource(R.string.editor_remove_attachment), { onNotebookChange(notebook.copy(attachments = notebook.attachments.filterNot { it.id == attachment.id })) }, tag = english.getString(R.string.editor_remove_attachment))

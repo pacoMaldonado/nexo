@@ -1,0 +1,86 @@
+package com.maldolabs.nexo.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import knotes.shared.generated.resources.Res
+import knotes.shared.generated.resources.nexo_continue
+import org.jetbrains.compose.resources.stringResource
+
+/** One thing to pick up again: a notebook or canvas (drawn with its cover) or a book (its own cover image). */
+class ContinueItem(
+    val key: String, val title: String, val detail: String, val progress: Float?,
+    val cover: @Composable (Modifier) -> Unit, val onOpen: () -> Unit,
+)
+
+private val Ink = Color(0xFF1E2B28)
+private val Muted = Color(0xFF66716D)
+private val Track = Color(0xFFDEDAD2)
+
+/**
+ * "Continue": the last notebooks or books opened, on top of the library, larger, with how far along they are. Most of
+ * the time the app is opened to go on with one of them. One card on a phone, two side by side from 560 dp.
+ */
+@Composable
+fun ContinueSection(items: List<ContinueItem>, accent: Color, modifier: Modifier = Modifier) {
+    if (items.isEmpty()) return
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val wide = maxWidth >= 560.dp
+        val shown = items.take(if (wide) 2 else 1)
+        Column {
+            Text(stringResource(Res.string.nexo_continue), Modifier.padding(bottom = 12.dp), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Ink)
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                shown.forEach { item -> ContinueCard(item, accent, Modifier.weight(1f)) }
+                // A lone card on a wide screen keeps its half width instead of stretching.
+                if (shown.size == 1 && wide) Box(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContinueCard(item: ContinueItem, accent: Color, modifier: Modifier) {
+    val shape = RoundedCornerShape(18.dp)
+    Row(modifier.heightIn(min = 104.dp).shadow(1.dp, shape).clip(shape).background(Color.White)
+        .clickable(role = Role.Button, onClick = item.onOpen).semantics(mergeDescendants = true) { contentDescription = "${item.title}, ${item.detail}" }
+        .testTag("continue-${item.key}").padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(60.dp).aspectRatio(.75f), contentAlignment = Alignment.Center) { item.cover(Modifier.fillMaxWidth()) }
+        Column(Modifier.weight(1f).padding(start = 16.dp)) {
+            Text(item.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.detail, Modifier.padding(top = 3.dp), fontSize = 13.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            item.progress?.let { done ->
+                Box(Modifier.padding(top = 12.dp).fillMaxWidth(.8f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Track)) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(done.coerceIn(0f, 1f)).background(accent))
+                }
+            }
+        }
+    }
+}

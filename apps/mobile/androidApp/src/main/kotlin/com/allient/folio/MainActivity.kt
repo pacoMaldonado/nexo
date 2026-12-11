@@ -398,7 +398,12 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                             ) { texts -> withContext(Dispatchers.Main) { inkText = texts } }
                         }
                     }
+                    val takeCoverPhoto = com.maldolabs.nexo.covers.rememberCoverPhotoPicker(
+                        onSaved = { id, photo -> repository.saveNotes(repository.notebooks.map { if (it.id == id) com.maldolabs.nexo.covers.CoverPhotos.withPhoto(it, photo) else it }) },
+                        onError = { importError = it })
                     com.allient.folio.home.NotebookHome(
+                        coverPhoto = { id, modifier -> repository.notebooks.firstOrNull { it.id == id }?.let(com.maldolabs.nexo.covers.CoverPhotos::of)?.let { com.maldolabs.nexo.covers.CoverPhotoImage(it.path, modifier) } },
+                        onCoverPhoto = { id, source -> takeCoverPhoto(id, repository.notebooks.firstOrNull { it.id == id }?.infiniteCanvas == true, source) },
                         notebooks = notebooks.map { note -> com.allient.folio.home.HomeNotebook(
                             note.id, note.title, note.pages.size, note.folderId, note.favorite, note.openedAt, note.updatedAt,
                             dateFormat.format(java.util.Date(note.updatedAt)),

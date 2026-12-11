@@ -11,6 +11,9 @@ enum class CoverMaterial { Plain, Kraft, Linen, Leather }
 data class CoverStyle(val id: String, val color: Color, val material: CoverMaterial = CoverMaterial.Plain)
 
 object NotebookCovers {
+    /** The notebook shows its own photo (kept by the host); the drawn cover picked from its id stays the fallback. */
+    const val PHOTO = "photo"
+
     val all = listOf(
         CoverStyle("sage", Color(0xFF2F7A68)),
         CoverStyle("navy", Color(0xFF26364F)),
@@ -34,5 +37,5 @@ object NotebookCovers {
         all.firstOrNull { it.id == stored } ?: all[(notebookId.hashCode() and Int.MAX_VALUE) % all.size]
 
     /** [id] if it is a cover this version knows, else "" (nothing stored). */
-    fun stored(id: String): String = id.takeIf { value -> all.any { it.id == value } }.orEmpty()
+    fun stored(id: String): String = id.takeIf { value -> value == PHOTO || all.any { it.id == value } }.orEmpty()
 }

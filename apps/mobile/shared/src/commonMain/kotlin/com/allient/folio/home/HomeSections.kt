@@ -79,6 +79,8 @@ internal fun LibraryTile(
     selected: Boolean?, highlighted: Boolean = false, subtitleColor: Color = HomeMuted, previewBackground: Color = Color.White,
     /** False for objects that draw their own shape and shadow (Nexo's notebook covers): no white card, border or clip. */
     framed: Boolean = true,
+    /** Width / height of the unframed preview: folders sit in a shorter space than notebooks. */
+    previewAspect: Float = .75f,
     preview: @Composable BoxScope.() -> Unit,
 ) {
     val style = LocalHomeStyle.current
@@ -90,7 +92,7 @@ internal fun LibraryTile(
             preview()
             if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd).padding(7.dp))
         }
-        else Box(Modifier.fillMaxWidth().aspectRatio(.75f).then(if (marked) Modifier.border(2.dp, style.accent, shape) else Modifier)
+        else Box(Modifier.fillMaxWidth().aspectRatio(previewAspect).then(if (marked) Modifier.border(2.dp, style.accent, shape) else Modifier)
             .background(if (highlighted) style.soft else Color.Transparent, shape).padding(6.dp), contentAlignment = Alignment.BottomCenter) {
             preview()
             if (selected != null) SelectionMark(selected, Modifier.align(Alignment.TopEnd).padding(4.dp))

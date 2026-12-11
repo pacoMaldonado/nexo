@@ -19,6 +19,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,6 +41,9 @@ import com.allient.folio.FolioDialogSurface
 import knotes.shared.generated.resources.Res
 import knotes.shared.generated.resources.nexo_cover
 import knotes.shared.generated.resources.nexo_cover_blush
+import knotes.shared.generated.resources.nexo_cover_camera
+import knotes.shared.generated.resources.nexo_cover_gallery
+import knotes.shared.generated.resources.nexo_cover_photo
 import knotes.shared.generated.resources.nexo_cover_colour
 import knotes.shared.generated.resources.nexo_cover_done
 import knotes.shared.generated.resources.nexo_cover_kraft
@@ -66,6 +70,8 @@ private val Muted = Color(0xFF66716D)
 fun CoverPickerDialog(
     title: String, canvas: Boolean, favorite: Boolean, current: CoverStyle, accent: Color,
     showCovers: Boolean, onShowCovers: (Boolean) -> Unit, onChoose: (CoverStyle) -> Unit, onDismiss: () -> Unit,
+    /** The notebook's own photo, when it shows one, and how to take a new one ("gallery" or "camera"); no Photo row when null. */
+    photo: (@Composable (Modifier) -> Unit)? = null, onPhoto: ((String) -> Unit)? = null,
 ) {
     Dialog(onDismiss) {
         FolioDialogSurface(Modifier.widthIn(max = 520.dp).fillMaxWidth().testTag("cover-picker")) {
@@ -74,10 +80,21 @@ fun CoverPickerDialog(
                 Text(title, Modifier.padding(top = 2.dp), fontSize = 13.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Box(Modifier.padding(top = 18.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Desk).padding(vertical = 22.dp),
                     contentAlignment = Alignment.Center) {
-                    NotebookObject(current, canvas, favorite, Modifier.width(150.dp))
+                    NotebookObject(current, canvas, favorite, Modifier.width(150.dp), photo)
                 }
-                SwatchRow(stringResource(Res.string.nexo_cover_colour), NotebookCovers.colours, current, accent, onChoose)
-                SwatchRow(stringResource(Res.string.nexo_cover_material), NotebookCovers.materials, current, accent, onChoose)
+                SwatchRow(stringResource(Res.string.nexo_cover_colour), NotebookCovers.colours, if (photo != null) null else current, accent, onChoose)
+                SwatchRow(stringResource(Res.string.nexo_cover_material), NotebookCovers.materials, if (photo != null) null else current, accent, onChoose)
+                if (onPhoto != null) {
+                    Text(stringResource(Res.string.nexo_cover_photo), Modifier.padding(top = 20.dp, bottom = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton({ onPhoto("gallery") }, Modifier.weight(1f).heightIn(min = 48.dp).testTag("cover-gallery"), shape = RoundedCornerShape(14.dp)) {
+                            Text(stringResource(Res.string.nexo_cover_gallery), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        OutlinedButton({ onPhoto("camera") }, Modifier.weight(1f).heightIn(min = 48.dp).testTag("cover-camera"), shape = RoundedCornerShape(14.dp)) {
+                            Text(stringResource(Res.string.nexo_cover_camera), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
                 Row(Modifier.padding(top = 20.dp).fillMaxWidth().heightIn(min = 56.dp)
                     .toggleable(showCovers, role = Role.Switch, onValueChange = onShowCovers).testTag("cover-show"),
                     verticalAlignment = Alignment.CenterVertically) {
@@ -96,11 +113,11 @@ fun CoverPickerDialog(
 }
 
 @Composable
-private fun SwatchRow(label: String, styles: List<CoverStyle>, current: CoverStyle, accent: Color, onChoose: (CoverStyle) -> Unit) {
+private fun SwatchRow(label: String, styles: List<CoverStyle>, current: CoverStyle?, accent: Color, onChoose: (CoverStyle) -> Unit) {
     Text(label, Modifier.padding(top = 20.dp, bottom = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.Medium)
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         styles.forEach { style ->
-            val chosen = style.id == current.id
+            val chosen = style.id == current?.id
             val name = stringResource(style.label)
             // 48 dp touch targets; the swatch itself is a small cover so the material shows.
             Box(Modifier.size(48.dp, 60.dp).clip(RoundedCornerShape(10.dp))

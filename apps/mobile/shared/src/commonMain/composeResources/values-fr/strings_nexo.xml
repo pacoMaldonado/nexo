@@ -15,4 +15,10 @@
     <string name="nexo_cover_linen">Lin</string>
     <string name="nexo_cover_leather">Cuir noir</string>
     <string name="nexo_cover_pages_canvas">Canevas</string>
+    <string name="nexo_cover_photo">Votre photo</string>
+    <string name="nexo_cover_gallery">Galerie</string>
+    <string name="nexo_cover_camera">Appareil photo</string>
+    <string name="nexo_continue">Reprendre</string>
+    <string name="nexo_continue_page">Page %1$d sur %2$d</string>
+    <string name="nexo_continue_read">%1$s lu</string>
 </resources>
