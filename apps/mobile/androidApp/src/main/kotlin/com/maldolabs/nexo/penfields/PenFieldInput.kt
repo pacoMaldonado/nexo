@@ -83,6 +83,17 @@ internal object PenFieldInput {
 
     fun close() { session?.dismiss(); session = null }
 
+    /** Where the user moved the open pad to; every new pad starts again at the bottom of the screen. */
+    private val place = Place()
+
+    internal class Place {
+        private val moved = mutableMapOf<Int, Pair<Int, Int>>()
+        fun offset(key: Int, bottom: Int): Pair<Int, Int> = moved[key] ?: (0 to bottom)
+        fun remember(key: Int, x: Int, y: Int) { moved[key] = x to y }
+        fun forget(key: Int) { moved.remove(key) }
+        fun reset() = moved.clear()
+    }
+
     internal fun keyboard(field: View) {
         field.context.getSystemService(InputMethodManager::class.java)?.showSoftInput(field, 0)
     }
@@ -106,6 +117,7 @@ internal object PenFieldInput {
 
         fun show() {
             hideKeyboard()
+            place.reset()
             val activity = context.findActivity()
             val lifecycle = root.findViewTreeLifecycleOwner() ?: field.findViewTreeLifecycleOwner() ?: activity
             val saved = root.findViewTreeSavedStateRegistryOwner() ?: field.findViewTreeSavedStateRegistryOwner() ?: activity
@@ -124,7 +136,11 @@ internal object PenFieldInput {
                 isClippingEnabled = true
                 elevation = 16 * metrics.density
                 setBackgroundDrawable(null)
-                showAtLocation(root, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, 0, (12 * metrics.density).toInt() + bottomInset(root))
+                // Placed on the screen, not in the field's window: in a dialog, the window's own bottom would put the pad
+                // over the very field being written in.
+                if (android.os.Build.VERSION.SDK_INT >= 29) setIsLaidOutInScreen(true)
+                val (x, y) = place.offset(screenKey(), bottomGap())
+                showAtLocation(root, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, x, y)
             }
             // A popup's window has no lifecycle of its own; Compose looks for one at the window's root before the first frame.
             view.rootView.setViewTreeLifecycleOwner(lifecycle)
@@ -138,11 +154,29 @@ internal object PenFieldInput {
 
         fun hideKeyboard() { if (session === this || session == null) imm?.hideSoftInputFromWindow(field.windowToken, 0) }
 
-        /** Moves the pad by a drag of its grip. */
+        private fun bottomGap() = (12 * context.resources.displayMetrics.density).toInt() + bottomInset(root)
+        private fun screenKey() = context.resources.configuration.orientation
+
+        /** Moves the pad by a drag of its handle, kept on screen. */
         fun moveBy(dx: Int, dy: Int) {
             val window = popup ?: return
-            val at = IntArray(2).also { window.contentView.getLocationOnScreen(it) }
-            window.update(at[0] + dx, at[1] + dy, -1, -1)
+            val metrics = context.resources.displayMetrics
+            val content = window.contentView
+            val spareX = ((metrics.widthPixels - content.width) / 2).coerceAtLeast(0)
+            val top = androidx.core.view.ViewCompat.getRootWindowInsets(root)?.getInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars())?.top ?: 0
+            val (x, y) = place.offset(screenKey(), bottomGap())
+            val nx = (x + dx).coerceIn(-spareX, spareX)
+            // Offsets from the bottom of the screen: dragging down lowers the pad.
+            val ny = (y - dy).coerceIn(bottomGap(), (metrics.heightPixels - content.height - top).coerceAtLeast(bottomGap()))
+            place.remember(screenKey(), nx, ny)
+            window.update(nx, ny, -1, -1)
+        }
+
+        /** Back to the bottom of the screen (a double tap on the handle). */
+        fun toBottom() {
+            place.forget(screenKey())
+            val (x, y) = place.offset(screenKey(), bottomGap())
+            popup?.update(x, y, -1, -1)
         }
 
         fun dismiss() {

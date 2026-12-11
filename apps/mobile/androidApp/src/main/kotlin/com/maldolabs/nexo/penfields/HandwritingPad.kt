@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -143,12 +144,18 @@ internal fun HandwritingPad(session: PenFieldInput.PadSession) {
     }
 
     Column(Modifier.fillMaxWidth().shadow(14.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(Card)
-        .border(1.dp, Line, RoundedCornerShape(22.dp)).padding(start = 10.dp, end = 10.dp, top = 4.dp, bottom = 10.dp).testTag("pen-pad")) {
+        .border(1.dp, Line, RoundedCornerShape(22.dp)).padding(start = 10.dp, end = 10.dp, bottom = 10.dp).testTag("pen-pad")) {
+        // The handle across the top: drag it (pen or finger) to move the pad off whatever it covers; a double tap
+        // sends it back to the bottom of the screen.
+        val move = Modifier.pointerInput(Unit) {
+            detectDragGestures { change, amount -> change.consume(); session.moveBy(amount.x.roundToInt(), amount.y.roundToInt()) }
+        }.pointerInput(Unit) { detectTapGestures(onDoubleTap = { session.toBottom() }) }
+        Box(Modifier.fillMaxWidth().height(22.dp).then(move).semantics { contentDescription = context.getString(R.string.nexo_pad_move) }
+            .testTag("pen-pad-handle"), contentAlignment = Alignment.Center) {
+            Box(Modifier.width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Line))
+        }
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            // Drag the grip to move the pad off whatever it covers.
-            Box(Modifier.size(48.dp).pointerInput(Unit) {
-                detectDragGestures { change, amount -> change.consume(); session.moveBy(amount.x.roundToInt(), amount.y.roundToInt()) }
-            }.semantics { contentDescription = context.getString(R.string.nexo_pad_move) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).then(move).semantics { contentDescription = context.getString(R.string.nexo_pad_move) }, contentAlignment = Alignment.Center) {
                 LucideGlyph(Lucide.GripHorizontal, Modifier.size(22.dp), Muted)
             }
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
