@@ -479,10 +479,11 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                             repository.markOpened(id)
                             openNotebookId = id
                         },
-                        onCreate = { name, template, folder, infiniteCanvas, paperColor, pageAspect, done ->
+                        onCreate = { name, template, folder, infiniteCanvas, paperColor, pageAspect, cover, done ->
                             val aspect = if (infiniteCanvas || pageAspect !in WIDE_PAGE_ASPECT_RANGE) 0f else pageAspect
                             fun create(first: NotebookPage) {
-                                val created = Notebook(title = name, pages = listOf(first), folderId = folder, openedAt = System.currentTimeMillis(), infiniteCanvas = infiniteCanvas, pageAspect = aspect)
+                                val created = Notebook(title = name, pages = listOf(first), folderId = folder, openedAt = System.currentTimeMillis(), infiniteCanvas = infiniteCanvas, pageAspect = aspect,
+                                    cover = com.maldolabs.nexo.home.NotebookCovers.stored(cover))
                                 repository.saveNotes(listOf(created) + repository.notebooks)
                                 AppAnalytics.event("notebook_created", "kind" to if (infiniteCanvas) "canvas" else "pages")
                                 openNotebookId = created.id

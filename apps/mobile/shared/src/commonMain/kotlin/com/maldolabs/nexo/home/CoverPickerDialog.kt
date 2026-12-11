@@ -114,7 +114,7 @@ private fun SwatchRow(label: String, styles: List<CoverStyle>, current: CoverSty
     }
 }
 
-private val CoverStyle.label: StringResource get() = when (id) {
+internal val CoverStyle.label: StringResource get() = when (id) {
     "navy" -> Res.string.nexo_cover_navy
     "wine" -> Res.string.nexo_cover_wine
     "mustard" -> Res.string.nexo_cover_mustard

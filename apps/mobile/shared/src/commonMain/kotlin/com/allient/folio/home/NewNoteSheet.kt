@@ -105,6 +105,8 @@ internal fun NewNoteSheet(
     preview: PagePreview?, own: OwnTemplates?, onClose: () -> Unit, onCreate: () -> Unit,
     /** The saved custom paper colours with their names, and how to change them; [colourPicker] is the host's picker, without it the menu has no "Custom…". */
     colourBook: PaperColourBook = PaperColourBook(), colourPicker: ColourPicker? = null,
+    /** Nexo: the new notebook's cover id; the Cover menu is hidden when null (covers turned off). */
+    cover: String? = null, onCover: (String) -> Unit = {},
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val shape = NewNotePage.shape(sizeId, landscape)
@@ -147,6 +149,7 @@ internal fun NewNoteSheet(
                 FlatSelect("new-note-size", stringResource(Res.string.new_note_size), NewNotePage.sizes.map { Choice(it.id, it.id) }, sizeId, onSize, null)
                 FlatSelect("new-note-orientation", stringResource(Res.string.new_note_orientation), listOf(Choice("vertical", vertical, page("vertical")), Choice("horizontal", horizontal, page("horizontal"))),
                             if (landscape) "horizontal" else "vertical", { onLandscape(it == "horizontal") }, page(if (landscape) "horizontal" else "vertical"))
+                if (cover != null) com.maldolabs.nexo.home.CoverField("new-note-cover", cover, canvas = false, onCover)
 
             }
         },

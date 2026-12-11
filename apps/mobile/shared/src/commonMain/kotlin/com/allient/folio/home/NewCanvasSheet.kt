@@ -38,6 +38,8 @@ internal fun NewCanvasSheet(
     name: String, onName: (String) -> Unit, template: String, onTemplate: (String) -> Unit,
     openingZoom: Float, onOpeningZoom: ((Float) -> Unit)?, onClose: () -> Unit, onCreate: () -> Unit,
     colourBook: PaperColourBook = PaperColourBook(), colourPicker: ColourPicker? = null,
+    /** Nexo: the new canvas's cover id; the Cover menu is hidden when null (covers turned off). */
+    cover: String? = null, onCover: (String) -> Unit = {},
 ) {
     val paper = remember(template) { InfinitePaper.parse(template) ?: InfinitePaper() }
     val spacingLabel = stringResource(Res.string.home_spacing, paper.spacing)
@@ -56,6 +58,7 @@ internal fun NewCanvasSheet(
                 // Issue #14: the zoom canvases open at (one setting for every canvas, also in the editor's Zoom panel).
                 if (onOpeningZoom != null) FlatSelect("infinite-opening-zoom", "", NewCanvas.zoomLevels.map { Choice("$it", NewCanvas.zoomLabel(it)) }, "${NewCanvas.nearestZoom(openingZoom)}",
                     { onOpeningZoom(it.toFloat()) }, null, triggerLabel = { opensAt })
+                if (cover != null) com.maldolabs.nexo.home.CoverField("infinite-cover", cover, canvas = true, onCover)
             }
         },
         tabs = { SheetTabs(listOf("paper" to stringResource(Res.string.new_canvas_tab_paper)), "paper", {}, "new-canvas-tab") },

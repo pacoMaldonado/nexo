@@ -110,7 +110,7 @@ fun NotebookHome(
     onSettingsChange: (LibrarySettings) -> Unit, onImport: () -> Unit,
     onOpen: (String) -> Unit,
     /** Name, template (an infinite paper for canvases), folder, infinite, then for pages the paper colour ("" white) and page shape (0 = portrait), and a callback the host calls with true once the note exists (the sheet closes) or false after showing an error (the sheet stays, draft kept). */
-    onCreate: (String, String, String?, Boolean, String, Float, (Boolean) -> Unit) -> Unit,
+    onCreate: (String, String, String?, Boolean, String, Float, String, (Boolean) -> Unit) -> Unit,
     /** Moves items of one kind ("note", "book" or "folder") to Trash. */
     onTrash: (String, Set<String>) -> Unit, onFavorite: (String) -> Unit, onMove: (String, String?) -> Unit,
     thumbnail: @Composable (String, Modifier) -> Unit,
@@ -164,6 +164,8 @@ fun NotebookHome(
     var sidebarPinned by rememberSaveable { mutableStateOf(true) }
     var selecting by rememberSaveable { mutableStateOf(false) }
     var coverNoteId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The cover a new notebook or canvas gets: a different one each time the sheet opens, so new ones vary.
+    var draftCover by rememberSaveable(screen == "create") { mutableStateOf(NotebookCovers.all.random().id) }
     var selected by rememberSaveable(saver = listSaver<MutableState<Set<String>>, String>({ it.value.toList() }, { mutableStateOf(it.toSet()) })) { mutableStateOf(setOf()) }
     var folds by remember { mutableStateOf(mapOf<String, Boolean>()) }
     var bulkMove by rememberSaveable { mutableStateOf(false) }
@@ -331,19 +333,21 @@ fun NotebookHome(
                     })
                     "create" -> if (infiniteCanvas) NewCanvasSheet(draftName, { draftName = it }, infinitePattern, { infinitePattern = it }, canvasOpeningZoom, onCanvasOpeningZoom,
                         colourBook = PaperColourBook(newNoteMemory, onNewNoteMemory), colourPicker = colourPicker,
+                        cover = if (preferences.showCovers) draftCover else null, onCover = { draftCover = it },
                         onClose = { changeScreen("home") },
-                        onCreate = { if (draftName.isNotBlank() && !creating) { creating = true; onCreate(draftName.trim(), infinitePattern, currentFolder?.id, true, "", 0f) { ok ->
+                        onCreate = { if (draftName.isNotBlank() && !creating) { creating = true; onCreate(draftName.trim(), infinitePattern, currentFolder?.id, true, "", 0f, draftCover) { ok ->
                             creating = false
                             // A custom colour is kept as a recent only once the canvas exists.
                             if (ok) { screen = "home"; onNewNoteMemory { it.withRecent(InfinitePaper.parse(infinitePattern)?.color.orEmpty()) } } } } })
                     else NewNoteSheet(draftName, { draftName = it }, selection, { selection = it }, paperColor, { paperColor = it }, pageSize, { pageSize = it }, landscape, { landscape = it }, sheetTab, { sheetTab = it },
                         pagePreview ?: templatePreview?.let { draw -> { id, _, _, modifier -> draw(id, modifier) } }, ownTemplates,
                         onClose = { changeScreen("home") },
-                        onCreate = { if (draftName.isNotBlank() && !creating) { creating = true; onCreate(draftName.trim(), selection, currentFolder?.id, false, PagePaper.stored(paperColor), NewNotePage.pageAspect(pageSize, landscape)) { ok ->
+                        onCreate = { if (draftName.isNotBlank() && !creating) { creating = true; onCreate(draftName.trim(), selection, currentFolder?.id, false, PagePaper.stored(paperColor), NewNotePage.pageAspect(pageSize, landscape), draftCover) { ok ->
                             creating = false
                             // The choices are kept once the note exists, with a custom colour among the recent ones.
                             if (ok) { screen = "home"; onNewNoteMemory { it.copy(colour = paperMenuId(paperColor), sizeId = pageSize, landscape = landscape).withRecent(PagePaper.stored(paperColor)) } } } } },
-                        colourBook = PaperColourBook(newNoteMemory, onNewNoteMemory), colourPicker = colourPicker)
+                        colourBook = PaperColourBook(newNoteMemory, onNewNoteMemory), colourPicker = colourPicker,
+                        cover = if (preferences.showCovers) draftCover else null, onCover = { draftCover = it })
                     "trash" -> TrashScreen(trashItems, preferences.trashRetentionDays, now(), formatDate, preview = { item, modifier ->
                         when (item.kind) {
                             "note" -> thumbnail(item.id, modifier.padding(3.dp))
@@ -472,7 +476,9 @@ fun NotebookHome(
                                                         .combinedClickable(onClick = { if (selecting && folder != null) toggle(entry.key) else folderId = folder?.id ?: parentFolderId }, onLongClickLabel = stringResource(Res.string.home_folder_options),
                                                             onLongClick = { if (folder != null) detailsFolderId = folder.id })
                                                         .testTag("folder-$target").semantics { contentDescription = openFolderLabel },
-                                                    mark, highlighted = dragId != null && bounds[target]?.contains(dragPoint) == true, previewBackground = Color(0xFFFAFAFA)) {
+                                                    mark, highlighted = dragId != null && bounds[target]?.contains(dragPoint) == true, previewBackground = Color(0xFFFAFAFA),
+                                                    // Beside covers a folder is an object on the desk too, unless it shows a mosaic of its notes.
+                                                    framed = !(preferences.showCovers && grid && folder?.style != "mosaic")) {
                                                     val covers = if (folder?.style == "mosaic") folderPreviews[folder.id].orEmpty() else emptyList()
                                                     if (covers.isNotEmpty()) FolderMosaic(covers, itemPreview, Modifier.fillMaxSize().testTag("folder-cover-preview-$target"))
                                                     else FolderArtwork(folder?.color ?: "sage", folder?.style ?: "classic", if (grid) Modifier.fillMaxWidth(.85f).aspectRatio(1.35f) else Modifier.fillMaxWidth(.9f).aspectRatio(1.35f))
