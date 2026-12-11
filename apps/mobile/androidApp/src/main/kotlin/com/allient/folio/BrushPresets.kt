@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.content.SharedPreferences
@@ -41,7 +42,11 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 /** Brush presets in the `editor` preferences, shared by every screen that draws with notebook pens. */
-internal class BrushPresetStore(private val prefs: SharedPreferences) {
+internal class BrushPresetStore(internal val prefs: SharedPreferences) {
+    /** Nexo: presets kept but not shown on the pen bars (com.maldolabs.nexo.pens.PenBar). */
+    fun hidden(): Set<String> = prefs.getStringSet(HIDDEN, null)?.toSet().orEmpty()
+    fun saveHidden(ids: Set<String>) = prefs.edit().putStringSet(HIDDEN, ids).apply()
+
     /** [options] keeps the saved (creation) order; [presets] is the brush bar order. */
     class Snapshot(val options: List<BrushStyle>, val presets: List<BrushStyle>)
 
@@ -66,6 +71,8 @@ internal class BrushPresetStore(private val prefs: SharedPreferences) {
         return Snapshot(options, ordered)
     }
 
+    private companion object { const val HIDDEN = "nexo-pens-hidden" }
+
     fun save(options: List<BrushStyle>, presets: List<BrushStyle>) {
         prefs.edit().apply {
             putString("brush-presets-v2", org.json.JSONArray().apply { options.forEach { brush -> put(org.json.JSONObject().apply {
@@ -86,6 +93,22 @@ internal class BrushPresetsState(private val store: BrushPresetStore) {
     var presets by mutableStateOf(initial.presets); private set
     /** The brush in use; a screen may also put a non-preset brush (the eraser) here. */
     var selected by mutableStateOf(initial.options.first())
+    /** Nexo: presets kept in [options] but left off the pen bars; nothing is ever deleted by hiding it. */
+    var hidden by mutableStateOf(store.hidden()); private set
+    /** The pens the bars show, in bar order; never empty. */
+    val visible: List<BrushStyle> get() = presets.filter { it.presetId !in hidden }.ifEmpty { presets.take(1) }
+
+    fun setShown(id: String, shown: Boolean) {
+        hidden = if (shown) hidden - id else hidden + id
+        if (!shown && selected.presetId == id) visible.firstOrNull()?.let { selected = it }
+    }
+
+    /** Puts [first] at the start of the bar, in that order; the others keep theirs. */
+    fun arrange(first: List<String>) {
+        presets = first.mapNotNull { id -> presets.firstOrNull { it.presetId == id } } + presets.filter { it.presetId !in first }
+    }
+
+    init { com.maldolabs.nexo.pens.PenBar.seed(this, store.prefs) }
 
     fun update(brush: BrushStyle) {
         selected = brush
@@ -110,9 +133,12 @@ internal class BrushPresetsState(private val store: BrushPresetStore) {
 
     /** Moves preset [id] one slot in [direction] on the bar; false when it is already at that end. */
     fun move(id: String, direction: Int): Boolean {
-        val next = reorderByDrag(presets, id, direction, BrushStyle::presetId)
-        if (next === presets) return false
-        presets = next
+        // Among the pens on the bar: a hidden pen between two shown ones must not swallow the move.
+        val shown = visible
+        val next = reorderByDrag(shown, id, direction, BrushStyle::presetId)
+        if (next === shown) return false
+        val ids = next.map { it.presetId }.toSet()
+        presets = next + presets.filter { it.presetId !in ids }
         return true
     }
 
@@ -121,14 +147,14 @@ internal class BrushPresetsState(private val store: BrushPresetStore) {
         selected = restored.firstOrNull { it.presetId == selected.presetId } ?: restored.first()
     }
 
-    fun save() = store.save(options, presets)
+    fun save() { store.save(options, presets); store.saveHidden(hidden) }
 }
 
 /** Loads the presets when first composed (or when [key] changes) and saves every change. */
 @Composable
 internal fun rememberBrushPresetsState(prefs: SharedPreferences, key: Any? = null): BrushPresetsState {
     val state = remember(prefs, key) { BrushPresetsState(BrushPresetStore(prefs)) }
-    LaunchedEffect(state, state.options, state.presets) { state.save() }
+    LaunchedEffect(state, state.options, state.presets, state.hidden) { state.save() }
     return state
 }
 
@@ -174,11 +200,12 @@ internal fun BrushPresetBar(
                 }
             }
         }
-        LaunchedEffect(selectedId) {
+        LaunchedEffect(selectedId, presets.size) {
             val index = presets.indexOfFirst { it.presetId == selectedId }
             val visible = listState.layoutInfo.visibleItemsInfo
             if (index >= 0 && visible.isNotEmpty() && (index <= visible.first().index || index >= visible.last().index))
-                listState.animateScrollToItem((index - 2).coerceAtLeast(0))
+                // Keep up to two pens before it in view, fewer when the strip only fits one or two (phones).
+                listState.animateScrollToItem((index - ((visible.size - 1) / 2).coerceAtMost(2)).coerceAtLeast(0))
         }
         val scope = rememberCoroutineScope()
         val scrollable = listState.canScrollBackward || listState.canScrollForward

@@ -16,4 +16,13 @@
     <string name="nexo_pad_delete">Apagar</string>
     <string name="nexo_pad_space">Espaço</string>
     <string name="nexo_pad_enter">Enter</string>
+    <string name="nexo_pens_title">Canetas na barra</string>
+    <string name="nexo_pens_detail">Escolha quais canetas a barra de cima mostra. As ocultas mantêm cor e espessura e voltam quando você quiser.</string>
+    <string name="nexo_pens_on_bar">Na barra</string>
+    <string name="nexo_pens_hidden">Oculta</string>
+    <string name="nexo_pens_add">Adicionar caneta</string>
+    <string name="nexo_pens_add_detail">Uma nova caneta desse tipo entra na barra e abre seus ajustes.</string>
+    <string name="nexo_pens_rail">Personalizar barra lateral</string>
+    <string name="nexo_pens_done">Pronto</string>
+    <string name="nexo_pens_edit">Editar canetas</string>
 </resources>

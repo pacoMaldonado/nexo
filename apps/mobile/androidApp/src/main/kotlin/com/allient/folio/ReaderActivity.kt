@@ -280,7 +280,7 @@ class ReaderActivity : AppCompatActivity() {
         LaunchedEffect(penBrush.presetId) { settings.edit().putString("reader-selected-brush", penBrush.presetId).apply() }
         // The book pens (pen, highlighter, pencil on tablets) shown in the reader top bar.
         val compactReader = LocalConfiguration.current.screenWidthDp < 600
-        val readerSlots = readerBrushes(brushState.presets, brushState.selected)
+        val readerSlots = readerBrushes(brushState.visible, brushState.selected)
         // Drawing keeps only the reader top bar on screen (no floating bar); the rest of the chrome hides so the page takes ink.
         var readerNotice by remember { mutableStateOf<String?>(null) }
         // Picking a pen keeps the bar on screen, unless "Hide the bar while writing" is on: then it hides and a finger tap in

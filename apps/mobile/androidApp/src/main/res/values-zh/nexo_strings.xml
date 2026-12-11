@@ -16,4 +16,13 @@
     <string name="nexo_pad_delete">删除</string>
     <string name="nexo_pad_space">空格</string>
     <string name="nexo_pad_enter">回车</string>
+    <string name="nexo_pens_title">工具栏中的笔</string>
+    <string name="nexo_pens_detail">选择顶部工具栏显示哪些笔。隐藏的笔会保留颜色和粗细，随时可以再显示。</string>
+    <string name="nexo_pens_on_bar">在工具栏中</string>
+    <string name="nexo_pens_hidden">已隐藏</string>
+    <string name="nexo_pens_add">添加笔</string>
+    <string name="nexo_pens_add_detail">该类型的新笔会加入工具栏并打开其设置。</string>
+    <string name="nexo_pens_rail">自定义侧边栏</string>
+    <string name="nexo_pens_done">完成</string>
+    <string name="nexo_pens_edit">编辑笔</string>
 </resources>

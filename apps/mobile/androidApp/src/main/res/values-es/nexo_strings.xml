@@ -16,4 +16,13 @@
     <string name="nexo_pad_delete">Borrar</string>
     <string name="nexo_pad_space">Espacio</string>
     <string name="nexo_pad_enter">Intro</string>
+    <string name="nexo_pens_title">Plumas en la barra</string>
+    <string name="nexo_pens_detail">Elige qué plumas muestra la barra de arriba. Las ocultas conservan su color y grosor y puedes volver a mostrarlas cuando quieras.</string>
+    <string name="nexo_pens_on_bar">En la barra</string>
+    <string name="nexo_pens_hidden">Oculta</string>
+    <string name="nexo_pens_add">Agregar una pluma</string>
+    <string name="nexo_pens_add_detail">Una pluma nueva de ese tipo se agrega a la barra y se abren sus ajustes.</string>
+    <string name="nexo_pens_rail">Personalizar barra lateral</string>
+    <string name="nexo_pens_done">Listo</string>
+    <string name="nexo_pens_edit">Editar plumas</string>
 </resources>

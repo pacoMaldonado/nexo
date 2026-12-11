@@ -203,6 +203,8 @@ internal fun NotebookEditor(
     var selectedBrush by brushState::selected
     var previousPen by remember(notebook.id) { mutableStateOf(brushState.options.first()) }
     var showBrush by remember { mutableStateOf(false) }
+    /** Nexo: the pen bar editor (which pens the bar shows, add a pen). */
+    var showPenBar by remember { mutableStateOf(false) }
     var showPages by remember { mutableStateOf(false) }
     var focusMode by remember { mutableStateOf(startInFocusMode) }
     var pageLayout by remember { mutableStateOf(preferences.getString("pageLayout", "Single Page") ?: "Single Page") }
@@ -669,6 +671,9 @@ internal fun NotebookEditor(
     fun updateBrush(brush: BrushStyle) { brushState.update(brush); mode = CanvasMode.Write }
     fun addBrush() { brushState.add(if (selectedBrush.eraser) previousPen else selectedBrush); mode = CanvasMode.Write; showBrush = true }
     fun deleteBrush() { if (brushState.delete()) mode = CanvasMode.Write }
+    if (showPenBar) com.maldolabs.nexo.pens.PenBarEditor(brushState,
+        onAdd = { type -> val added = brushState.add(type); laser.on = false; selectedBrush = added; mode = CanvasMode.Write; selectedIds = emptySet(); showPenBar = false; showBrush = true },
+        onCustomizeRail = { showPenBar = false; sheet = "customize toolbar" }) { showPenBar = false }
     fun stopRecording() {
         canvas?.flushInput()
         repository.stopRecording(notebook.id)
@@ -1777,12 +1782,14 @@ internal fun NotebookEditor(
                     // No title here: the pens get the room (the tab and the library name the notebook; More → Rename renames it).
                     // The pens take the free space, right next to the eraser; more scroll inside the strip.
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    BrushPresetBar(brushState.presets, selectedBrush.presetId, highlighted = !laser.on && !selectedBrush.eraser && mode == CanvasMode.Write && sheet == null,
-                        reselectOpensSettings = mode == CanvasMode.Write && !laser.on, maxVisible = brushState.presets.size, settingsOpen = showBrush, onSettingsOpenChange = { showBrush = it },
+                    BrushPresetBar(brushState.visible, selectedBrush.presetId, highlighted = !laser.on && !selectedBrush.eraser && mode == CanvasMode.Write && sheet == null,
+                        reselectOpensSettings = mode == CanvasMode.Write && !laser.on, maxVisible = brushState.visible.size, settingsOpen = showBrush, onSettingsOpenChange = { showBrush = it },
                         onSelect = { brush -> laser.on = false; selectedBrush = brush; mode = CanvasMode.Write; selectedIds = emptySet() }, onMove = brushState::move) {
                         BrushSettings(selectedBrush, brushState.options, ::updateBrush, ::addBrush, ::deleteBrush, ::pickPageColor)
                     }
                     }
+                    // Nexo: choose which pens the bar shows, or add one.
+                    InkToolButton(InkIcon.PlusSmall, stringResource(R.string.nexo_pens_edit), { showPenBar = true }, buttonSize = 28.dp, tag = "edit-pen-bar")
                     ChromeDivider()
                     InkToolButton(InkIcon.Eraser, stringResource(R.string.editor_eraser), {
                         laser.on = false
