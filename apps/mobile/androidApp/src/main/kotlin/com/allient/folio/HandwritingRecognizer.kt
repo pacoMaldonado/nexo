@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import com.google.mlkit.nl.languageid.LanguageIdentificationOptions

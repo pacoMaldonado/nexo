@@ -1,0 +1,12 @@
+Nexo
+Copyright 2026 Maldolabs
+
+This product is a modified version of Folio (https://github.com/allient/folio),
+Copyright Allient (https://allient.io), licensed under the Apache License, Version 2.0.
+See LICENSE for the license terms.
+
+Maldolabs changed Folio to run on Huawei tablets (HarmonyOS, M-Pencil), renamed it Nexo
+and added features of its own. Source files from Folio that Maldolabs changed say so in
+their first line; texts, icons and other resources changed for Nexo are recorded in
+this repository's git history. Code written for Nexo lives under the com.maldolabs.nexo
+packages, and the Nexo icon under packages/nexo-brand.

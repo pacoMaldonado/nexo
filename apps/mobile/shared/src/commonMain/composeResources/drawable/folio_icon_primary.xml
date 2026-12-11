@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporary Nexo icon: sage N on a cream rounded square. -->
+<!-- Nexo icon for the app's own screens (About): the linked N on a cream rounded square. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="512dp" android:height="512dp" android:viewportWidth="512" android:viewportHeight="512">
     <path android:fillColor="#FFF6F1E6" android:pathData="M112,0 H400 A112,112 0 0 1 512,112 V400 A112,112 0 0 1 400,512 H112 A112,112 0 0 1 0,400 V112 A112,112 0 0 1 112,0 Z"/>
-    <path android:fillColor="#FF2F7A68" android:pathData="M156.00,136.00 L204.00,136.00 L308.00,289.60 L308.00,136.00 L356.00,136.00 L356.00,376.00 L308.00,376.00 L204.00,222.40 L204.00,376.00 L156.00,376.00 Z"/>
+    <group android:scaleX="1.16732" android:scaleY="1.16732" android:translateX="-42.2490" android:translateY="-42.8327">
+        <path android:pathData="M159,352 V162.5 A23.5,23.5 0 0 1 203.5,152 L306.5,358.2 A24,24 0 0 0 352,347.5 V160" android:strokeColor="#FF2F7A68" android:strokeWidth="23" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:fillColor="#FF2F7A68" android:pathData="M127,352 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z M320,160 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z"/>
+        <path android:fillColor="#FF1E2B28" android:pathData="M148,352 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M341,160 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z"/>
+    </group>
 </vector>

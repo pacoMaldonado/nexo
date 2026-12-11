@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 

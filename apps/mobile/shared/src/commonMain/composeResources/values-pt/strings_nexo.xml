@@ -31,4 +31,9 @@
     <string name="nexo_paper_pink">Rosa</string>
     <string name="nexo_paper_teal">Turquesa</string>
     <string name="nexo_paper_grey">Cinza</string>
+    <string name="nexo_about_origin_title">Baseado no Folio</string>
+    <string name="nexo_about_origin_body">Nexo é um fork do Folio, o app de notas e leitor de PDF de código aberto criado pela Allient. A Maldolabs o adapta aos tablets Huawei, adiciona novos recursos e dá a ele um visual próprio.</string>
+    <string name="nexo_about_origin_credit">O motor de tinta, o leitor de PDF e EPUB, o formato .folio e quase tudo o que faz este app funcionar são trabalho da Allient, compartilhado sob a licença Apache 2.0. Obrigado.</string>
+    <string name="nexo_about_origin_github">Folio no GitHub</string>
+    <string name="nexo_about_origin_web">allient.io</string>
 </resources>

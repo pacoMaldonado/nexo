@@ -1,3 +1,4 @@
+# Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 # Folio release rules. R8 runs on release builds only (see build.gradle.kts).
 
 # Readable stack traces in Play Console (upload mapping.txt, fastlane does it with the AAB).

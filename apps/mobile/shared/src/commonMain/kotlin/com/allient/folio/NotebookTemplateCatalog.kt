@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 /** Built-in page layouts. IDs are persisted in NotebookPage.template; keep existing IDs stable. [name] and the categories are

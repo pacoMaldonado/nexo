@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporary Nexo symbol (tinted by FolioSymbol). -->
+<!-- Nexo symbol (the sidebar's wordmark), one colour: FolioSymbol tints it, so the node centres are left open. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="325dp" android:height="364dp" android:viewportWidth="325" android:viewportHeight="364">
-    <path android:fillColor="#FF2F7A68" android:pathData="M32.00,32.00 L94.64,32.00 L230.36,224.00 L230.36,32.00 L293.00,32.00 L293.00,332.00 L230.36,332.00 L94.64,140.00 L94.64,332.00 L32.00,332.00 Z"/>
+    <group android:scaleX="1.2" android:scaleY="1.2" android:translateX="-144.100" android:translateY="-125.200">
+        <path android:pathData="M159,352 V162.5 A23.5,23.5 0 0 1 203.5,152 L306.5,358.2 A24,24 0 0 0 352,347.5 V160" android:strokeColor="#FF2F7A68" android:strokeWidth="23" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:fillType="evenOdd" android:fillColor="#FF2F7A68" android:pathData="M127,352 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z M148,352 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M320,160 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z M341,160 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z"/>
+    </group>
 </vector>

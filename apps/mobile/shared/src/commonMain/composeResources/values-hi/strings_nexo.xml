@@ -31,4 +31,9 @@
     <string name="nexo_paper_pink">गुलाबी</string>
     <string name="nexo_paper_teal">फ़िरोज़ी</string>
     <string name="nexo_paper_grey">स्लेटी</string>
+    <string name="nexo_about_origin_title">Folio पर आधारित</string>
+    <string name="nexo_about_origin_body">Nexo, Allient के बनाए ओपन-सोर्स नोट्स और PDF रीडर ऐप Folio का फ़ोर्क है। Maldolabs इसे Huawei टैबलेट के लिए ढालता है, नई सुविधाएँ जोड़ता है और इसे अपना रूप देता है।</string>
+    <string name="nexo_about_origin_credit">इंक इंजन, PDF और EPUB रीडर, .folio फ़ॉर्मैट और इस ऐप को चलाने वाला ज़्यादातर काम Allient का है, जो Apache License 2.0 के तहत साझा किया गया है। धन्यवाद।</string>
+    <string name="nexo_about_origin_github">GitHub पर Folio</string>
+    <string name="nexo_about_origin_web">allient.io</string>
 </resources>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporary Nexo icon: sage N on cream, inside the 72 dp safe area of the 108 dp adaptive icon. -->
+<!-- Nexo icon: the linked N (one pen stroke joining two nodes) in sage, 46 dp across, well inside the 66 dp safe circle of the 108 dp
+     adaptive icon. Drawn from nexo-mark.svg (packages/nexo-brand). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF2F7A68" android:pathData="M38.00,36.00 L45.68,36.00 L62.32,59.04 L62.32,36.00 L70.00,36.00 L70.00,72.00 L62.32,72.00 L45.68,48.96 L45.68,72.00 L38.00,72.00 Z"/>
+    <group android:scaleX="0.17899" android:scaleY="0.17899" android:translateX="8.2675" android:translateY="8.1790">
+        <path android:pathData="M159,352 V162.5 A23.5,23.5 0 0 1 203.5,152 L306.5,358.2 A24,24 0 0 0 352,347.5 V160" android:strokeColor="#FF2F7A68" android:strokeWidth="23" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:fillColor="#FF2F7A68" android:pathData="M127,352 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z M320,160 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z"/>
+        <path android:fillColor="#FF1E2B28" android:pathData="M148,352 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z M341,160 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z"/>
+    </group>
 </vector>

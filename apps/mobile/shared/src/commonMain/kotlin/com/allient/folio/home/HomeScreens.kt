@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
 
 import knotes.shared.generated.resources.*
@@ -324,6 +325,10 @@ internal fun AboutScreen(version: String, onBack: () -> Unit) {
                             fontSize = 13.sp, color = HomeInk)
                     }
                 }
+                // Nexo: where this app comes from, before anything else.
+                com.maldolabs.nexo.home.OriginCard(style.accent, style.soft, style.card,
+                    onOpenGithub = { inAppBrowser?.invoke(com.allient.folio.FolioLinks.GITHUB) ?: uriHandler.openUri(com.allient.folio.FolioLinks.GITHUB) },
+                    onOpenAllient = { openAllient() })
                 Column(Modifier.padding(top = 24.dp).fillMaxWidth().clip(RoundedCornerShape(style.card)).background(style.soft.copy(alpha = .5f)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(Res.string.about_privacy_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = HomeInk)
                     Text(stringResource(Res.string.about_privacy_body),

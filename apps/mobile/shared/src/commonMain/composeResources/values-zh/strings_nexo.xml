@@ -31,4 +31,9 @@
     <string name="nexo_paper_pink">粉色</string>
     <string name="nexo_paper_teal">青绿色</string>
     <string name="nexo_paper_grey">灰色</string>
+    <string name="nexo_about_origin_title">基于 Folio</string>
+    <string name="nexo_about_origin_body">Nexo 是 Folio 的分支。Folio 是 Allient 开发的开源笔记和 PDF 阅读应用。Maldolabs 将其适配到华为平板，加入新功能，并赋予它自己的外观。</string>
+    <string name="nexo_about_origin_credit">墨迹引擎、PDF 和 EPUB 阅读器、.folio 格式以及让本应用运行的大部分内容都是 Allient 的成果，以 Apache License 2.0 许可共享。谢谢。</string>
+    <string name="nexo_about_origin_github">GitHub 上的 Folio</string>
+    <string name="nexo_about_origin_web">allient.io</string>
 </resources>

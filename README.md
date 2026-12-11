@@ -4,6 +4,10 @@ Nexo is a Maldolabs fork of [allient/folio](https://github.com/allient/folio) by
 licensed under the [Apache License 2.0](LICENSE). It adapts the app to Huawei tablets (HarmonyOS, M-Pencil) and
 adds its own features. Application ID: `com.maldolabs.nexo`.
 
+All credit for the original app (the ink engine, the PDF and EPUB reader, the `.folio` format and most of the
+app) goes to Allient and the Folio contributors. See [NOTICE](NOTICE) for what Maldolabs changed. The Nexo icon
+is in [packages/nexo-brand](packages/nexo-brand); Folio's name and logo are not used in the app.
+
 The rest of this file is the original project's README, kept for reference.
 
 ---
