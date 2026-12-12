@@ -59,6 +59,7 @@
     <string name="nexo_tasks_tags_hint">#livrable, appeler</string>
     <string name="nexo_tasks_save">Enregistrer</string>
     <string name="nexo_tasks_save_task">Enregistrer la tâche</string>
+    <string name="nexo_tasks_see_all">Tout voir</string>
     <string name="nexo_tasks_cancel">Annuler</string>
     <string name="nexo_tasks_delete">Supprimer</string>
     <string name="nexo_tasks_delete_question">Supprimer cette tâche ?</string>

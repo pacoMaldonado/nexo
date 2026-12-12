@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_nav_home">होम</string>
+    <string name="nexo_nav_notebooks">नोटबुक</string>
+    <string name="nexo_nav_reading">पढ़ना</string>
+    <string name="nexo_nav_boards">बोर्ड</string>
+    <string name="nexo_nav_settings">सेटिंग्स</string>
+    <string name="nexo_nav_menu">मेनू: फ़ोल्डर, हाल के, पसंदीदा, ट्रैश</string>
+    <string name="nexo_nav_create">बनाएँ</string>
+    <string name="nexo_nav_search">Nexo में खोजें</string>
+    <string name="nexo_nav_new_task">नया कार्य</string>
+</resources>

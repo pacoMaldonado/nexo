@@ -38,4 +38,5 @@
     <string name="nexo_about_origin_web">allient.io</string>
     <string name="nexo_pref_pen_fields">Le stylet écrit dans les champs de texte</string>
     <string name="nexo_pref_pen_fields_detail">Toucher avec le stylet un nom, une recherche ou tout champ de texte ouvre une zone d’écriture au lieu du clavier. Avec le doigt, le clavier s’ouvre toujours.</string>
+    <string name="nexo_continue_open">Continuer</string>
 </resources>

@@ -38,4 +38,5 @@
     <string name="nexo_about_origin_web">allient.io</string>
     <string name="nexo_pref_pen_fields">Stift schreibt in Textfelder</string>
     <string name="nexo_pref_pen_fields_detail">Ein Tippen mit dem Stift auf einen Namen, eine Suche oder ein anderes Textfeld öffnet ein Schreibfeld statt der Tastatur. Mit dem Finger erscheint weiter die Tastatur.</string>
+    <string name="nexo_continue_open">Weiterschreiben</string>
 </resources>

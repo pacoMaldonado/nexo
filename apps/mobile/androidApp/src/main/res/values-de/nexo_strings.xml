@@ -28,4 +28,6 @@
     <string name="nexo_eraser_highlighter_only">Nur Textmarker löschen</string>
     <string name="nexo_eraser_highlighter_only_hint">Der Radierer entfernt nur Textmarker und lässt die Schrift darunter stehen.</string>
     <string name="nexo_eraser_chip_highlighter">Nur Textmarker</string>
+    <string name="nexo_date_today">Heute, %1$s</string>
+    <string name="nexo_date_yesterday">Gestern, %1$s</string>
 </resources>

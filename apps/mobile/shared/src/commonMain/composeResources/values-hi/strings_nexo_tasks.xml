@@ -59,6 +59,7 @@
     <string name="nexo_tasks_tags_hint">#डिलीवरी, कॉल</string>
     <string name="nexo_tasks_save">सहेजें</string>
     <string name="nexo_tasks_save_task">कार्य सहेजें</string>
+    <string name="nexo_tasks_see_all">सभी देखें</string>
     <string name="nexo_tasks_cancel">रद्द करें</string>
     <string name="nexo_tasks_delete">हटाएँ</string>
     <string name="nexo_tasks_delete_question">यह कार्य हटाएँ?</string>

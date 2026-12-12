@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_nav_home">Accueil</string>
+    <string name="nexo_nav_notebooks">Carnets</string>
+    <string name="nexo_nav_reading">Lecture</string>
+    <string name="nexo_nav_boards">Tableaux</string>
+    <string name="nexo_nav_settings">Réglages</string>
+    <string name="nexo_nav_menu">Menu : dossiers, récents, favoris, corbeille</string>
+    <string name="nexo_nav_create">Créer</string>
+    <string name="nexo_nav_search">Rechercher dans Nexo</string>
+    <string name="nexo_nav_new_task">Nouvelle tâche</string>
+</resources>

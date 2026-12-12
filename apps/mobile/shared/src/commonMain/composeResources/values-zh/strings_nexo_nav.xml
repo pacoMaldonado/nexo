@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_nav_home">首页</string>
+    <string name="nexo_nav_notebooks">笔记本</string>
+    <string name="nexo_nav_reading">阅读</string>
+    <string name="nexo_nav_boards">白板</string>
+    <string name="nexo_nav_settings">设置</string>
+    <string name="nexo_nav_menu">菜单：文件夹、最近、收藏、回收站</string>
+    <string name="nexo_nav_create">新建</string>
+    <string name="nexo_nav_search">在 Nexo 中搜索</string>
+    <string name="nexo_nav_new_task">新建任务</string>
+</resources>

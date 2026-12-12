@@ -74,16 +74,18 @@ internal fun HomeSidebar(folders: List<NoteFolder>, current: String, trashCount:
 /** [tag] gives the test tag `sidebar-<tag>`, which stays English whatever the app language. */
 private fun SidebarItem(symbol: Symbol?, label: String, selected: Boolean, onClick: () -> Unit, tag: String, indent: Boolean = false, folder: NoteFolder? = null, depth: Int = 0, trailing: @Composable RowScope.() -> Unit = {}) {
     val style = LocalHomeStyle.current
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(style.item)).background(if (selected) style.soft else Color.Transparent)
+    // Nexo: Material 3 navigation drawer item: a full pill, the secondary container when selected.
+    val colors = com.maldolabs.nexo.design.NexoTheme.colors
+    Row(Modifier.fillMaxWidth().heightIn(min = if (indent) 48.dp else 56.dp).clip(RoundedCornerShape(28.dp)).background(if (selected) colors.secondaryContainer else Color.Transparent)
         .clickable(onClick = onClick).padding(start = if (indent) 40.dp + 16.dp * depth.coerceAtMost(4) else 12.dp, end = 4.dp)
         .testTag("sidebar-$tag").semantics { this.selected = selected },
         verticalAlignment = Alignment.CenterVertically) {
         when {
             folder != null -> FolderArtwork(folder.color, folder.style, Modifier.size(26.dp, 20.dp))
-            symbol != null -> HomeSymbol(symbol, Modifier.size(21.dp), tint = if (selected) style.accent else HomeInk)
+            symbol != null -> HomeSymbol(symbol, Modifier.size(22.dp), tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
         }
         Text(label, Modifier.weight(1f).padding(start = 14.dp), fontSize = if (indent) 14.sp else 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, color = if (selected) style.accent else HomeInk)
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
         trailing()
     }
 }

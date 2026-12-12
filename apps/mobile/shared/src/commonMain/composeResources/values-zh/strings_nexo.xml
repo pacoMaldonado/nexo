@@ -38,4 +38,5 @@
     <string name="nexo_about_origin_web">allient.io</string>
     <string name="nexo_pref_pen_fields">用笔在文本框中书写</string>
     <string name="nexo_pref_pen_fields_detail">用笔点按名称、搜索或任何文本框时，会打开书写板而不是键盘。用手指点按仍会打开键盘。</string>
+    <string name="nexo_continue_open">继续书写</string>
 </resources>

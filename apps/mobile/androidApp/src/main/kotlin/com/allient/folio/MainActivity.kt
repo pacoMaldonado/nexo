@@ -390,8 +390,8 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                     val homeBooks = remember(reader.documents, resources) { reader.documents.map { doc ->
                         com.allient.folio.home.HomeBook(doc.id, doc.title, doc.author, doc.format, doc.folderId, doc.favorite, doc.openedAt, doc.createdAt.takeIf { it > 0 } ?: doc.openedAt,
                             when {
-                                doc.openedAt > 0 -> resources.getString(R.string.main_book_read, dateFormat.format(java.util.Date(doc.openedAt)))
-                                doc.createdAt > 0 -> resources.getString(R.string.main_book_added, dateFormat.format(java.util.Date(doc.createdAt)))
+                                doc.openedAt > 0 -> resources.getString(R.string.main_book_read, com.maldolabs.nexo.home.FriendlyDates.format(context, doc.openedAt))
+                                doc.createdAt > 0 -> resources.getString(R.string.main_book_added, com.maldolabs.nexo.home.FriendlyDates.format(context, doc.createdAt))
                                 else -> resources.getString(R.string.main_book_new)
                             },
                             doc.progress.toFloat(), doc.pageCount, !java.io.File(doc.path).isFile, doc.deletedAt)
@@ -418,13 +418,17 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                         paletteColourPicker = { initial, title, onDismiss, onApply -> BrushColorPicker(initial, onDismiss, onApply, title = title) },
                         tasksScreen = { onMenu -> com.maldolabs.nexo.tasks.TasksScreen(nexoTasks, tasksHost, onMenu, pendingTaskId) { pendingTaskId = null } },
                         tasksCount = tasksCount,
+                        onNewTask = { com.maldolabs.nexo.tasks.TaskNavigation.request.value = "new" },
+                        homeToday = { modifier -> com.maldolabs.nexo.tasks.TodayTasksCard(nexoTasks, tasksHost,
+                            onOpenTasks = { com.maldolabs.nexo.tasks.TaskNavigation.request.value = "" },
+                            onOpenTask = { com.maldolabs.nexo.tasks.TaskNavigation.request.value = it }, modifier) },
                         screenRequest = if (taskRequest != null) "tasks" else null,
                         onScreenRequestHandled = { pendingTaskId = taskRequest?.ifEmpty { null }; com.maldolabs.nexo.tasks.TaskNavigation.request.value = null },
                         coverPhoto = { id, modifier -> repository.notebooks.firstOrNull { it.id == id }?.let(com.maldolabs.nexo.covers.CoverPhotos::of)?.let { com.maldolabs.nexo.covers.CoverPhotoImage(it.path, modifier) } },
                         onCoverPhoto = { id, source -> takeCoverPhoto(id, repository.notebooks.firstOrNull { it.id == id }?.infiniteCanvas == true, source) },
                         notebooks = notebooks.map { note -> com.allient.folio.home.HomeNotebook(
                             note.id, note.title, note.pages.size, note.folderId, note.favorite, note.openedAt, note.updatedAt,
-                            dateFormat.format(java.util.Date(note.updatedAt)),
+                            com.maldolabs.nexo.home.FriendlyDates.format(context, note.updatedAt),
                             (note.tags + note.pages.flatMap { page -> page.strokes.flatMap { it.tags } }).distinct(),
                             note.pages.joinToString(" ") { page -> page.outline + " " + page.texts.joinToString(" ") { it.text } } + " " + inkText[note.id].orEmpty(),
                             currentPage = note.pages.indexOfFirst { it.id == note.lastViewedPageId }.coerceAtLeast(0) + 1,

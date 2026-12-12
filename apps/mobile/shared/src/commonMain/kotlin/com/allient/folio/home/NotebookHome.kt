@@ -89,7 +89,7 @@ internal enum class Symbol(val icon: ImageVector) {
     Search(Lucide.Search), Menu(Lucide.Menu), Back(Lucide.ArrowLeft), Plus(Lucide.Plus), Close(Lucide.X), More(Lucide.Menu),
     Download(Lucide.Download), Sidebar(Lucide.PanelLeft), ChevronDown(Lucide.ChevronDown), Smartphone(Lucide.Smartphone), ChevronRight(Lucide.ChevronRight),
     Check(Lucide.Check), Gear(Lucide.Settings), Info(Lucide.Info), Book(Lucide.BookOpen), Notes(Lucide.NotebookText),
-    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink), Cover(Lucide.Palette), Tasks(Lucide.ListTodo),
+    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink), Cover(Lucide.Palette), Tasks(Lucide.ListTodo), Home(Lucide.House),
     // Create menu: one distinct icon per action.
     NewNotebook(Lucide.NotebookPen), NewCanvas(Lucide.Infinity), NewFolder(Lucide.FolderPlus),
     ImportBook(Lucide.BookPlus), ImportAsNotebook(Lucide.FileInput), ImportBackup(Lucide.ArchiveRestore),
@@ -163,6 +163,10 @@ fun NotebookHome(
     systemPalette: com.maldolabs.nexo.design.PaletteKeys? = null,
     /** Nexo: picks one palette colour; the String is the colour's name, for the dialog title. */
     paletteColourPicker: (@Composable (initial: Int, title: String, onDismiss: () -> Unit, onApply: (Int) -> Unit) -> Unit)? = null,
+    /** Nexo: Create › New task; hidden when null. */
+    onNewTask: (() -> Unit)? = null,
+    /** Nexo: the "Today" tasks card on the home view, under Continue. */
+    homeToday: (@Composable (Modifier) -> Unit)? = null,
 ) {
     var screen by rememberSaveable { mutableStateOf("home") }
     var viewName by rememberSaveable { mutableStateOf(HomeView.Home.name) }
@@ -177,7 +181,8 @@ fun NotebookHome(
     var fabMenu by remember { mutableStateOf(false) }
     var newBoard by remember { mutableStateOf(false) }
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
-    var sidebarPinned by rememberSaveable { mutableStateOf(true) }
+    // Nexo: tablets show the navigation rail; the full menu (folders, recent, favourites, Trash) opens from it or stays pinned.
+    var sidebarPinned by rememberSaveable { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
     var coverNoteId by rememberSaveable { mutableStateOf<String?>(null) }
     // The cover a new notebook or canvas gets: a different one each time the sheet opens, so new ones vary.
@@ -336,12 +341,40 @@ fun NotebookHome(
                 }
             })
         }
+        val shellScreens = setOf("home", "trash", "preferences", "about", "tasks")
+        val railShown = maxWidth >= 600.dp && !sidebarShown && screen in shellScreens
+        val bottomBarShown = maxWidth < 600.dp && screen in shellScreens && !selecting
+        val navSelected = when {
+            screen == "tasks" -> "tasks"
+            screen == "preferences" || screen == "about" -> "preferences"
+            screen != "home" || currentFolder != null || view != HomeView.Home -> null
+            segment == "books" -> "books"; segment == "boards" -> "boards"; segment == "notes" || segment == "canvas" -> "notes"
+            else -> "home"
+        }
+        val navigate: (String) -> Unit = { key ->
+            drawerOpen = false; exitSelection(); searchMode = ""; search = ""; tag = null; dragArmedId = null; notice = null
+            when (key) {
+                "tasks", "preferences" -> changeScreen(key)
+                else -> { screen = "home"; folderId = null; viewName = HomeView.Home.name; segment = when (key) { "notes" -> "notes"; "books" -> "books"; "boards" -> "boards"; else -> "all" } }
+            }
+        }
+        val destinations = buildList {
+            add(com.maldolabs.nexo.home.NavDestination("home", stringResource(Res.string.nexo_nav_home), Symbol.Home.icon))
+            add(com.maldolabs.nexo.home.NavDestination("notes", stringResource(Res.string.nexo_nav_notebooks), Symbol.Notes.icon))
+            if (tasksScreen != null) add(com.maldolabs.nexo.home.NavDestination("tasks", stringResource(Res.string.nexo_tasks_title), Symbol.Tasks.icon, tasksCount))
+            add(com.maldolabs.nexo.home.NavDestination("books", stringResource(Res.string.nexo_nav_reading), Symbol.Book.icon))
+            if (onOpenBoard != null) add(com.maldolabs.nexo.home.NavDestination("boards", stringResource(Res.string.nexo_nav_boards), Symbol.Hub.icon))
+        }
+        val settingsDestination = com.maldolabs.nexo.home.NavDestination("preferences", stringResource(Res.string.nexo_nav_settings), Symbol.Gear.icon)
         Row(Modifier.fillMaxSize()) {
             if (sidebarShown) {
                 sidebar(Modifier.width(264.dp).fillMaxHeight())
                 Box(Modifier.width(1.dp).fillMaxHeight().background(HomeHairline))
             }
-            Box(Modifier.weight(1f).fillMaxHeight()) {
+            if (railShown) com.maldolabs.nexo.home.HomeRail(destinations, listOf(settingsDestination), navSelected, stringResource(Res.string.nexo_nav_menu), Symbol.Menu.icon,
+                onMenu = { drawerOpen = true }, onSelect = navigate)
+            Column(Modifier.weight(1f).fillMaxHeight()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
                 when (screen) {
                     "hub", "hub-create" -> TemplateHub(settings, onSettingsChange, templatePreview, onBack = { changeScreen(if (screen == "hub-create") "create" else "home") }, onUse = { id ->
                         selection = id; infiniteCanvas = false
@@ -399,42 +432,57 @@ fun NotebookHome(
                             HomeIconButton(Symbol.Trash, stringResource(Res.string.home_delete_selected), false, { if (selected.isNotEmpty()) bulkDelete = true }, tag = "delete-selected")
                         } else {
                             val tabs = (if (onOpenBoard != null) segments + ("boards" to Res.string.home_segment_live) else segments).map { (id, label) -> id to stringResource(label) }
-                            // Five tabs need the compact padding below ~760 dp, or the pill runs into the search button.
-                            val tightTabs = compactBar || (tabs.size > 4 && screenWidth < 760.dp)
-                            val pill: @Composable (Modifier) -> Unit = { modifier -> SegmentPill(tabs, segment, tightTabs, { segment = it; notice = null }, modifier) }
-                            Box(Modifier.fillMaxWidth().height(68.dp).padding(horizontal = 8.dp)) {
-                                Box(Modifier.align(Alignment.CenterStart)) { HomeIconButton(Symbol.Sidebar, stringResource(Res.string.home_toggle_sidebar), wide && sidebarPinned, { if (wide) sidebarPinned = !sidebarPinned else drawerOpen = true }, tag = "toggle-sidebar") }
-                                if (!compactBar) pill(Modifier.align(Alignment.Center))
-                                Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-                                    HomeIconButton(Symbol.Search, stringResource(Res.string.home_search_notebooks), searchMode == "text", { viewName = HomeView.Home.name; folderId = null; searchMode = if (searchMode == "text") "" else "text"; search = "" }, tag = "search-notebooks")
-                                    Box {
-                                        HomeIconButton(Symbol.Dots, stringResource(Res.string.home_library_menu), menu || sortMenu, { menu = !menu }, tag = "library-menu")
-                                        val check: @Composable (Boolean) -> Unit = { on -> if (on) HomeSymbol(Symbol.Check, Modifier.size(18.dp), tint = style.accent) }
-                                        DropdownMenu(menu, { menu = false }, modifier = Modifier.penPressureFilter()) {
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_select)) }, modifier = Modifier.testTag("home-select"), onClick = { menu = false; selecting = true; selected = emptySet() })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_sort_by_current, sortName(preferences.sort))) }, modifier = Modifier.testTag("home-sort"),
-                                                trailingIcon = { HomeSymbol(Symbol.ChevronRight, Modifier.size(14.dp)) }, onClick = { menu = false; sortMenu = true })
-                                            HorizontalDivider(color = HomeHairline)
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_view_grid)) }, modifier = Modifier.testTag("home-view-grid"), trailingIcon = { check(preferences.viewMode != "list") }, onClick = { menu = false; onPreferencesChange(preferences.copy(viewMode = "grid")) })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_view_list)) }, modifier = Modifier.testTag("home-view-list"), trailingIcon = { check(preferences.viewMode == "list") }, onClick = { menu = false; onPreferencesChange(preferences.copy(viewMode = "list")) })
-                                            HorizontalDivider(color = HomeHairline)
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_search_tags)) }, modifier = Modifier.testTag("home-search-tags"), onClick = { menu = false; viewName = HomeView.Home.name; folderId = null; searchMode = if (searchMode == "tags") "" else "tags" })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.template_hub_title)) }, modifier = Modifier.testTag("home-template-hub"), onClick = { menu = false; changeScreen("hub") })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_import_document)) }, onClick = { menu = false; onImport() })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.home_export_library)) }, modifier = Modifier.testTag("home-export-library-backup"), onClick = { menu = false; onExportLibraryBackup() })
-                                            DropdownMenuItem(text = { Text(stringResource(Res.string.backup_settings_title)) }, modifier = Modifier.testTag("home-settings"), onClick = { menu = false; onOpenSettings() })
+                            // Nexo (Material 3 Expressive): a search bar with the menu and library options, then the sections as filter chips.
+                            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Surface(Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                                    Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        HomeIconButton(if (wide) Symbol.Sidebar else Symbol.Menu, stringResource(Res.string.home_toggle_sidebar), wide && sidebarPinned,
+                                            { if (wide) sidebarPinned = !sidebarPinned else drawerOpen = true }, tag = "toggle-sidebar")
+                                        val searchLabel = stringResource(Res.string.home_search_notebooks)
+                                        Row(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(24.dp))
+                                            .clickable { viewName = HomeView.Home.name; folderId = null; searchMode = if (searchMode == "text") "" else "text"; search = "" }
+                                            .semantics { contentDescription = searchLabel }.testTag("search-notebooks").padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            HomeSymbol(Symbol.Search, Modifier.size(20.dp), tint = Muted)
+                                            Text(stringResource(Res.string.nexo_nav_search), Modifier.padding(start = 12.dp), fontSize = 15.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }
-                                        DropdownMenu(sortMenu, { sortMenu = false }, modifier = Modifier.penPressureFilter()) {
-                                            Text(stringResource(Res.string.home_sort_by), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 12.sp, color = Muted)
-                                            HomeSort.all.forEach { (id, _) ->
-                                                DropdownMenuItem(text = { Text(sortName(id)) }, modifier = Modifier.testTag("home-sort-$id"), trailingIcon = { check(preferences.sort == id) },
-                                                    onClick = { sortMenu = false; onPreferencesChange(preferences.copy(sort = id)) })
+                                        Box {
+                                            HomeIconButton(Symbol.Dots, stringResource(Res.string.home_library_menu), menu || sortMenu, { menu = !menu }, tag = "library-menu")
+                                            val check: @Composable (Boolean) -> Unit = { on -> if (on) HomeSymbol(Symbol.Check, Modifier.size(18.dp), tint = style.accent) }
+                                            DropdownMenu(menu, { menu = false }, modifier = Modifier.penPressureFilter()) {
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_select)) }, modifier = Modifier.testTag("home-select"), onClick = { menu = false; selecting = true; selected = emptySet() })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_sort_by_current, sortName(preferences.sort))) }, modifier = Modifier.testTag("home-sort"),
+                                                    trailingIcon = { HomeSymbol(Symbol.ChevronRight, Modifier.size(14.dp)) }, onClick = { menu = false; sortMenu = true })
+                                                HorizontalDivider(color = HomeHairline)
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_view_grid)) }, modifier = Modifier.testTag("home-view-grid"), trailingIcon = { check(preferences.viewMode != "list") }, onClick = { menu = false; onPreferencesChange(preferences.copy(viewMode = "grid")) })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_view_list)) }, modifier = Modifier.testTag("home-view-list"), trailingIcon = { check(preferences.viewMode == "list") }, onClick = { menu = false; onPreferencesChange(preferences.copy(viewMode = "list")) })
+                                                HorizontalDivider(color = HomeHairline)
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_search_tags)) }, modifier = Modifier.testTag("home-search-tags"), onClick = { menu = false; viewName = HomeView.Home.name; folderId = null; searchMode = if (searchMode == "tags") "" else "tags" })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.template_hub_title)) }, modifier = Modifier.testTag("home-template-hub"), onClick = { menu = false; changeScreen("hub") })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_import_document)) }, onClick = { menu = false; onImport() })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.home_export_library)) }, modifier = Modifier.testTag("home-export-library-backup"), onClick = { menu = false; onExportLibraryBackup() })
+                                                DropdownMenuItem(text = { Text(stringResource(Res.string.backup_settings_title)) }, modifier = Modifier.testTag("home-settings"), onClick = { menu = false; onOpenSettings() })
+                                            }
+                                            DropdownMenu(sortMenu, { sortMenu = false }, modifier = Modifier.penPressureFilter()) {
+                                                Text(stringResource(Res.string.home_sort_by), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), fontSize = 12.sp, color = Muted)
+                                                HomeSort.all.forEach { (id, _) ->
+                                                    DropdownMenuItem(text = { Text(sortName(id)) }, modifier = Modifier.testTag("home-sort-$id"), trailingIcon = { check(preferences.sort == id) },
+                                                        onClick = { sortMenu = false; onPreferencesChange(preferences.copy(sort = id)) })
+                                                }
                                             }
                                         }
                                     }
                                 }
                             }
-                            if (compactBar) Box(Modifier.fillMaxWidth().padding(bottom = 6.dp), contentAlignment = Alignment.Center) { pill(Modifier) }
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                tabs.forEach { (id, label) ->
+                                    val on = id == segment
+                                    FilterChip(selected = on, onClick = { segment = id; notice = null }, label = { Text(label, fontSize = 14.sp) },
+                                        modifier = Modifier.heightIn(min = 40.dp).testTag("segment-$id"), shape = RoundedCornerShape(10.dp),
+                                        leadingIcon = if (on) ({ HomeSymbol(Symbol.Check, Modifier.size(16.dp)) }) else null,
+                                        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                            selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer, selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer))
+                                }
+                            }
                         }
                         if (searchMode == "text") OutlinedTextField(search, { search = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).testTag("library-search"), singleLine = true,
                             label = { Text(stringResource(Res.string.home_search_label)) }, shape = RoundedCornerShape(style.item),
@@ -489,6 +537,7 @@ fun NotebookHome(
                                             { m -> Box(m.aspectRatio(.7f).shadow(3.dp, RoundedCornerShape(3.dp, 6.dp, 6.dp, 3.dp)).clip(RoundedCornerShape(3.dp, 6.dp, 6.dp, 3.dp)).background(Color(0xFFF4F4F2))) { bookCover(book.id, Modifier.fillMaxSize()) } }) { onOpenBook(book.id) }
                                     }
                                     ContinueSection((noteItems + bookItems).sortedByDescending { it.first }.take(2).map { it.second }, style.accent, Modifier.padding(top = 4.dp, bottom = 8.dp))
+                                    homeToday?.invoke(Modifier.padding(top = 8.dp, bottom = 8.dp))
                                 }
                                 sections.forEach { section ->
                                     val limit = if (grid) columns else columns * 4
@@ -604,9 +653,14 @@ fun NotebookHome(
                             }
                             if (!selecting) Box(Modifier.align(Alignment.BottomEnd).padding(end = 24.dp, bottom = 24.dp)) {
                                 val createLabel = stringResource(Res.string.home_create)
-                                Surface(onClick = { if (segment == "boards" && onOpenBoard != null) newBoard = true else fabMenu = true }, shape = CircleShape, color = style.accent, shadowElevation = 6.dp,
-                                    modifier = Modifier.size(60.dp).testTag("create-notebook").semantics { contentDescription = createLabel }) {
-                                    Box(contentAlignment = Alignment.Center) { HomeSymbol(Symbol.Plus, Modifier.size(24.dp), tint = Color.White) }
+                                // Nexo: Material 3 extended FAB ("Create") in the primary container colour.
+                                Surface(onClick = { if (segment == "boards" && onOpenBoard != null) newBoard = true else fabMenu = true }, shape = RoundedCornerShape(16.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shadowElevation = 6.dp,
+                                    modifier = Modifier.height(56.dp).testTag("create-notebook").semantics { contentDescription = createLabel }) {
+                                    Row(Modifier.padding(start = 16.dp, end = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        HomeSymbol(Symbol.Plus, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(stringResource(Res.string.nexo_nav_create), Modifier.padding(start = 10.dp), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    }
                                 }
                                 DropdownMenu(fabMenu, { fabMenu = false }, modifier = Modifier.penPressureFilter().widthIn(min = 240.dp, max = 320.dp)) {
                                     @Composable
@@ -624,6 +678,7 @@ fun NotebookHome(
                                     item(stringResource(Res.string.home_new_notebook), Symbol.NewNotebook, "home-new-notebook") { newNote(false) }
                                     item(stringResource(Res.string.home_new_canvas), Symbol.NewCanvas, "home-new-canvas") { newNote(true) }
                                     item(stringResource(Res.string.home_new_folder), Symbol.NewFolder, "home-new-folder") { editedFolderId = null; folderDialog = true }
+                                    if (onNewTask != null) item(stringResource(Res.string.nexo_nav_new_task), Symbol.Tasks, "home-new-task") { onNewTask() }
                                     HorizontalDivider(Modifier.padding(vertical = 4.dp), color = HomeHairline)
                                     item(stringResource(Res.string.home_import_pdf_notebook), Symbol.ImportAsNotebook, "home-import-pdf-notebook", stringResource(Res.string.home_import_notebook_formats)) { onImportPdfNotebook(currentFolder?.id) }
                                     item(stringResource(Res.string.home_import_book), Symbol.ImportBook, "home-import-book") { onImportBook(currentFolder?.id) }
@@ -635,6 +690,8 @@ fun NotebookHome(
                         if (isSaving) Text(stringResource(Res.string.home_saving), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), fontSize = 10.sp, lineHeight = 14.sp, color = Muted)
                     }
                 }
+            }
+            if (bottomBarShown) com.maldolabs.nexo.home.HomeBottomBar(destinations.take(5), navSelected, navigate)
             }
         }
         if ((!wide || !sidebarShown) && drawerOpen && screen in setOf("home", "trash", "preferences", "about", "tasks")) {

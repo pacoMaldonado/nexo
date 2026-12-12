@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import knotes.shared.generated.resources.Res
 import knotes.shared.generated.resources.nexo_continue
+import knotes.shared.generated.resources.nexo_continue_open
 import org.jetbrains.compose.resources.stringResource
 
 /** One thing to pick up again: a notebook or canvas (drawn with its cover) or a book (its own cover image). */
@@ -44,7 +45,6 @@ class ContinueItem(
 
 private val Ink: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurface
 private val Muted: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurfaceVariant
-private val Track = Color(0xFFDEDAD2)
 
 /**
  * "Continue": the last notebooks or books opened, on top of the library, larger, with how far along they are. Most of
@@ -58,30 +58,51 @@ fun ContinueSection(items: List<ContinueItem>, accent: Color, modifier: Modifier
         val shown = items.take(if (wide) 2 else 1)
         Column {
             Text(stringResource(Res.string.nexo_continue), Modifier.padding(bottom = 12.dp), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Ink)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                shown.forEach { item -> ContinueCard(item, accent, Modifier.weight(1f)) }
-                // A lone card on a wide screen keeps its half width instead of stretching.
-                if (shown.size == 1 && wide) Box(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                // The most recent one is the large primary card (Material 3 Expressive); the next one sits beside it, tonal.
+                ContinueHero(shown.first(), Modifier.weight(if (shown.size > 1) 1.6f else 1f))
+                if (shown.size > 1) ContinueCard(shown[1], accent, Modifier.weight(1f))
             }
         }
     }
 }
 
 @Composable
-private fun ContinueCard(item: ContinueItem, accent: Color, modifier: Modifier) {
-    val shape = RoundedCornerShape(18.dp)
-    Row(modifier.heightIn(min = 104.dp).shadow(1.dp, shape).clip(shape).background(Color.White)
+private fun ContinueHero(item: ContinueItem, modifier: Modifier) {
+    val c = NexoTheme.colors
+    val shape = RoundedCornerShape(28.dp)
+    Row(modifier.heightIn(min = 168.dp).clip(shape).background(c.primary)
         .clickable(role = Role.Button, onClick = item.onOpen).semantics(mergeDescendants = true) { contentDescription = "${item.title}, ${item.detail}" }
-        .testTag("continue-${item.key}").padding(horizontal = 16.dp, vertical = 14.dp),
+        .testTag("continue-${item.key}").padding(start = 22.dp, end = 18.dp, top = 18.dp, bottom = 18.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(60.dp).aspectRatio(.75f), contentAlignment = Alignment.Center) { item.cover(Modifier.fillMaxWidth()) }
-        Column(Modifier.weight(1f).padding(start = 16.dp)) {
-            Text(item.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(item.detail, Modifier.padding(top = 3.dp), fontSize = 13.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f)) {
+            Text(item.title, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold, color = c.onPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(item.detail, Modifier.padding(top = 4.dp), fontSize = 13.sp, color = c.onPrimary.copy(alpha = .85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             item.progress?.let { done ->
-                Box(Modifier.padding(top = 12.dp).fillMaxWidth(.8f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Track)) {
-                    Box(Modifier.fillMaxHeight().fillMaxWidth(done.coerceIn(0f, 1f)).background(accent))
+                Box(Modifier.padding(top = 12.dp).fillMaxWidth(.85f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(c.onPrimary.copy(alpha = .25f))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(done.coerceIn(0f, 1f)).background(c.primaryContainer))
                 }
+            }
+            Text(stringResource(Res.string.nexo_continue_open), Modifier.padding(top = 14.dp).clip(RoundedCornerShape(20.dp)).background(c.primaryContainer)
+                .padding(horizontal = 18.dp, vertical = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.onPrimaryContainer)
+        }
+        Box(Modifier.padding(start = 12.dp).width(96.dp).aspectRatio(.75f), contentAlignment = Alignment.Center) { item.cover(Modifier.fillMaxWidth()) }
+    }
+}
+
+@Composable
+private fun ContinueCard(item: ContinueItem, accent: Color, modifier: Modifier) {
+    val c = NexoTheme.colors
+    val shape = RoundedCornerShape(28.dp)
+    Column(modifier.heightIn(min = 168.dp).clip(shape).background(c.surfaceContainer)
+        .clickable(role = Role.Button, onClick = item.onOpen).semantics(mergeDescendants = true) { contentDescription = "${item.title}, ${item.detail}" }
+        .testTag("continue-${item.key}").padding(16.dp)) {
+        Box(Modifier.width(56.dp).aspectRatio(.75f), contentAlignment = Alignment.Center) { item.cover(Modifier.fillMaxWidth()) }
+        Text(item.title, Modifier.padding(top = 12.dp), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(item.detail, Modifier.padding(top = 2.dp), fontSize = 12.5.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        item.progress?.let { done ->
+            Box(Modifier.padding(top = 10.dp).fillMaxWidth(.8f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(c.outlineVariant)) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth(done.coerceIn(0f, 1f)).background(accent))
             }
         }
     }

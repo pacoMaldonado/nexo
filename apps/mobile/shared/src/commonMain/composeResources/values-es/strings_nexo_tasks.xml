@@ -59,6 +59,7 @@
     <string name="nexo_tasks_tags_hint">#entregable, llamar</string>
     <string name="nexo_tasks_save">Guardar</string>
     <string name="nexo_tasks_save_task">Guardar tarea</string>
+    <string name="nexo_tasks_see_all">Ver todas</string>
     <string name="nexo_tasks_cancel">Cancelar</string>
     <string name="nexo_tasks_delete">Eliminar</string>
     <string name="nexo_tasks_delete_question">¿Eliminar esta tarea?</string>

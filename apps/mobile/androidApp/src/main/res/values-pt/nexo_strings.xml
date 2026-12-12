@@ -28,4 +28,6 @@
     <string name="nexo_eraser_highlighter_only">Apagar só o marca-texto</string>
     <string name="nexo_eraser_highlighter_only_hint">A borracha remove o marca-texto e mantém a escrita por baixo.</string>
     <string name="nexo_eraser_chip_highlighter">Só marca-texto</string>
+    <string name="nexo_date_today">Hoje, %1$s</string>
+    <string name="nexo_date_yesterday">Ontem, %1$s</string>
 </resources>
