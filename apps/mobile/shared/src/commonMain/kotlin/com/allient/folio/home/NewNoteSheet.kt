@@ -191,7 +191,7 @@ internal fun SheetScaffold(
     previewShape: Float, previewTag: String, previewDescription: String, caption: String, preview: @Composable () -> Unit,
     bar: @Composable (flow: Boolean) -> Unit, tabs: @Composable () -> Unit, grid: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit,
 ) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(FolioBrand.Cream), contentAlignment = Alignment.TopCenter) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(com.maldolabs.nexo.design.NexoTheme.colors.background), contentAlignment = Alignment.TopCenter) {
         val wide = maxWidth >= 600.dp
         val pinned = maxHeight >= 560.dp
         val sideBySide = wide && !pinned
@@ -252,11 +252,11 @@ internal fun SheetScaffold(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FlatBar(flow: Boolean, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Color(0xFFEEE8D9))) {
-        HorizontalDivider(color = FolioBrand.Hairline)
+    Column(Modifier.fillMaxWidth().background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainer)) {
+        HorizontalDivider(color = com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant)
         if (flow) FlowRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
         else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { content() }
-        HorizontalDivider(color = FolioBrand.Hairline)
+        HorizontalDivider(color = com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant)
     }
 }
 
@@ -277,7 +277,7 @@ fun SheetTabs(tabs: List<Pair<String, String>>, active: String, onTab: (String) 
                 }
             }
         }
-        HorizontalDivider(color = FolioBrand.Hairline)
+        HorizontalDivider(color = com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant)
     }
 }
 
@@ -299,7 +299,7 @@ fun rememberTileHighlight(source: MutableInteractionSource): TileHighlight {
 @Composable
 fun Modifier.tileFrame(selected: Boolean, highlight: TileHighlight, accent: Color = MaterialTheme.colorScheme.primary): Modifier {
     val shape = RoundedCornerShape(6.dp)
-    val edge = when { selected -> accent; highlight.focused -> accent.copy(alpha = .6f); else -> FolioBrand.Hairline }
+    val edge = when { selected -> accent; highlight.focused -> accent.copy(alpha = .6f); else -> com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant }
     return clip(shape).border(if (selected || highlight.focused) 2.dp else 1.dp, edge, shape)
 }
 

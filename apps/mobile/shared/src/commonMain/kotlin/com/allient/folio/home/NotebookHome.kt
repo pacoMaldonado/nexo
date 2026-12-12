@@ -408,7 +408,7 @@ fun NotebookHome(
                     "preferences" -> PreferencesScreen(preferences, onPreferencesChange, onBack = { changeScreen("home") }, onOpenBackup = onOpenSettings, onOpenPen = onOpenPenSettings,
                         systemPalette = systemPalette, colourPicker = paletteColourPicker)
                     "about" -> AboutScreen(appVersion, onBack = { changeScreen("home") })
-                    "tasks" -> tasksScreen?.invoke(if (sidebarShown) null else ({ drawerOpen = true }))
+                    "tasks" -> tasksScreen?.invoke(if (sidebarShown || railShown) null else ({ drawerOpen = true }))
                     else -> Column(Modifier.fillMaxSize()) {
                         if (selecting) Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp).testTag("selection-bar"), verticalAlignment = Alignment.CenterVertically) {
                             // Phones get icon actions so the selected count keeps room next to five buttons.

@@ -99,10 +99,10 @@ internal fun TaskSettingsScreen(settings: TaskReminderSettings, onChange: (TaskR
     }
 }
 
-@Composable private fun Card(content: @Composable () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(14.dp)).background(TaskColors.Card)
-    .border(1.dp, TaskColors.Line, RoundedCornerShape(14.dp))) { content() }
-@Composable private fun Divider() = HorizontalDivider(color = TaskColors.Line)
-@Composable private fun Section(text: String) = Text(text, Modifier.padding(start = 4.dp, top = 20.dp), fontSize = 12.5.sp, color = TaskColors.Muted)
+@Composable private fun Card(content: @Composable () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(20.dp))
+    .background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow)) { content() }
+@Composable private fun Divider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp), color = TaskColors.Line)
+@Composable private fun Section(text: String) = Text(text, Modifier.padding(start = 4.dp, top = 24.dp), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = com.maldolabs.nexo.design.NexoTheme.colors.primary)
 
 @Composable
 private fun SwitchRow(title: String, hint: String, value: Boolean, tag: String, onChange: (Boolean) -> Unit) {

@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
 
 import androidx.compose.foundation.Canvas
@@ -38,8 +39,8 @@ import androidx.compose.ui.window.DialogProperties
 import knotes.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-private val FolderInk = Color(0xFF263C35)
-private val FolderMuted = Color(0xFF6C7C75)
+private val FolderInk: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = com.maldolabs.nexo.design.NexoTheme.colors.onSurface
+private val FolderMuted: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = com.maldolabs.nexo.design.NexoTheme.colors.onSurfaceVariant
 private val FolderColors = listOf(
     "sage" to Color(0xFFADCDBD), "blue" to Color(0xFFAECFF4),
     "lavender" to Color(0xFFC5BCEC), "rose" to Color(0xFFEDB7C7),
@@ -88,10 +89,10 @@ fun FolderEditorDialog(
                             Text("×", fontSize = 28.sp, color = FolderMuted)
                         }
                     }
-                    HorizontalDivider(color = Color(0xFFE9EDE8))
+                    HorizontalDivider(color = com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant)
                     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(28.dp)) {
                         val preview: @Composable (Modifier) -> Unit = { modifier ->
-                            Column(modifier.clip(RoundedCornerShape(20.dp)).background(Color(0xFFF1F5F0)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(modifier.clip(RoundedCornerShape(20.dp)).background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(stringResource(Res.string.folder_live_preview), fontSize = 9.sp, letterSpacing = 1.6.sp, color = FolderMuted)
                                 Box(Modifier.padding(top = 18.dp, bottom = 12.dp).size(160.dp, 116.dp), contentAlignment = Alignment.Center) {
                                     artwork(style, if (style == "mosaic") Modifier.size(87.dp, 116.dp) else Modifier.fillMaxSize())
@@ -112,7 +113,7 @@ fun FolderEditorDialog(
                                     isError = duplicate || (attempted && name.isBlank()),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                                     keyboardActions = KeyboardActions(onDone = { submit() }),
-                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Color(0xFF477C65), unfocusedBorderColor = Color(0xFFD6DFD7), focusedTextColor = FolderInk, unfocusedTextColor = FolderInk),
+                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = com.maldolabs.nexo.design.NexoTheme.colors.primary, unfocusedBorderColor = com.maldolabs.nexo.design.NexoTheme.colors.outline, focusedTextColor = FolderInk, unfocusedTextColor = FolderInk),
                                 )
                                 Text(stringResource(if (duplicate) Res.string.folder_duplicate else if (attempted && name.isBlank()) Res.string.folder_name_required else Res.string.folder_name_help),
                                     color = if (duplicate || (attempted && name.isBlank())) MaterialTheme.colorScheme.error else FolderMuted,
@@ -151,8 +152,8 @@ fun FolderEditorDialog(
                                         val styleLabel = stringResource(Res.string.folder_style_description, label)
                                         val chosen = style == id
                                         Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
-                                            .background(if (chosen) Color(0xFFEBF2EB) else Color(0xFFF8F9F6))
-                                            .border(if (chosen) 1.5.dp else 1.dp, if (chosen) Color(0xFF628873) else Color(0xFFE3E8E0), RoundedCornerShape(14.dp))
+                                            .background(if (chosen) com.maldolabs.nexo.design.NexoTheme.colors.primaryContainer else com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow)
+                                            .border(if (chosen) 1.5.dp else 1.dp, if (chosen) com.maldolabs.nexo.design.NexoTheme.colors.primary else com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant, RoundedCornerShape(14.dp))
                                             .selectable(chosen, role = Role.RadioButton, onClick = { style = id }).testTag("folder-style-$id")
                                             .semantics { contentDescription = styleLabel }.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                             artwork(id, if (id == "mosaic") Modifier.size(44.dp, 58.dp) else Modifier.size(76.dp, 58.dp))
@@ -167,12 +168,12 @@ fun FolderEditorDialog(
                             }
                         }
                     }
-                    HorizontalDivider(color = Color(0xFFE9EDE8))
+                    HorizontalDivider(color = com.maldolabs.nexo.design.NexoTheme.colors.outlineVariant)
                     Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = onDismiss) { Text(stringResource(Res.string.home_cancel), color = FolderMuted) }
                         Spacer(Modifier.width(12.dp))
                         Button(onClick = submit, enabled = valid, modifier = Modifier.height(48.dp).testTag("folder-save"), shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = FolderInk, contentColor = Color.White), contentPadding = PaddingValues(horizontal = 24.dp)) {
+                            colors = ButtonDefaults.buttonColors(containerColor = com.maldolabs.nexo.design.NexoTheme.colors.primary, contentColor = com.maldolabs.nexo.design.NexoTheme.colors.onPrimary), contentPadding = PaddingValues(horizontal = 24.dp)) {
                             Text(stringResource(if (existing == null) Res.string.folder_create else Res.string.folder_save_changes), fontWeight = FontWeight.SemiBold)
                         }
                     }
@@ -184,9 +185,10 @@ fun FolderEditorDialog(
 
 @Composable
 private fun SelectionCheck(modifier: Modifier) {
+    val ink = FolderInk
     Canvas(modifier) {
         val check = Path().apply { moveTo(size.width * .16f, size.height * .5f); lineTo(size.width * .4f, size.height * .74f); lineTo(size.width * .85f, size.height * .23f) }
-        drawPath(check, FolderInk, style = Stroke(2.dp.toPx()))
+        drawPath(check, ink, style = Stroke(2.dp.toPx()))
     }
 }
 
@@ -221,7 +223,7 @@ fun FolderArtwork(color: String, style: String, modifier: Modifier = Modifier) {
         drawPath(front, Color.White.copy(alpha = .45f), style = Stroke(1.dp.toPx()))
         if (style == "tabbed") {
             drawRoundRect(Color.White.copy(alpha = .75f), Offset(w * .23f, h * .55f), Size(w * .42f, h * .16f), CornerRadius(w * .025f))
-            drawLine(FolderInk.copy(alpha = .3f), Offset(w * .29f, h * .63f), Offset(w * .57f, h * .63f), 1.dp.toPx())
+            drawLine(Color(0xFF263C35).copy(alpha = .3f), Offset(w * .29f, h * .63f), Offset(w * .57f, h * .63f), 1.dp.toPx())
         }
     }
 }

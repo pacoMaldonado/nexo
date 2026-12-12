@@ -54,11 +54,11 @@ fun AddOwnTemplateTile(shape: Float, onAdd: (String) -> Unit) {
             Canvas(Modifier.matchParentSize()) {
                 drawRoundRect(line, cornerRadius = CornerRadius(6.dp.toPx()), style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
             }
-            Box(Modifier.size(40.dp).clip(CircleShape).background(primary), contentAlignment = Alignment.Center) { HomeSymbol(Symbol.Plus, Modifier.size(22.dp), tint = Color.White) }
+            Box(Modifier.size(40.dp).clip(CircleShape).background(primary), contentAlignment = Alignment.Center) { HomeSymbol(Symbol.Plus, Modifier.size(22.dp), tint = com.maldolabs.nexo.design.NexoTheme.colors.onPrimary) }
         }
         Text(add, Modifier.fillMaxWidth().padding(top = 6.dp), fontSize = 12.sp, lineHeight = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, color = HomeInk)
     }
-    if (open) ModalBottomSheet(onDismissRequest = { open = false }, containerColor = FolioBrand.Cream, modifier = Modifier.testTag("custom-template-sheet")) {
+    if (open) ModalBottomSheet(onDismissRequest = { open = false }, modifier = Modifier.testTag("custom-template-sheet")) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 20.dp)) {
             Text(add, Modifier.padding(horizontal = 12.dp, vertical = 8.dp), fontSize = 14.sp, lineHeight = 18.sp, color = HomeMuted)
             listOf(Triple("camera", Res.string.custom_template_camera, Lucide.Camera), Triple("gallery", Res.string.custom_template_gallery, Lucide.Image), Triple("pdf", Res.string.custom_template_pdf, Lucide.FileText)).forEach { (source, label, icon) ->

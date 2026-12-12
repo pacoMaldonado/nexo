@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,17 +79,46 @@ internal fun TaskPill(text: String, background: Color = TaskColors.Chip, color: 
         .padding(horizontal = 8.dp, vertical = 3.dp), fontSize = 11.5.sp, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
-/** A choice chip: dark when chosen, [chosenColor] for urgencies, outlined in the accent for a suggestion. */
+/**
+ * A Material filter chip: a tonal container with a check when chosen ([chosenColor] picks the urgent, soon or primary
+ * container; anything else the secondary one), outlined in the accent for a suggestion.
+ */
 @Composable
 internal fun TaskChoice(label: String, chosen: Boolean, onClick: () -> Unit, chosenColor: Color = TaskColors.Ink, suggested: Boolean = false, tag: String = "", icon: ImageVector? = null) {
+    val c = com.maldolabs.nexo.design.LocalNexoColors.current
     val accent = LocalHomeStyle.current.accent
-    val soft = LocalHomeStyle.current.soft
+    val (container, content) = when (chosenColor) {
+        c.error -> c.errorContainer to c.onErrorContainer
+        c.soon -> c.soonContainer to c.onSoonContainer
+        accent, c.primary -> c.primaryContainer to c.onPrimaryContainer
+        else -> c.secondaryContainer to c.onSecondaryContainer
+    }
     Surface(onClick = onClick, modifier = Modifier.heightIn(min = 40.dp).semantics { selected = chosen }.then(if (tag.isNotEmpty()) Modifier.testTag(tag) else Modifier),
-        shape = RoundedCornerShape(20.dp), color = when { chosen -> chosenColor; suggested -> soft; else -> TaskColors.Card },
-        border = when { chosen -> null; suggested -> BorderStroke(1.5.dp, accent); else -> BorderStroke(1.dp, TaskColors.Line) }) {
+        shape = RoundedCornerShape(12.dp), color = when { chosen -> container; suggested -> c.primaryContainer.copy(alpha = .45f); else -> Color.Transparent },
+        border = when { chosen -> null; suggested -> BorderStroke(1.5.dp, accent); else -> BorderStroke(1.dp, c.outlineVariant) }) {
         Row(Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = if (chosen) Color.White else if (suggested) accent else TaskColors.Ink)
-            Text(label, fontSize = 13.sp, color = when { chosen -> Color.White; suggested -> accent; else -> TaskColors.Ink }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val tint = when { chosen -> content; suggested -> accent; else -> TaskColors.Ink }
+            if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = tint)
+            else if (chosen) Icon(Lucide.Check, null, Modifier.size(15.dp), tint = tint)
+            Text(label, fontSize = 13.sp, fontWeight = if (chosen) androidx.compose.ui.text.font.FontWeight.Medium else null, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** A Material segmented button row: one choice of a few, the chosen one tonal with a check. Each segment keeps its [tags] entry. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+internal fun TaskSegments(labels: List<String>, chosen: Int, tags: List<String>, onChoose: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val c = com.maldolabs.nexo.design.LocalNexoColors.current
+    SingleChoiceSegmentedButtonRow(modifier) {
+        labels.forEachIndexed { i, label ->
+            SegmentedButton(selected = i == chosen, onClick = { onChoose(i) },
+                shape = SegmentedButtonDefaults.itemShape(i, labels.size),
+                colors = SegmentedButtonDefaults.colors(activeContainerColor = c.secondaryContainer, activeContentColor = c.onSecondaryContainer,
+                    activeBorderColor = c.outline, inactiveContainerColor = Color.Transparent, inactiveContentColor = c.onSurface, inactiveBorderColor = c.outline),
+                modifier = Modifier.heightIn(min = 48.dp).testTag(tags[i])) {
+                Text(label, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 }

@@ -59,8 +59,8 @@ data class BackupSettingsUi(
 
 /** Status dot colours: backing up normally, needs attention, off. */
 private val BackupOk: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
-private val BackupWarn = Color(0xFFC9803A)
-private val BackupOff = Color(0xFFB5B8B4)
+private val BackupWarn: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.soon
+private val BackupOff: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.outline
 
 @Composable
 fun BackupSettingsScreen(state: BackupSettingsUi, onBack: () -> Unit, onEnabled: (Boolean) -> Unit,
@@ -96,9 +96,8 @@ fun BackupSettingsScreen(state: BackupSettingsUi, onBack: () -> Unit, onEnabled:
         // Same header as the library's Trash, Preferences and About screens.
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.testTag("backup-settings-back")) { HomeIconButton(Symbol.Back, stringResource(Res.string.home_back), false, onBack, tag = "back") }
-            Text(stringResource(Res.string.backup_settings_title), Modifier.padding(start = 4.dp), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = HomeInk)
+            Text(stringResource(Res.string.backup_settings_title), Modifier.padding(start = 4.dp), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = HomeInk)
         }
-        HorizontalDivider(color = HomeHairline)
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Column(Modifier.widthIn(max = 720.dp).fillMaxWidth()) {
@@ -175,8 +174,8 @@ private fun BackupStatusPanel(state: BackupSettingsUi, busy: Boolean, onBackUpNo
     val label = stringResource(when {
         state.choosingFolder -> Res.string.backup_state_setting_up; state.running -> Res.string.backup_state_running
         state.error != null -> Res.string.backup_state_attention; state.enabled -> Res.string.backup_state_on; else -> Res.string.backup_state_off })
-    Column(Modifier.padding(top = 20.dp).fillMaxWidth().clip(RoundedCornerShape(style.card)).background(Color.White)
-        .border(1.dp, HomeHairline, RoundedCornerShape(style.card)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.padding(top = 20.dp).fillMaxWidth().clip(RoundedCornerShape(style.card)).background(NexoTheme.colors.surfaceContainerLow)
+        .padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val wide = maxWidth >= 520.dp
             val text = @Composable {
@@ -193,7 +192,7 @@ private fun BackupStatusPanel(state: BackupSettingsUi, busy: Boolean, onBackUpNo
             val button = @Composable { modifier: Modifier ->
                 Button(onClick = onBackUpNow, enabled = state.enabled && !busy && !state.savingNotes, shape = RoundedCornerShape(style.item),
                     colors = ButtonDefaults.buttonColors(containerColor = style.accent), modifier = modifier.heightIn(min = 48.dp).testTag("backup-now")) {
-                    if (state.running) { CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)) }
+                    if (state.running) { CircularProgressIndicator(Modifier.size(16.dp), color = NexoTheme.colors.onPrimary, strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)) }
                     Text(stringResource(if (state.running) Res.string.backup_state_running else Res.string.backup_now))
                 }
             }
@@ -203,8 +202,8 @@ private fun BackupStatusPanel(state: BackupSettingsUi, busy: Boolean, onBackUpNo
             } else Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { text(); button(Modifier.fillMaxWidth()) }
         }
         state.error?.let { error ->
-            Text(error, Modifier.fillMaxWidth().clip(RoundedCornerShape(style.item)).background(Color(0xFFFCEAE7)).padding(14.dp).testTag("backup-error"),
-                color = Color(0xFF8A2A1D), fontSize = 13.sp, lineHeight = 19.sp)
+            Text(error, Modifier.fillMaxWidth().clip(RoundedCornerShape(style.item)).background(NexoTheme.colors.errorContainer).padding(14.dp).testTag("backup-error"),
+                color = NexoTheme.colors.onErrorContainer, fontSize = 13.sp, lineHeight = 19.sp)
         }
     }
 }

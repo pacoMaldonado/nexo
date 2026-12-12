@@ -30,7 +30,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SegmentPill(options: List<Pair<String, String>>, selected: String, compact: Boolean, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
     val style = LocalHomeStyle.current
-    Surface(modifier, shape = RoundedCornerShape(style.pill), color = Color.White, shadowElevation = 3.dp, border = BorderStroke(1.dp, HomeHairline)) {
+    Surface(modifier, shape = RoundedCornerShape(style.pill), color = com.maldolabs.nexo.design.NexoTheme.colors.surface, shadowElevation = 3.dp, border = BorderStroke(1.dp, HomeHairline)) {
         Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             options.forEach { (id, label) ->
                 val on = id == selected
@@ -38,7 +38,7 @@ internal fun SegmentPill(options: List<Pair<String, String>>, selected: String, 
                     // A minimum width keeps short labels ("All", "Live") from becoming tiny pills.
                     .clickable { onSelect(id) }.heightIn(min = 40.dp).widthIn(min = if (compact) 60.dp else 72.dp).padding(horizontal = if (compact) 13.dp else 22.dp)
                     .testTag("segment-$id").semantics { contentDescription = label; this.selected = on }, contentAlignment = Alignment.Center) {
-                    Text(label, color = if (on) Color.White else HomeInk, fontSize = 14.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium)
+                    Text(label, color = if (on) com.maldolabs.nexo.design.NexoTheme.colors.onPrimary else HomeInk, fontSize = 14.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium)
                 }
             }
         }
@@ -69,8 +69,8 @@ internal fun MenuCaret(label: String, onClick: () -> Unit, modifier: Modifier = 
 @Composable
 internal fun SelectionMark(selected: Boolean, modifier: Modifier = Modifier) {
     val style = LocalHomeStyle.current
-    Box(modifier.size(24.dp).clip(CircleShape).background(if (selected) style.accent else Color.White).border(1.5.dp, if (selected) style.accent else HomeLine, CircleShape),
-        contentAlignment = Alignment.Center) { if (selected) HomeSymbol(Symbol.Check, Modifier.size(14.dp), tint = Color.White) }
+    Box(modifier.size(24.dp).clip(CircleShape).background(if (selected) style.accent else com.maldolabs.nexo.design.NexoTheme.colors.surface).border(1.5.dp, if (selected) style.accent else HomeLine, CircleShape),
+        contentAlignment = Alignment.Center) { if (selected) HomeSymbol(Symbol.Check, Modifier.size(14.dp), tint = com.maldolabs.nexo.design.NexoTheme.colors.onPrimary) }
 }
 
 /** One library item as a grid card or a list row. [selected] is null outside selection mode. */
@@ -105,7 +105,7 @@ internal fun LibraryTile(
         Text(subtitle, fontSize = 10.sp, lineHeight = 13.sp, color = subtitleColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
     } else {
         val shape = RoundedCornerShape(style.item)
-        Row(Modifier.fillMaxWidth().clip(shape).background(if (marked) style.soft else Color(0xFFF8F8F8)).then(modifier).padding(horizontal = 10.dp, vertical = 8.dp),
+        Row(Modifier.fillMaxWidth().clip(shape).background(if (marked) style.soft else com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow).then(modifier).padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (selected != null) SelectionMark(selected, Modifier.padding(end = 10.dp))
             if (framed) Box(Modifier.width(44.dp).aspectRatio(.75f).clip(RoundedCornerShape(style.item / 2)).border(1.dp, HomeLine, RoundedCornerShape(style.item / 2)).background(previewBackground),
@@ -140,8 +140,8 @@ internal fun <T> FolderMosaic(items: List<T>, preview: @Composable (T, Modifier)
 @Composable
 internal fun TileBadge(text: String, modifier: Modifier, filled: Boolean = false, tag: String? = null) {
     val style = LocalHomeStyle.current
-    Box(modifier.padding(6.dp).clip(RoundedCornerShape(10.dp)).background(if (filled) style.accent else Color.White).border(1.dp, if (filled) style.accent else HomeHairline, RoundedCornerShape(10.dp))
+    Box(modifier.padding(6.dp).clip(RoundedCornerShape(10.dp)).background(if (filled) style.accent else com.maldolabs.nexo.design.NexoTheme.colors.surface).border(1.dp, if (filled) style.accent else HomeHairline, RoundedCornerShape(10.dp))
         .padding(horizontal = 7.dp, vertical = 2.dp).then(if (tag != null) Modifier.testTag(tag) else Modifier)) {
-        Text(text, fontSize = 9.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium, color = if (filled) Color.White else HomeInk)
+        Text(text, fontSize = 9.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium, color = if (filled) com.maldolabs.nexo.design.NexoTheme.colors.onPrimary else HomeInk)
     }
 }

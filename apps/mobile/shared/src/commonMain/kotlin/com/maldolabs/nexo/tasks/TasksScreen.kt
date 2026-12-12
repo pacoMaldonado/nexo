@@ -125,18 +125,15 @@ fun TasksScreen(store: TasksStore, host: TasksHost, onMenu: (() -> Unit)?, openT
                 else Spacer(Modifier.width(12.dp))
                 if (searching) OutlinedTextField(query, { query = it }, Modifier.weight(1f).testTag("tasks-search-field"), singleLine = true,
                     placeholder = { Text(stringResource(Res.string.nexo_tasks_search)) })
-                else Text(stringResource(Res.string.nexo_tasks_title), Modifier.weight(1f), fontSize = 24.sp, fontWeight = FontWeight.SemiBold, color = TaskColors.Ink)
+                else Text(stringResource(Res.string.nexo_tasks_title), Modifier.weight(1f), fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = TaskColors.Ink, letterSpacing = (-.3).sp)
                 IconButton(onClick = { searching = !searching; if (!searching) query = "" }, Modifier.testTag("tasks-search")) {
                     Icon(if (searching) Lucide.X else Lucide.Search, stringResource(Res.string.nexo_tasks_search), tint = TaskColors.Ink)
                 }
                 IconButton(onClick = { settingsOpen = true }, Modifier.testTag("tasks-settings")) { Icon(Lucide.Settings, stringResource(Res.string.nexo_tasks_settings), tint = TaskColors.Ink) }
             }
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TaskView.entries.forEach { v ->
-                    TaskChoice(stringResource(when (v) { TaskView.ByDate -> Res.string.nexo_tasks_view_date; TaskView.ByNotebook -> Res.string.nexo_tasks_view_notebook; TaskView.ByProject -> Res.string.nexo_tasks_view_project }),
-                        view == v, { viewName = v.name }, tag = "tasks-view-${v.name}")
-                }
-            }
+            TaskSegments(TaskView.entries.map { v -> stringResource(when (v) { TaskView.ByDate -> Res.string.nexo_tasks_view_date; TaskView.ByNotebook -> Res.string.nexo_tasks_view_notebook; TaskView.ByProject -> Res.string.nexo_tasks_view_project }) },
+                TaskView.entries.indexOf(view), TaskView.entries.map { "tasks-view-${it.name}" }, { viewName = TaskView.entries[it].name },
+                Modifier.fillMaxWidth().widthIn(max = 560.dp).padding(horizontal = 16.dp, vertical = 6.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val open = tasks.count { !it.done }
                 TaskChoice("${stringResource(Res.string.nexo_tasks_filter_all)} · $open", !urgentOnly && tag == null && projectFilter == null, { urgentOnly = false; tag = null; projectFilter = null })
@@ -183,7 +180,7 @@ fun TasksScreen(store: TasksStore, host: TasksHost, onMenu: (() -> Unit)?, openT
             }
         }
         ExtendedFloatingActionButton(onClick = { editing = NEW }, modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp).testTag("tasks-new"),
-            containerColor = style.accent, contentColor = Color.White, icon = { Icon(Lucide.Plus, null) }, text = { Text(stringResource(Res.string.nexo_tasks_new)) })
+            containerColor = com.maldolabs.nexo.design.NexoTheme.colors.primaryContainer, contentColor = com.maldolabs.nexo.design.NexoTheme.colors.onPrimaryContainer, shape = RoundedCornerShape(20.dp), icon = { Icon(Lucide.Plus, null) }, text = { Text(stringResource(Res.string.nexo_tasks_new)) })
     }
 
     editing?.let { id ->
@@ -210,10 +207,11 @@ private fun TaskRow(task: NexoTask, projects: List<TaskProject>, now: Long, form
     val style = LocalHomeStyle.current
     val bucket = TaskGroups.bucket(task, now, format.clock)
     val edge = when { task.done -> Color.Transparent; task.urgency == TaskUrgency.Urgent -> TaskColors.Urgent; task.urgency == TaskUrgency.Important -> TaskColors.Important; else -> Color.Transparent }
-    Surface(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp).testTag("task-row"), shape = RoundedCornerShape(14.dp),
-        color = if (task.done) TaskColors.Background else TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line)) {
+    Surface(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("task-row"), shape = RoundedCornerShape(20.dp),
+        color = if (task.done) TaskColors.Background else com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow,
+        border = if (task.done) androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line) else null) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
-            Box(Modifier.width(3.dp).height(64.dp).background(edge))
+            Box(Modifier.padding(vertical = 14.dp).width(4.dp).height(40.dp).clip(RoundedCornerShape(2.dp)).background(edge))
             Row(Modifier.weight(1f).padding(end = 12.dp, top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.Top) {
                 TaskCheck(task.done, task.urgency, stringResource(if (task.done) Res.string.nexo_tasks_mark_open else Res.string.nexo_tasks_mark_done), onToggle)
                 if (task.origin != null && host.inkPreview != null && !task.done)

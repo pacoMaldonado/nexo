@@ -108,9 +108,9 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
                         placeholder = { Text(stringResource(Res.string.nexo_tasks_notes_hint)) }, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
 
                     Label(stringResource(Res.string.nexo_tasks_due))
-                    Surface(onClick = { pickingDue = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("task-due"), shape = RoundedCornerShape(12.dp),
-                        color = TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line)) {
-                        Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Surface(onClick = { pickingDue = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("task-due"), shape = RoundedCornerShape(16.dp),
+                        color = com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow) {
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(dueAt?.let { format.moment(it, hasTime, now) } ?: stringResource(Res.string.nexo_tasks_due_none), Modifier.weight(1f), fontSize = 15.sp,
                                 color = if (dueAt == null) TaskColors.ImportantText else TaskColors.Ink)
                             Text(stringResource(Res.string.nexo_tasks_change), color = style.accent, fontSize = 13.sp)
@@ -128,7 +128,7 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
 
                     task.origin?.let { origin ->
                         Surface(onClick = { close(); host.openOrigin(origin) }, modifier = Modifier.fillMaxWidth().padding(top = 14.dp).testTag("task-open-origin"),
-                            shape = RoundedCornerShape(14.dp), color = TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line)) {
+                            shape = RoundedCornerShape(20.dp), color = com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow) {
                             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 if (host.inkPreview != null) Box(Modifier.size(96.dp, 48.dp).clip(RoundedCornerShape(8.dp)).background(TaskColors.Background)
                                     .border(1.dp, TaskColors.Line, RoundedCornerShape(8.dp))) { host.inkPreview.invoke(task.id, Modifier.fillMaxSize()) }
@@ -177,7 +177,8 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
 }
 
 @Composable
-internal fun Label(text: String) = Text(text, Modifier.padding(top = 16.dp, bottom = 7.dp, start = 2.dp), fontSize = 12.5.sp, color = TaskColors.Muted)
+internal fun Label(text: String) = Text(text, Modifier.padding(top = 18.dp, bottom = 8.dp, start = 2.dp), fontSize = 13.sp, fontWeight = FontWeight.Medium,
+    color = com.maldolabs.nexo.design.NexoTheme.colors.primary)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -207,7 +208,7 @@ private fun ReminderTimeline(task: NexoTask, settings: TaskReminderSettings, hos
     val now = host.now()
     val accent = LocalHomeStyle.current.accent
     val plan = remember(task, settings) { ReminderPlan(host.zone, settings).beforeDue(task.copy(createdAt = minOf(task.createdAt, now))) }
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp).clip(RoundedCornerShape(14.dp)).background(TaskColors.Card).border(1.dp, TaskColors.Line, RoundedCornerShape(14.dp)).padding(14.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 16.dp).clip(RoundedCornerShape(20.dp)).background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow).padding(16.dp)) {
         Text(stringResource(Res.string.nexo_tasks_when), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TaskColors.Ink)
         val detail = when {
             task.dueAt == null -> if (settings.undated) stringResource(Res.string.nexo_tasks_when_undated, settings.undatedEveryHours) else stringResource(Res.string.nexo_tasks_when_off)

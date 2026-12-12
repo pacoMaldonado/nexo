@@ -50,10 +50,9 @@ import com.composables.icons.lucide.Shield
 private fun ScreenHeader(title: String, onBack: () -> Unit, trailing: @Composable RowScope.() -> Unit = {}) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         HomeIconButton(Symbol.Back, stringResource(Res.string.home_back_to_library), false, onBack, tag = "back-to-library")
-        Text(title, Modifier.weight(1f).padding(start = 4.dp), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(title, Modifier.weight(1f).padding(start = 4.dp), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
         trailing()
     }
-    HorizontalDivider(color = HomeHairline)
 }
 
 @Composable
@@ -88,7 +87,7 @@ internal fun TrashScreen(
                     TextButton(onClick = { onRestore(item) }, modifier = Modifier.testTag("trash-restore-${item.id}")) { Text(stringResource(Res.string.home_restore), color = style.accent) }
                     TextButton(onClick = { confirmDelete = item }, modifier = Modifier.testTag("trash-delete-${item.id}")) { Text(stringResource(Res.string.home_delete_permanently), color = HomeDanger, maxLines = 2, fontSize = 13.sp) }
                 }
-                Column(Modifier.fillMaxWidth().widthIn(max = 900.dp).clip(RoundedCornerShape(style.item)).background(Color(0xFFF8F8F8)).padding(horizontal = 12.dp, vertical = 10.dp)
+                Column(Modifier.fillMaxWidth().widthIn(max = 900.dp).clip(RoundedCornerShape(style.card)).background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow).padding(horizontal = 12.dp, vertical = 10.dp)
                     .testTag("trash-item-${item.id}")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.width(44.dp).aspectRatio(.75f).clip(RoundedCornerShape(style.item / 2)).border(1.dp, HomeLine, RoundedCornerShape(style.item / 2)).background(Color.White),
@@ -121,12 +120,12 @@ internal fun TrashScreen(
         dismissButton = { TextButton(onClick = { confirmEmpty = false }) { Text(stringResource(Res.string.home_cancel)) } })
 }
 
-/** A titled group of settings rows on one white panel, rows separated by hairlines. */
+/** A titled group of settings rows on one tonal panel, rows separated by hairlines. */
 @Composable
 internal fun PreferenceGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
     val style = LocalHomeStyle.current
-    Text(title, Modifier.padding(start = 4.dp, top = 28.dp, bottom = 8.dp), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = HomeMuted)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(style.card)).background(Color.White).border(1.dp, HomeHairline, RoundedCornerShape(style.card)), content = content)
+    Text(title, Modifier.padding(start = 16.dp, top = 28.dp, bottom = 8.dp), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = com.maldolabs.nexo.design.NexoTheme.colors.primary)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(style.card)).background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow), content = content)
 }
 
 @Composable
@@ -163,14 +162,14 @@ internal fun <T> PreferenceSelect(options: List<Pair<T, String>>, selected: T, t
     val current = options.firstOrNull { it.first == selected }?.second.orEmpty()
     Box {
         Row(Modifier.widthIn(min = 120.dp, max = 240.dp).heightIn(min = 40.dp).clip(RoundedCornerShape(style.item))
-            .border(1.dp, HomeLine, RoundedCornerShape(style.item)).background(HomeBackground)
+            .background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerHighest)
             .clickable(role = Role.DropdownList, onClickLabel = current) { open = true }.padding(start = 14.dp, end = 10.dp).testTag(tag),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             leading?.invoke(selected)
             Text(current, Modifier.weight(1f, fill = false), fontSize = 14.sp, color = HomeInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             HomeSymbol(Symbol.ChevronDown, Modifier.size(16.dp))
         }
-        DropdownMenu(open, { open = false }, containerColor = Color.White) {
+        DropdownMenu(open, { open = false }) {
             options.forEach { (id, label) ->
                 val chosen = id == selected
                 DropdownMenuItem(text = { Text(label, fontSize = 14.sp, fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal, color = HomeInk) },
@@ -194,8 +193,8 @@ private fun LanguageMark(tag: String) {
 @Composable
 internal fun PreferenceSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     val style = LocalHomeStyle.current
-    Switch(checked, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = style.accent, checkedThumbColor = Color.White,
-        uncheckedTrackColor = HomeHairline, uncheckedBorderColor = HomeLine, uncheckedThumbColor = Color.White))
+    Switch(checked, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = style.accent, checkedThumbColor = com.maldolabs.nexo.design.NexoTheme.colors.onPrimary,
+        uncheckedTrackColor = com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerHighest, uncheckedBorderColor = com.maldolabs.nexo.design.NexoTheme.colors.outline, uncheckedThumbColor = com.maldolabs.nexo.design.NexoTheme.colors.outline))
 }
 
 @Composable
@@ -300,7 +299,7 @@ internal fun AboutScreen(version: String, onBack: () -> Unit) {
         "Excalifont, Caveat, Kalam…" to stringResource(Res.string.about_lib_hand_fonts))
     @Composable fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
         Text(title, Modifier.padding(top = 28.dp, bottom = 10.dp), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = HomeInk)
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(style.card)).background(Color.White).border(1.dp, HomeHairline, RoundedCornerShape(style.card)), content = content)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(style.card)).background(com.maldolabs.nexo.design.NexoTheme.colors.surfaceContainerLow), content = content)
     }
     Column(Modifier.fillMaxSize().background(HomeBackground).testTag("about-screen")) {
         ScreenHeader(stringResource(Res.string.about_title), onBack)
@@ -310,7 +309,7 @@ internal fun AboutScreen(version: String, onBack: () -> Unit) {
                     com.allient.folio.FolioIcon(Modifier.size(84.dp))
                     Column(Modifier.weight(1f)) {
                         Text("Nexo", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = HomeInk, letterSpacing = (-.5).sp)
-                        Text(stringResource(Res.string.about_tagline), Modifier.padding(top = 2.dp), fontSize = 15.sp, color = com.allient.folio.FolioBrand.Sage)
+                        Text(stringResource(Res.string.about_tagline), Modifier.padding(top = 2.dp), fontSize = 15.sp, color = style.accent)
                         Text(stringResource(Res.string.about_version, version), Modifier.padding(top = 10.dp).clip(RoundedCornerShape(style.pill)).background(style.soft).padding(horizontal = 12.dp, vertical = 4.dp).testTag("about-version")
                             .then(if (penButtonTest != null) Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { penButtonTest() }) } else Modifier),
                             fontSize = 13.sp, color = HomeInk)
