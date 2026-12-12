@@ -30,4 +30,7 @@
     <string name="nexo_eraser_chip_highlighter">Só marca-texto</string>
     <string name="nexo_date_today">Hoje, %1$s</string>
     <string name="nexo_date_yesterday">Ontem, %1$s</string>
+    <string name="nexo_editor_tools">Ferramentas</string>
+    <string name="nexo_editor_floating_toolbar">Barra flutuante</string>
+    <string name="nexo_editor_floating_toolbar_detail">Canetas e ferramentas no pé da página, um botão Inserir e um menu de ferramentas. Desligada: canetas na barra superior e barra lateral.</string>
 </resources>

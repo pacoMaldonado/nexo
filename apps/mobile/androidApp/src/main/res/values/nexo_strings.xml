@@ -30,4 +30,7 @@
     <string name="nexo_eraser_chip_highlighter">Highlighter only</string>
     <string name="nexo_date_today">Today, %1$s</string>
     <string name="nexo_date_yesterday">Yesterday, %1$s</string>
+    <string name="nexo_editor_tools">Tools</string>
+    <string name="nexo_editor_floating_toolbar">Floating toolbar</string>
+    <string name="nexo_editor_floating_toolbar_detail">Pens and tools at the foot of the page, an Insert button and a tools menu. Off: pens on the top bar and the side rail.</string>
 </resources>

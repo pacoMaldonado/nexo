@@ -246,8 +246,8 @@ internal fun InkToolButton(
     tag: String = label,
 ) {
     Box(
-        modifier.testTag("action-${stableControlSlug(tag)}").size(buttonSize).clip(RoundedCornerShape(4.dp))
-            .background(if (selected) Color(0xFFEAEAEA) else Color.Transparent)
+        modifier.testTag("action-${stableControlSlug(tag)}").size(buttonSize).clip(RoundedCornerShape(12.dp))
+            .background(if (selected) NexoTheme.colors.secondaryContainer else Color.Transparent)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label; this.selected = selected },
         contentAlignment = Alignment.Center,
@@ -257,8 +257,8 @@ internal fun InkToolButton(
 @Composable
 internal fun InkRailButton(icon: InkIcon, label: String, onClick: () -> Unit, selected: Boolean = false) {
     Column(
-        Modifier.testTag("rail-${icon.name.lowercase(Locale.ROOT)}").width(48.dp).height(51.dp)
-            .background(if (selected) Color(0xFFECECEC) else Color.Transparent)
+        Modifier.testTag("rail-${icon.name.lowercase(Locale.ROOT)}").width(48.dp).height(51.dp).clip(RoundedCornerShape(12.dp))
+            .background(if (selected) NexoTheme.colors.secondaryContainer else Color.Transparent)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = label; this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally,

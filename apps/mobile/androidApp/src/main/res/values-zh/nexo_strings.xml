@@ -30,4 +30,7 @@
     <string name="nexo_eraser_chip_highlighter">仅荧光笔</string>
     <string name="nexo_date_today">今天 %1$s</string>
     <string name="nexo_date_yesterday">昨天 %1$s</string>
+    <string name="nexo_editor_tools">工具</string>
+    <string name="nexo_editor_floating_toolbar">浮动工具栏</string>
+    <string name="nexo_editor_floating_toolbar_detail">笔和工具位于页面底部，另有插入按钮和工具菜单。关闭时：笔在顶部栏，工具在侧边栏。</string>
 </resources>

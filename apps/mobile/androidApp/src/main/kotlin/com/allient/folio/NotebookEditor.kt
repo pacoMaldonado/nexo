@@ -273,6 +273,11 @@ internal fun NotebookEditor(
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
     var railOnRight by remember { mutableStateOf(preferences.getBoolean("railOnRight", false)) }
+    // Nexo: the floating layout (pens in a pill at the foot of the page, Insert at the bottom left, the rail's tools in a
+    // menu) or the classic top bar and side rail.
+    var floatingToolbar by remember { mutableStateOf(com.maldolabs.nexo.editor.FloatingToolbar.enabled(preferences)) }
+    var toolsMenu by remember { mutableStateOf(false) }
+    val floatInset = if (floatingToolbar && !focusMode) 76.dp else 0.dp
     var railOrder by remember { mutableStateOf(readRailOrder(preferences)) }
     var toolbarTools by remember {
         mutableStateOf(initialToolbarTools(preferences.getStringSet("toolbarTools", null)?.toSet(), preferences.getBoolean("toolbarBlockToolsAdded", false),
@@ -1474,10 +1479,14 @@ internal fun NotebookEditor(
                     }
                 }
                 "insert" -> {
-                    // Only what the rail does not already offer (focus mode hides the rail, so everything is listed there).
-                    if (focusMode || "Table" !in toolbarTools) ToolAction(InkIcon.Table, stringResource(R.string.editor_rail_table), stringResource(R.string.editor_insert_table_detail)) { sheet = "table" }
-                    if (focusMode || "Stickers" !in toolbarTools) ToolAction(InkIcon.Sticker, stringResource(R.string.editor_rail_stickers), stringResource(R.string.editor_stickers_detail)) { sheet = "stickers" }
-                    if (focusMode || "Sticky" !in toolbarTools) ToolAction(InkIcon.Sticky, stringResource(R.string.editor_sticky_note), stringResource(R.string.editor_sticky_note_detail)) { addStickyNote() }
+                    // Only what the rail does not already offer (focus mode and the floating layout hide the rail, so everything is listed there).
+                    if (floatingToolbar && !focusMode) {
+                        ToolAction(InkIcon.Text, stringResource(R.string.editor_rail_text)) { openToolPanel("text") }
+                        ToolAction(InkIcon.Microphone, stringResource(R.string.editor_recordings)) { sheet = "recordings" }
+                    }
+                    if (focusMode || floatingToolbar || "Table" !in toolbarTools) ToolAction(InkIcon.Table, stringResource(R.string.editor_rail_table), stringResource(R.string.editor_insert_table_detail)) { sheet = "table" }
+                    if (focusMode || floatingToolbar || "Stickers" !in toolbarTools) ToolAction(InkIcon.Sticker, stringResource(R.string.editor_rail_stickers), stringResource(R.string.editor_stickers_detail)) { sheet = "stickers" }
+                    if (focusMode || floatingToolbar || "Sticky" !in toolbarTools) ToolAction(InkIcon.Sticky, stringResource(R.string.editor_sticky_note), stringResource(R.string.editor_sticky_note_detail)) { addStickyNote() }
                     ToolAction(InkIcon.Paper, stringResource(R.string.editor_image), stringResource(R.string.editor_image_detail)) { if (requireEditableLayer()) { importKind = "image"; importPageId = page.id; importLayerId = activeLayer; sheet = null; insertFile.launch(arrayOf("image/*")) } }
                     ToolAction(InkIcon.Camera, stringResource(R.string.editor_take_photo), stringResource(R.string.editor_take_photo_detail)) { if (requireEditableLayer()) { importKind = "photo"; importPageId = page.id; importLayerId = activeLayer; sheet = null; try { takePhoto.launch(CameraCapture.target(context)) } catch (_: android.content.ActivityNotFoundException) { importKind = null; message = resources.getString(R.string.editor_error_camera) } catch (error: SecurityException) { AppAnalytics.recordFailure(error, "camera-refused"); importKind = null; message = resources.getString(R.string.editor_error_camera) /* refused, e.g. inside an app cloner whose camera permission is off */ } } }
                     ToolAction(InkIcon.Pages, stringResource(R.string.editor_link_notes), stringResource(R.string.editor_link_notes_detail)) { sheet = "link notes" }
@@ -1618,6 +1627,14 @@ internal fun NotebookEditor(
                     PenButtonsSettings(penButtons, { penButtons = it }, Modifier.padding(vertical = 8.dp))
                 }
                 "customize toolbar" -> {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.nexo_editor_floating_toolbar), fontSize = 14.sp)
+                            Text(stringResource(R.string.nexo_editor_floating_toolbar_detail), fontSize = 12.sp, color = ChromeMuted, lineHeight = 16.sp)
+                        }
+                        Switch(floatingToolbar, onCheckedChange = { floatingToolbar = it; com.maldolabs.nexo.editor.FloatingToolbar.save(preferences, it) },
+                            Modifier.testTag("toggle-floating-toolbar"))
+                    }
                     Text(stringResource(R.string.editor_toolbar_show_tools), fontSize = 13.sp, color = ChromeMuted)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.editor_toolbar_on_right), Modifier.weight(1f), fontSize = 14.sp)
@@ -1730,8 +1747,11 @@ internal fun NotebookEditor(
         dismissButton = { TextButton(onClick = { markerToDelete = null }) { Text(stringResource(R.string.editor_cancel)) } },
     ) }
 
-    @Composable fun Rail() {
-        val items = buildList {
+    fun pickBrush(brush: BrushStyle) { laser.on = false; selectedBrush = brush; mode = CanvasMode.Write; selectedIds = emptySet() }
+    fun eraserTap() { laser.on = false; if (selectedBrush.eraser && mode == CanvasMode.Write) sheet = "eraser" else selectEraser() }
+    fun lassoTap() { canvas?.flushInput(); laser.on = false; if (mode == CanvasMode.Lasso) sheet = "lasso" else { mode = CanvasMode.Lasso; selectedIds = emptySet() } }
+    fun shapesTap() { canvas?.flushInput(); laser.on = false; mode = CanvasMode.Shape; if (selectedBrush.eraser) selectedBrush = previousPen; selectedIds = emptySet(); sheet = "shapes" }
+    fun railItems() = buildList {
             if ("Template" in toolbarTools && !notebook.infiniteCanvas) add(RailItem("Template") { InkRailButton(InkIcon.Template, stringResource(R.string.editor_rail_template), { openToolPanel("templates") }) })
             if (notebook.infiniteCanvas) add(RailItem("Paper") { InkRailButton(InkIcon.Template, stringResource(R.string.editor_rail_paper), { sheet = "paper" }) })
             if (notebook.infiniteCanvas) add(RailItem("Pins") { InkRailButton(InkIcon.Tag, stringResource(R.string.editor_rail_pins), { sheet = "pins" }) })
@@ -1759,6 +1779,8 @@ internal fun NotebookEditor(
             if ("Page +" in toolbarTools && !notebook.infiniteCanvas) add(RailItem("Page +") { InkRailButton(InkIcon.AddPage, stringResource(R.string.editor_rail_page_add), { openToolPanel("page+") }) })
             if ("Share" in toolbarTools) add(RailItem("Share") { InkRailButton(InkIcon.Share, stringResource(R.string.editor_rail_share), { openToolPanel("share & export") }) })
         }
+    @Composable fun Rail() {
+        val items = railItems()
         Column(Modifier.width(49.dp).fillMaxHeight().background(NexoTheme.colors.surfaceContainerLow)) {
             ReorderableRail(railOrder, items, { railOrder = it }, { saveRailOrder(preferences, railOrder) }) {
                 InkRailButton(InkIcon.More, stringResource(R.string.editor_more), { openToolPanel("more") })
@@ -1801,6 +1823,11 @@ internal fun NotebookEditor(
                     Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine))
                     InkToolButton(InkIcon.HomeBack, backLabel, { save(); onBack() }, Modifier.padding(start = 3.dp), buttonSize = 32.dp)
                     ChromeDivider() // marks where the pens start
+                    // Nexo: the floating layout has its pens in a pill at the foot of the page, so the bar shows the title.
+                    if (floatingToolbar) {
+                        Text(notebook.title, Modifier.weight(1f).padding(horizontal = 10.dp).testTag("editor-title"), fontSize = 16.sp, fontWeight = FontWeight.Medium,
+                            color = ChromeInk, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    } else {
                     // No title here: the pens get the room (the tab and the library name the notebook; More → Rename renames it).
                     // The pens take the free space, right next to the eraser; more scroll inside the strip.
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
@@ -1820,6 +1847,7 @@ internal fun NotebookEditor(
                     InkToolButton(InkIcon.Undo, stringResource(R.string.editor_undo), ::undo, enabled = undoStack.isNotEmpty(), tag = english.getString(R.string.editor_undo))
                     InkToolButton(InkIcon.Redo, stringResource(R.string.editor_redo), ::redo, enabled = redoStack.isNotEmpty(), tag = english.getString(R.string.editor_redo))
                     ChromeDivider()
+                    }
                     if (!notebook.infiniteCanvas) {
                     val pageManagerLabel = stringResource(R.string.editor_page_manager_position, safeIndex + 1, notebook.pages.size)
                     InkToolButton(InkIcon.Previous, stringResource(R.string.editor_previous_page), { canvas?.flushInput(); pageIndex = safeIndex - 1 }, enabled = safeIndex > 0, buttonSize = 28.dp, tag = english.getString(R.string.editor_previous_page))
@@ -1828,12 +1856,21 @@ internal fun NotebookEditor(
                     else InkToolButton(InkIcon.PlusSmall, stringResource(R.string.editor_add_page), { addPage("Last Page") }, buttonSize = 28.dp, tag = english.getString(R.string.editor_add_page))
                     } else InkToolButton(InkIcon.Tag, stringResource(R.string.editor_canvas_pins), { sheet = "pins" }, tag = english.getString(R.string.editor_canvas_pins))
                     if (saveError != null) InkToolButton(InkIcon.More, stringResource(R.string.editor_save_failed_retry), { message = saveError; save() }, tag = english.getString(R.string.editor_save_failed_retry))
+                    if (floatingToolbar) {
+                        ChromeDivider()
+                        Box {
+                            InkToolButton(InkIcon.Tools, stringResource(R.string.nexo_editor_tools), { canvas?.flushInput(); toolsMenu = !toolsMenu }, selected = toolsMenu, tag = "editor-tools")
+                            com.maldolabs.nexo.editor.ToolsMenu(toolsMenu, { toolsMenu = false },
+                                railItems().filter { it.id !in com.maldolabs.nexo.editor.FloatingToolbar.inPill }.sortedBy { railOrder.indexOf(it.id) }.map { it.id to it.content })
+                        }
+                        InkToolButton(InkIcon.More, stringResource(R.string.editor_more), { openToolPanel("more") }, tag = "editor-more")
+                    }
                     Spacer(Modifier.width(3.dp))
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(ChromeLine))
             }
             Row(Modifier.weight(1f).fillMaxWidth()) {
-                if (!focusMode && !railOnRight) { Rail(); Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine)) }
+                if (!focusMode && !floatingToolbar && !railOnRight) { Rail(); Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine)) }
                 Box(Modifier.weight(1f).fillMaxHeight().clipToBounds().onSizeChanged { drawingViewportWidthPx = it.width; drawingViewportHeightPx = it.height }) {
                     val fastScroll = remember { FastScrollState() }
                     // Scroll layout with a writing tool: the list scrolls and pinches for the pages without consuming the
@@ -1853,7 +1890,7 @@ internal fun NotebookEditor(
                                 val sheetMargin = if (sharedZoom) 1.dp else 0.dp
                                 val sheetGap = if (sharedZoom) 2.dp else 0.dp
                                 // The rail's divider line already edges the page on its side; a margin there too looked wider than the other side.
-                                val railBeside = !focusMode
+                                val railBeside = !focusMode && !floatingToolbar
                                 val pageWidth = maxWidth - sheetMargin * 2
                                 val pageHeight = (if (pageAspect > 0f) maxWidth * pageAspect else maxHeight) * (pageWidth / maxWidth)
                                 val pageShape = pageHeight / pageWidth
@@ -2122,7 +2159,7 @@ internal fun NotebookEditor(
                     if (notebook.infiniteCanvas) InfiniteCanvasNavigator(page, notebook.pins, viewportCenterX, viewportCenterY, zoom,
                         spanY = canvas?.viewportSpanY ?: 1f,
                         onJump = { x, y -> canvas?.jumpTo(x, y) }, onLocate = { canvas?.locateContent() }, onPins = { sheet = "pins" }, onZoom = { openToolPanel("zoom") },
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp))
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp + floatInset))
                     if (zoom > 1.01f && !notebook.infiniteCanvas) {
                         val zoomResetLabel = stringResource(R.string.editor_zoom_reset_description, (zoom * 100).toInt())
                         Surface(
@@ -2141,7 +2178,7 @@ internal fun NotebookEditor(
                             }
                         }
                         Surface(
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp),
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp + floatInset),
                             shape = RoundedCornerShape(8.dp), color = NexoTheme.colors.surfaceContainerLow,
                             border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine), shadowElevation = 2.dp,
                         ) {
@@ -2206,7 +2243,7 @@ internal fun NotebookEditor(
                     }
                     // After Cut or Copy the selection is gone; this chip keeps Paste one tap away until the clipboard is cleared.
                     if ((clipboard.isNotEmpty() || !objectClipboard.isEmpty()) && selectedIds.isEmpty() && selectedObjectId == null) {
-                        Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp), shape = RoundedCornerShape(22.dp), shadowElevation = 4.dp,
+                        Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp + floatInset), shape = RoundedCornerShape(22.dp), shadowElevation = 4.dp,
                             border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine), color = Color.White) {
                             Row(Modifier.padding(start = 6.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 TextButton(onClick = ::paste, modifier = Modifier.testTag("action-paste-clipboard")) {
@@ -2272,7 +2309,33 @@ internal fun NotebookEditor(
                                 }
                             })
                     }
-                    if (recording) Surface(Modifier.align(Alignment.BottomCenter).padding(12.dp).widthIn(max = 420.dp).fillMaxWidth(),
+                    // Nexo: the floating layout's pill of pens and tools and its Insert button. Above the zoom window when it is open.
+                    if (floatingToolbar && !focusMode) androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val lift = if (zoomBox != null) maxHeight * .4f else 0.dp
+                        val wide = maxWidth >= 600.dp
+                        com.maldolabs.nexo.editor.InsertButton(stringResource(R.string.editor_rail_insert), { canvas?.flushInput(); openToolPanel("insert") },
+                            Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = 16.dp + lift))
+                        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 88.dp, end = if (wide) 88.dp else 12.dp, bottom = 16.dp + lift),
+                            contentAlignment = if (wide) Alignment.Center else Alignment.CenterEnd) {
+                            com.maldolabs.nexo.editor.FloatingPenBar {
+                                BrushPresetBar(brushState.visible, selectedBrush.presetId, highlighted = !laser.on && !selectedBrush.eraser && mode == CanvasMode.Write && sheet == null,
+                                    reselectOpensSettings = mode == CanvasMode.Write && !laser.on, maxVisible = brushState.visible.size, settingsOpen = showBrush, onSettingsOpenChange = { showBrush = it },
+                                    onSelect = ::pickBrush, onMove = brushState::move, modifier = Modifier.weight(1f, fill = false)) {
+                                    BrushSettings(selectedBrush, brushState.options, ::updateBrush, ::addBrush, ::deleteBrush, ::pickPageColor)
+                                }
+                                InkToolButton(InkIcon.PlusSmall, stringResource(R.string.nexo_pens_edit), { showPenBar = true }, buttonSize = 28.dp, tag = "edit-pen-bar")
+                                ChromeDivider()
+                                InkToolButton(InkIcon.Eraser, stringResource(R.string.editor_eraser), ::eraserTap,
+                                    selected = selectedBrush.eraser && mode == CanvasMode.Write && sheet == null, buttonSize = 44.dp, tag = english.getString(R.string.editor_eraser))
+                                if ("Lasso" in toolbarTools) InkToolButton(InkIcon.Lasso, stringResource(R.string.editor_rail_lasso), ::lassoTap, selected = mode == CanvasMode.Lasso, buttonSize = 44.dp, tag = "Lasso")
+                                if ("Shapes" in toolbarTools) InkToolButton(InkIcon.Shapes, stringResource(R.string.editor_rail_shapes), ::shapesTap, selected = mode == CanvasMode.Shape, buttonSize = 44.dp, tag = "Shapes")
+                                ChromeDivider()
+                                InkToolButton(InkIcon.Undo, stringResource(R.string.editor_undo), ::undo, enabled = undoStack.isNotEmpty(), buttonSize = 44.dp, tag = english.getString(R.string.editor_undo))
+                                InkToolButton(InkIcon.Redo, stringResource(R.string.editor_redo), ::redo, enabled = redoStack.isNotEmpty(), buttonSize = 44.dp, tag = english.getString(R.string.editor_redo))
+                            }
+                        }
+                    }
+                    if (recording) Surface(Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp + floatInset).widthIn(max = 420.dp).fillMaxWidth(),
                         color = Color.White, shape = RoundedCornerShape(16.dp), shadowElevation = 6.dp,
                         border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {
                         Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
@@ -2303,11 +2366,11 @@ internal fun NotebookEditor(
                         }
                     }
                     activeAudio?.let { attachment ->
-                        RecordingMiniPlayer(attachment, onClose = { activeAudio = null }, Modifier.align(Alignment.BottomCenter).padding(12.dp),
+                        RecordingMiniPlayer(attachment, onClose = { activeAudio = null }, Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp + floatInset),
                             onUnwritten = { unwritten = it })
                     }
                 }
-                if (!focusMode && railOnRight) { Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine)); Rail() }
+                if (!focusMode && !floatingToolbar && railOnRight) { Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine)); Rail() }
             }
         }
         if (showPages && !focusMode) {
