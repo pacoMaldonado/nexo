@@ -163,7 +163,7 @@ internal fun TaskCaptureSheet(notebookId: String, notebookTitle: String, pageId:
         } finally { reading = false }
     }
     val dateLine = remember(now) { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.getDefault()).format(Date(now)) }
-    val pageLabel = context.getString(R.string.nexo_tasks_n_page, notebookTitle, pageNumber)
+    val pageLabel = androidx.compose.ui.res.stringResource(R.string.nexo_tasks_n_page, notebookTitle, pageNumber)
     val origin = TaskOrigin(notebookId, notebookTitle, pageId, pageNumber, strokes.map { it.id }, box[0], box[1], box[2], box[3], written, language)
     QuickTaskSheet(store, host, draft.copy(origin = origin), listOf(pageLabel, dateLine, draft.device), reading, readTitle, suggestion) { saved ->
         if (!saved) TaskInk.delete(context, draft.id)

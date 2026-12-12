@@ -152,12 +152,13 @@ internal fun HandwritingPad(session: PenFieldInput.PadSession) {
         val move = Modifier.pointerInput(Unit) {
             detectDragGestures { change, amount -> change.consume(); session.moveBy(amount.x.roundToInt(), amount.y.roundToInt()) }
         }.pointerInput(Unit) { detectTapGestures(onDoubleTap = { session.toBottom() }) }
-        Box(Modifier.fillMaxWidth().height(22.dp).then(move).semantics { contentDescription = context.getString(R.string.nexo_pad_move) }
+        val moveLabel = androidx.compose.ui.res.stringResource(R.string.nexo_pad_move)
+        Box(Modifier.fillMaxWidth().height(22.dp).then(move).semantics { contentDescription = moveLabel }
             .testTag("pen-pad-handle"), contentAlignment = Alignment.Center) {
             Box(Modifier.width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Line))
         }
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).then(move).semantics { contentDescription = context.getString(R.string.nexo_pad_move) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).then(move).semantics { contentDescription = moveLabel }, contentAlignment = Alignment.Center) {
                 LucideGlyph(Lucide.GripHorizontal, Modifier.size(22.dp), Muted)
             }
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
