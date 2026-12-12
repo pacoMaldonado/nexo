@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -55,7 +58,7 @@ data class BackupSettingsUi(
 }
 
 /** Status dot colours: backing up normally, needs attention, off. */
-private val BackupOk = Color(0xFF2F7A68)
+private val BackupOk: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
 private val BackupWarn = Color(0xFFC9803A)
 private val BackupOff = Color(0xFFB5B8B4)
 

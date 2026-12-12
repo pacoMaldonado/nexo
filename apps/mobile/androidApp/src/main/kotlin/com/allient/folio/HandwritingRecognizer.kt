@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import com.google.mlkit.nl.languageid.LanguageIdentificationOptions
 import com.google.mlkit.nl.languageid.LanguageIdentification
 import com.maldolabs.nexo.handwriting.EngineSelectorRow
@@ -323,7 +325,7 @@ private fun LanguageRow(tag: String, selected: Boolean, onClick: () -> Unit) {
     }
 }
 
-private val Sage = Color(0xFF2F7A68)
+private val Sage: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
 
 /** A labelled value that opens its list. No press or hover shading: with a pen it stayed on and looked like a selection. */
 @Composable

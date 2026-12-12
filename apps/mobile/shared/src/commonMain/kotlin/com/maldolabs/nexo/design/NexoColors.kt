@@ -92,7 +92,7 @@ data class NexoColors(
             fun container(c: Color) = tone(c, 0.94f, 0.38f)
             fun onContainer(c: Color) = tone(c, 0.27f, 0.9f)
             val primaryContainer = keys.primarySoft ?: container(keys.primary)
-            val muted = readable(mix(text, surface, 0.42f), surface, 4.5f)
+            val muted = readable(mix(text, surface, 0.32f), surface, 4.5f)
             return NexoColors(
                 primary = keys.primary, onPrimary = onColor(keys.primary), primaryContainer = primaryContainer,
                 onPrimaryContainer = readable(onContainer(keys.primary), primaryContainer), inversePrimary = tone(keys.primary, 0.82f, 0.8f),
@@ -104,7 +104,7 @@ data class NexoColors(
                 onErrorContainer = readable(onContainer(keys.urgent), tone(keys.urgent, 0.93f, 0.4f)),
                 background = bg, onBackground = readable(keys.text, bg),
                 surface = surface, onSurface = text, onSurfaceVariant = muted,
-                surfaceContainerLowest = surface, surfaceContainerLow = bg,
+                surfaceContainerLowest = surface, surfaceContainerLow = mix(bg, text, 0.03f),
                 // Menus, dialogs and sheets: the surface warmed with the primary container, as Folio's theme did.
                 surfaceContainer = mix(surface, primaryContainer, 0.35f), surfaceContainerHigh = mix(surface, primaryContainer, 0.6f),
                 surfaceContainerHighest = primaryContainer,

@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -71,8 +74,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val Sage = Color(0xFF2F7A68)
-private val Ink = Color(0xFF1E2B28)
+private val Sage: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
+private val Ink: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurface
 private val Cream = Color(0xFFF6F1E6)
 
 /**
@@ -152,7 +155,7 @@ internal fun PdfTemplatePicker(uri: android.net.Uri, files: NotebookFiles, templ
                     }
                 }
             }
-            HorizontalDivider(color = Color(0xFFE6E1D6))
+            HorizontalDivider(color = NexoTheme.colors.outlineVariant)
             val open = session
             if (open == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Sage) }
             else {

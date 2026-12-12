@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import android.content.SharedPreferences
 import android.os.SystemClock
@@ -166,7 +169,7 @@ private fun LaserOptions(state: LaserState, onOff: () -> Unit) {
 @Composable
 private fun LaserChip(label: String, chosen: Boolean, onClick: () -> Unit) {
     Box(Modifier.heightIn(min = 40.dp).widthIn(min = 56.dp).clip(RoundedCornerShape(20.dp))
-        .background(if (chosen) Color(0xFF287463) else Color(0xFFEDF1EE))
+        .background(if (chosen) NexoTheme.colors.primary else NexoTheme.colors.surfaceContainerLow)
         .clickable(role = Role.Button, onClick = onClick).semantics { selected = chosen }.padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center) {
         Text(label, fontSize = 13.sp, color = if (chosen) Color.White else ChromeInk)

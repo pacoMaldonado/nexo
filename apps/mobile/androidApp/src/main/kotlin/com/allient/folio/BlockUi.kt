@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -191,7 +194,7 @@ private fun Stepper(label: String, fewer: String, more: String, value: Int, rang
 @Composable
 internal fun TableSheet(draft: TableDraft, onDraft: (TableDraft) -> Unit, onInsert: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Canvas(Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFFF4F4F6)).testTag("table-preview")) {
+        Canvas(Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(12.dp)).background(NexoTheme.colors.surfaceContainerLow).testTag("table-preview")) {
             val block = newTable(draft, 0f, 0f, 1f, 1f, "ink")
             val inset = 14.dp.toPx(); val w = size.width - inset * 2; val h = size.height - inset * 2
             val xs = block.columns.runningFold(0f) { a, f -> a + f }; val ys = block.rows.runningFold(0f) { a, f -> a + f }
@@ -228,8 +231,8 @@ internal fun StickerSheet(onPick: (String) -> Unit) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StickerCategories.forEachIndexed { index, (icon, _) ->
                 val categoryDescription = stringResource(R.string.block_sticker_category, index + 1)
-                Surface(onClick = { category = index }, shape = RoundedCornerShape(20.dp), color = if (category == index) Color(0xFFE5EFEC) else Color.White,
-                    border = BorderStroke(if (category == index) 2.dp else 1.dp, if (category == index) Color(0xFF357568) else Color(0xFFCCCCCC)),
+                Surface(onClick = { category = index }, shape = RoundedCornerShape(20.dp), color = if (category == index) NexoTheme.colors.primaryContainer else Color.White,
+                    border = BorderStroke(if (category == index) 2.dp else 1.dp, if (category == index) NexoTheme.colors.primary else NexoTheme.colors.outlineVariant),
                     modifier = Modifier.semantics { contentDescription = categoryDescription }) { Text(icon, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), fontSize = 24.sp) }
             }
         }
@@ -245,9 +248,9 @@ internal fun StickerSheet(onPick: (String) -> Unit) {
 
 @Composable
 private fun ToolChip(label: String, selected: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
-    Surface(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(16.dp), color = if (selected) Color(0xFFDCEBFF) else Color(0xFFF2F2F5),
+    Surface(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(16.dp), color = if (selected) Color(0xFFDCEBFF) else NexoTheme.colors.surfaceContainerLow,
         border = BorderStroke(1.dp, if (selected) Color(0xFF1976D2) else Color.Transparent)) {
-        Text(label, Modifier.padding(horizontal = 12.dp, vertical = 7.dp), fontSize = 12.sp, color = if (enabled) Color(0xFF222226) else Color(0xFFAAAAAA))
+        Text(label, Modifier.padding(horizontal = 12.dp, vertical = 7.dp), fontSize = 12.sp, color = if (enabled) NexoTheme.colors.onSurface else Color(0xFFAAAAAA))
     }
 }
 
@@ -256,7 +259,7 @@ private fun ToolChip(label: String, selected: Boolean = false, enabled: Boolean 
 internal fun TableStructureControls(block: InkBlock, cells: List<Int>?, onChange: (InkBlock) -> Unit, onCells: (List<Int>?) -> Unit) {
     if (cells != null && cells.size == 4) {
         val first = cells[0]; val last = cells[2]; val left = cells[1]; val right = cells[3]
-        Text(stringResource(R.string.block_selected_cells), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color(0xFF666670))
+        Text(stringResource(R.string.block_selected_cells), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = NexoTheme.colors.onSurfaceVariant)
         // Pairs read as one decision each: where to add, what to delete, merge or split. The flag marks destructive actions.
         val actions: List<TableAction> = listOf(
             TableAction(R.string.block_row_above, true) { onChange(block.insertRow(first)); onCells(listOf(first + 1, left, first + 1, right)) },
@@ -272,22 +275,22 @@ internal fun TableStructureControls(block: InkBlock, cells: List<Int>?, onChange
             actions.chunked(2).forEach { pair -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pair.forEach { action ->
                     OutlinedButton(action.run, Modifier.weight(1f), enabled = action.enabled, shape = RoundedCornerShape(12.dp),
-                        colors = if (action.destructive) ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFB3261E)) else ButtonDefaults.outlinedButtonColors()) {
+                        colors = if (action.destructive) ButtonDefaults.outlinedButtonColors(contentColor = NexoTheme.colors.error) else ButtonDefaults.outlinedButtonColors()) {
                         Text(stringResource(action.label), fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                 }
             } }
         }
-        HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Color(0xFFE4E4E8))
+        HorizontalDivider(Modifier.padding(vertical = 12.dp), color = NexoTheme.colors.outlineVariant)
     } else Text(stringResource(R.string.block_table_tip),
-        fontSize = 12.sp, color = Color(0xFF666670), modifier = Modifier.padding(bottom = 8.dp))
+        fontSize = 12.sp, color = NexoTheme.colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 8.dp))
     TableStepper(stringResource(R.string.block_rows), stringResource(R.string.block_fewer_rows), stringResource(R.string.block_more_rows),
         block.rows.size.coerceAtLeast(1), { onChange(block.copy(rows = resizeFractions(block.rows, it))) })
     TableStepper(stringResource(R.string.block_columns), stringResource(R.string.block_fewer_columns), stringResource(R.string.block_more_columns),
         block.columns.size.coerceAtLeast(1), { onChange(block.copy(columns = resizeFractions(block.columns, it))) })
     OutlinedButton({ onChange(block.copy(rows = equalFractions(block.rows.size), columns = equalFractions(block.columns.size))) },
         Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = RoundedCornerShape(12.dp)) { Text(stringResource(R.string.block_equalize)) }
-    HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Color(0xFFE4E4E8))
+    HorizontalDivider(Modifier.padding(vertical = 8.dp), color = NexoTheme.colors.outlineVariant)
     ToolToggle(stringResource(R.string.block_header_row), stringResource(R.string.block_header_row_hint), block.headerRow) { onChange(block.copy(headerRow = it)) }
     Spacer(Modifier.height(8.dp))
     ToolToggle(stringResource(R.string.block_header_column), stringResource(R.string.block_header_column_hint), block.headerColumn) { onChange(block.copy(headerColumn = it)) }
@@ -300,7 +303,7 @@ private class TableAction(@StringRes val label: Int, val enabled: Boolean, val d
 private fun TableStepper(label: String, fewer: String, more: String, value: Int, onValue: (Int) -> Unit, min: Int = 1, max: Int = 40) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), fontSize = 14.sp)
-        Surface(shape = RoundedCornerShape(12.dp), color = Color(0xFFF2F2F4)) {
+        Surface(shape = RoundedCornerShape(12.dp), color = NexoTheme.colors.surfaceContainerLow) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton({ onValue(value - 1) }, enabled = value > min, modifier = Modifier.semantics { contentDescription = fewer }) { Text("−", fontSize = 20.sp) }
                 Text("$value", Modifier.widthIn(min = 32.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
@@ -368,12 +371,12 @@ internal fun StickyNoteEditor(block: InkBlock, onChange: (InkBlock) -> Unit, onD
                 val chosen = block.textSize.roundToInt() == size
                 val sizeLabel = stringResource(R.string.block_text_size_value, size)
                 Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(14.dp))
-                    .background(if (chosen) Color(0xFFE3F0EB) else Color.White)
-                    .border(if (chosen) 2.dp else 1.dp, if (chosen) Color(0xFF287463) else ChromeLine, RoundedCornerShape(14.dp))
+                    .background(if (chosen) NexoTheme.colors.primaryContainer else Color.White)
+                    .border(if (chosen) 2.dp else 1.dp, if (chosen) NexoTheme.colors.primary else ChromeLine, RoundedCornerShape(14.dp))
                     .clickable(role = Role.Button) { onChange(block.copy(textSize = size.toFloat())) }
                     .semantics { contentDescription = sizeLabel; selected = chosen },
                     contentAlignment = Alignment.Center) {
-                    Text("Aa", fontSize = (10 + size / 3).sp, color = if (chosen) Color(0xFF1E5A4C) else ChromeInk)
+                    Text("Aa", fontSize = (10 + size / 3).sp, color = if (chosen) NexoTheme.colors.onPrimaryContainer else ChromeInk)
                 }
             }
         }
@@ -417,7 +420,7 @@ internal fun StickyNoteEditor(block: InkBlock, onChange: (InkBlock) -> Unit, onD
         // Save keeps the text and closes the panel (closing it any other way keeps the text too).
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             Button(onClick = { latestOnText(block.id, text); onDone() }, modifier = Modifier.testTag("sticky-save"),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF287463), contentColor = Color.White)) {
+                colors = ButtonDefaults.buttonColors(containerColor = NexoTheme.colors.primary, contentColor = Color.White)) {
                 Text(stringResource(R.string.tools_save))
             }
         }

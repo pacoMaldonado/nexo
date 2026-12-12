@@ -128,10 +128,10 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
 
                     task.origin?.let { origin ->
                         Surface(onClick = { close(); host.openOrigin(origin) }, modifier = Modifier.fillMaxWidth().padding(top = 14.dp).testTag("task-open-origin"),
-                            shape = RoundedCornerShape(14.dp), color = TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFEEE9DE))) {
+                            shape = RoundedCornerShape(14.dp), color = TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line)) {
                             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                if (host.inkPreview != null) Box(Modifier.size(96.dp, 48.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFFFBFAF6))
-                                    .border(1.dp, Color(0xFFEEE9DE), RoundedCornerShape(8.dp))) { host.inkPreview.invoke(task.id, Modifier.fillMaxSize()) }
+                                if (host.inkPreview != null) Box(Modifier.size(96.dp, 48.dp).clip(RoundedCornerShape(8.dp)).background(TaskColors.Background)
+                                    .border(1.dp, TaskColors.Line, RoundedCornerShape(8.dp))) { host.inkPreview.invoke(task.id, Modifier.fillMaxSize()) }
                                 else Icon(Lucide.NotebookText, null, Modifier.size(24.dp), tint = style.accent)
                                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                     Text(stringResource(Res.string.nexo_tasks_open_notebook), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = TaskColors.Ink)
@@ -207,7 +207,7 @@ private fun ReminderTimeline(task: NexoTask, settings: TaskReminderSettings, hos
     val now = host.now()
     val accent = LocalHomeStyle.current.accent
     val plan = remember(task, settings) { ReminderPlan(host.zone, settings).beforeDue(task.copy(createdAt = minOf(task.createdAt, now))) }
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp).clip(RoundedCornerShape(14.dp)).background(TaskColors.Card).border(1.dp, Color(0xFFEEE9DE), RoundedCornerShape(14.dp)).padding(14.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 16.dp).clip(RoundedCornerShape(14.dp)).background(TaskColors.Card).border(1.dp, TaskColors.Line, RoundedCornerShape(14.dp)).padding(14.dp)) {
         Text(stringResource(Res.string.nexo_tasks_when), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TaskColors.Ink)
         val detail = when {
             task.dueAt == null -> if (settings.undated) stringResource(Res.string.nexo_tasks_when_undated, settings.undatedEveryHours) else stringResource(Res.string.nexo_tasks_when_off)
@@ -219,7 +219,7 @@ private fun ReminderTimeline(task: NexoTask, settings: TaskReminderSettings, hos
             val past = r.at <= now
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 val color = when (r.kind) { ReminderKind.Due -> TaskColors.Urgent; ReminderKind.BeforeDue -> TaskColors.Important; else -> accent }
-                Box(Modifier.size(10.dp).clip(CircleShape).background(if (past) Color(0xFFD5D9D7) else color))
+                Box(Modifier.size(10.dp).clip(CircleShape).background(if (past) TaskColors.Line else color))
                 Text(format.moment(r.at, true, now), Modifier.padding(start = 10.dp).width(150.dp), fontSize = 13.sp, color = if (past) TaskColors.Muted else TaskColors.Ink)
                 Text(when (r.kind) {
                     ReminderKind.DaysAhead -> if (r.amount == 1L) stringResource(Res.string.nexo_tasks_r_day) else stringResource(Res.string.nexo_tasks_r_days, r.amount.toInt())

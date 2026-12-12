@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import android.content.Context
 import android.graphics.Canvas as AndroidCanvas
 import android.view.View
@@ -56,7 +58,7 @@ internal fun InkColorOptions(color: Int, onChange: (Int) -> Unit, onPickFromPage
     val columns = if (onClear != null) 9 else 8
     swatches.chunked(columns).forEach { row -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         row.forEach { value -> if (value == null) {
-            Canvas(Modifier.size(30.dp).clip(CircleShape).border(if (transparentSelected) 3.dp else 1.dp, if (transparentSelected) Color(0xFF287463) else ChromeLine, CircleShape)
+            Canvas(Modifier.size(30.dp).clip(CircleShape).border(if (transparentSelected) 3.dp else 1.dp, if (transparentSelected) NexoTheme.colors.primary else ChromeLine, CircleShape)
                 .clickable { onClear?.invoke() }.semantics { contentDescription = noFill; selected = transparentSelected }) {
                 val cell = size.width / 6f
                 for (y in 0..5) for (x in 0..5) drawRect(if ((x+y)%2 == 0) Color.White else Color(0xFFCECECE), Offset(x*cell,y*cell), androidx.compose.ui.geometry.Size(cell,cell))
@@ -64,7 +66,7 @@ internal fun InkColorOptions(color: Int, onChange: (Int) -> Unit, onPickFromPage
         } else {
             val swatchDescription = stringResource(R.string.tools_color_value, String.format(java.util.Locale.US, "#%06X", value and 0xFFFFFF))
             Box(Modifier.size(30.dp).clip(CircleShape).background(Color(value))
-            .border(if (!transparentSelected && (color and 0xFFFFFF) == (value.toInt() and 0xFFFFFF)) 3.dp else 1.dp, if (!transparentSelected && (color and 0xFFFFFF) == (value.toInt() and 0xFFFFFF)) Color(0xFF287463) else ChromeLine, CircleShape)
+            .border(if (!transparentSelected && (color and 0xFFFFFF) == (value.toInt() and 0xFFFFFF)) 3.dp else 1.dp, if (!transparentSelected && (color and 0xFFFFFF) == (value.toInt() and 0xFFFFFF)) NexoTheme.colors.primary else ChromeLine, CircleShape)
             .clickable { onChange(alpha or (value.toInt() and 0xFFFFFF)) }
             .semantics { contentDescription = swatchDescription })
         } }
@@ -85,7 +87,7 @@ internal fun DrawingChoice(label: String, selected: Boolean, onClick: () -> Unit
     Surface(onClick = onClick, modifier = modifier.testTag("drawing-${stableControlSlug(tag)}").heightIn(min = 76.dp)
         .semantics(mergeDescendants = true) { contentDescription = label; this.selected = selected },
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) Color(0xFFE8F0EB) else Color(0xFFF7F8F7),
+        color = if (selected) Color(0xFFE8F0EB) else NexoTheme.colors.surfaceContainerLow,
         border = BorderStroke(1.dp, if (selected) Color(0xFF537363) else ChromeLine)) {
         Column(Modifier.padding(horizontal = 6.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
@@ -121,9 +123,10 @@ internal fun ShapeChoices(kind: ShapeKind, onChange: (ShapeKind) -> Unit) {
 private fun ShapeCell(shape: ShapeKind, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val label = stringResource(shape.labelRes)
     Surface(onClick = onClick, modifier = modifier.height(42.dp).semantics(mergeDescendants = true) { contentDescription = label; this.selected = selected },
-        shape = RoundedCornerShape(10.dp), color = if (selected) Color(0xFFE5EFEC) else Color(0xFFF7F8F7),
-        border = BorderStroke(1.dp, if (selected) Color(0xFF357568) else ChromeLine)) {
+        shape = RoundedCornerShape(10.dp), color = if (selected) NexoTheme.colors.primaryContainer else NexoTheme.colors.surfaceContainerLow,
+        border = BorderStroke(1.dp, if (selected) NexoTheme.colors.primary else ChromeLine)) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            val chromeInk = ChromeInk
             Canvas(Modifier.size(26.dp, 22.dp)) {
                 val points = ShapeGeometry.coded(shape, Offset(.1f, .1f), Offset(.9f, .9f), size.width, size.height, arrowHeadSize = size.minDimension * .35f)
                 val edges = Path(); val hidden = Path()
@@ -132,8 +135,8 @@ private fun ShapeCell(shape: ShapeKind, selected: Boolean, modifier: Modifier, o
                         moveTo(from.x * size.width, from.y * size.height); lineTo(to.x * size.width, to.y * size.height)
                     }
                 }
-                drawPath(edges, ChromeInk, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-                drawPath(hidden, ChromeInk.copy(alpha = .45f), style = Stroke(1.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(edges, chromeInk, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                drawPath(hidden, chromeInk.copy(alpha = .45f), style = Stroke(1.dp.toPx(), cap = StrokeCap.Round))
             }
         }
     }
@@ -329,7 +332,8 @@ internal fun ShapeLineStyleChoices(selectedStyle: String, onChange: (ShapeLineSt
             val chosen = selectedStyle == style.name.lowercase()
             val label = stringResource(style.labelRes)
             Surface(onClick = { onChange(style) }, modifier = Modifier.size(60.dp, 40.dp).semantics { contentDescription = label; selected = chosen },
-                shape = RoundedCornerShape(12.dp), color = if (chosen) Color(0xFFE5EFEC) else Color(0xFFF7F8F7), border = BorderStroke(1.dp, if (chosen) Color(0xFF287463) else ChromeLine)) {
+                shape = RoundedCornerShape(12.dp), color = if (chosen) NexoTheme.colors.primaryContainer else NexoTheme.colors.surfaceContainerLow, border = BorderStroke(1.dp, if (chosen) NexoTheme.colors.primary else ChromeLine)) {
+                val chromeInk = ChromeInk
                 Canvas(Modifier.fillMaxSize().padding(10.dp)) {
                     val effect = when (style) {
                         ShapeLineStyle.Dotted -> androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 4.dp.toPx()))
@@ -337,7 +341,7 @@ internal fun ShapeLineStyleChoices(selectedStyle: String, onChange: (ShapeLineSt
                         ShapeLineStyle.DashDot -> androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 3.dp.toPx(), 1.dp.toPx(), 3.dp.toPx()))
                         else -> null
                     }
-                    drawLine(ChromeInk, Offset(0f,size.height/2), Offset(size.width,size.height/2), 1.8.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect)
+                    drawLine(chromeInk, Offset(0f,size.height/2), Offset(size.width,size.height/2), 1.8.dp.toPx(), cap = StrokeCap.Round, pathEffect = effect)
                 }
             }
         }

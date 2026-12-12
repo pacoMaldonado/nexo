@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
 
 import androidx.compose.foundation.Canvas
@@ -49,8 +50,9 @@ fun AddOwnTemplateTile(shape: Float, onAdd: (String) -> Unit) {
     val add = stringResource(Res.string.custom_template_add)
     Column {
         Box(Modifier.fillMaxWidth().aspectRatio(1f / shape).clip(RoundedCornerShape(6.dp)).clickable { open = true }.testTag("custom-template-add").semantics { contentDescription = add }, contentAlignment = Alignment.Center) {
+            val line = HomeLine
             Canvas(Modifier.matchParentSize()) {
-                drawRoundRect(HomeLine, cornerRadius = CornerRadius(6.dp.toPx()), style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
+                drawRoundRect(line, cornerRadius = CornerRadius(6.dp.toPx()), style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
             }
             Box(Modifier.size(40.dp).clip(CircleShape).background(primary), contentAlignment = Alignment.Center) { HomeSymbol(Symbol.Plus, Modifier.size(22.dp), tint = Color.White) }
         }

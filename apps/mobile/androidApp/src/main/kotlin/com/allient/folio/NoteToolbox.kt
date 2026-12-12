@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -179,14 +181,14 @@ internal fun NoteToolbox(
                 .size(with(density) { width.toDp() }, with(density) { height.toDp() })
                 .graphicsLayer { alpha = pulse }
                 .background(Color(0x40287463), RoundedCornerShape(24.dp))
-                .border(2.dp, Color(0xFF287463), RoundedCornerShape(24.dp)))
+                .border(2.dp, NexoTheme.colors.primary, RoundedCornerShape(24.dp)))
         }
         val resting = placed().let { IntOffset(it.x.roundToInt(), it.y.roundToInt()) }
         // Follows the finger exactly while dragging, and glides into place when dropped.
         val settled by animateIntOffsetAsState(resting, if (moving) snap() else spring(dampingRatio = .75f, stiffness = 500f), label = "toolbar dock")
         Surface(Modifier.offset { if (moving) resting else settled }
             .then(if (vertical) Modifier.heightIn(max = maxHeight) else Modifier.widthIn(max = maxWidth)).onSizeChanged { barWidth = it.width; barHeight = it.height },
-            shape = RoundedCornerShape(if (vertical) 24.dp else 28.dp), color = Color(0xFFFAFAFA), shadowElevation = 4.dp,
+            shape = RoundedCornerShape(if (vertical) 24.dp else 28.dp), color = NexoTheme.colors.surfaceContainerLow, shadowElevation = 4.dp,
             border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {
             ToolboxBar(vertical) {
                 val dragDescription = stringResource(R.string.tools_drag_toolbar)

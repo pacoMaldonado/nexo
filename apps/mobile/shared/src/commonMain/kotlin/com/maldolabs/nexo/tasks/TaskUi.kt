@@ -16,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,20 +35,23 @@ import com.allient.folio.home.LocalHomeStyle
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
 
+/** Task colours, from the palette in use: urgency and dates use the palette's urgent and soon colours. */
 internal object TaskColors {
-    val Ink = Color(0xFF1E2B28)
-    val Muted = Color(0xFF66716D)
-    val Line = Color(0xFFE6E1D6)
-    val Card = Color(0xFFFFFFFF)
-    val Background = Color(0xFFFBF8F2)
-    val Chip = Color(0xFFEFEBE2)
-    val Important = Color(0xFFB97A12)
-    val ImportantSoft = Color(0xFFF7EBD2)
-    val ImportantText = Color(0xFF8A5A09)
-    val Urgent = Color(0xFFB8402A)
-    val UrgentSoft = Color(0xFFF6DED8)
+    private val c: com.maldolabs.nexo.design.NexoColors @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current
+    val Ink: Color @Composable @ReadOnlyComposable get() = c.onSurface
+    val Muted: Color @Composable @ReadOnlyComposable get() = c.onSurfaceVariant
+    val Line: Color @Composable @ReadOnlyComposable get() = c.outlineVariant
+    val Card: Color @Composable @ReadOnlyComposable get() = c.surface
+    val Background: Color @Composable @ReadOnlyComposable get() = c.background
+    val Chip: Color @Composable @ReadOnlyComposable get() = c.surfaceContainerHigh
+    val Important: Color @Composable @ReadOnlyComposable get() = c.soon
+    val ImportantSoft: Color @Composable @ReadOnlyComposable get() = c.soonContainer
+    val ImportantText: Color @Composable @ReadOnlyComposable get() = c.onSoonContainer
+    val Urgent: Color @Composable @ReadOnlyComposable get() = c.error
+    val UrgentSoft: Color @Composable @ReadOnlyComposable get() = c.errorContainer
 
-    fun of(urgency: TaskUrgency): Color = when (urgency) { TaskUrgency.Normal -> Color(0xFFB8BFBC); TaskUrgency.Important -> Important; TaskUrgency.Urgent -> Urgent }
+    @Composable @ReadOnlyComposable
+    fun of(urgency: TaskUrgency): Color = when (urgency) { TaskUrgency.Normal -> c.outline; TaskUrgency.Important -> Important; TaskUrgency.Urgent -> Urgent }
 }
 
 /** The round check of a task: urgency coloured while open, filled with the accent once done. 48 dp touch target. */

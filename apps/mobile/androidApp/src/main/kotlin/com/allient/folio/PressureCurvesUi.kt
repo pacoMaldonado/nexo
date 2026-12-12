@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.content.SharedPreferences
@@ -190,9 +191,10 @@ private fun GlobalCurveCard(channel: CurveChannel, curve: ResponseCurve, enabled
                 letterSpacing = 1.sp, color = if (enabled) ChromeInk else ChromeMuted)
         }
         Spacer(Modifier.height(8.dp))
+        val chromeInk = ChromeInk; val chromeMuted = ChromeMuted
         Canvas(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(GraphBackground)
             .border(1.dp, ChromeLine, RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onOpen)) {
-            drawCurveGraph(curve, 6.dp.toPx(), if (enabled) ChromeInk else ChromeMuted, 2.dp.toPx())
+            drawCurveGraph(curve, 6.dp.toPx(), if (enabled) chromeInk else chromeMuted, 2.dp.toPx())
         }
     }
 }
@@ -269,11 +271,12 @@ private fun CurveEditorDialog(
 private fun PresetButton(preset: CurvePreset, selected: Boolean, size: Dp = 40.dp, onClick: () -> Unit) {
     val curve = remember(preset) { ResponseCurve.of(preset) }
     val description = stringResource(preset.curveRes)
+    val chromeInk = ChromeInk
     Canvas(Modifier.size(size).clip(RoundedCornerShape(6.dp)).background(if (selected) Color(0xFFE6E6E3) else Color.Transparent)
         .border(BorderStroke(if (selected) 1.5.dp else 1.dp, if (selected) ChromeInk else ChromeLine), RoundedCornerShape(6.dp))
         .clickable(role = Role.Button, onClick = onClick)
         .semantics { contentDescription = description; this.selected = selected }) {
-        drawCurveGraph(curve, 7.dp.toPx(), ChromeInk, 1.6.dp.toPx(), grid = false)
+        drawCurveGraph(curve, 7.dp.toPx(), chromeInk, 1.6.dp.toPx(), grid = false)
     }
 }
 
@@ -284,6 +287,7 @@ private fun CurveGraphEditor(curve: ResponseCurve, modifier: Modifier, onDragSta
     val currentChange by rememberUpdatedState(onChange)
     val editorDescription = stringResource(R.string.tools_curve_editor)
     val pointsDescription = pluralStringResource(R.plurals.tools_control_points, curve.points.size, curve.points.size)
+    val chromeInk = ChromeInk
     Canvas(
         modifier.clip(RoundedCornerShape(10.dp)).background(GraphBackground).border(1.dp, ChromeLine, RoundedCornerShape(10.dp))
             .semantics { contentDescription = editorDescription; stateDescription = pointsDescription }
@@ -320,14 +324,14 @@ private fun CurveGraphEditor(curve: ResponseCurve, modifier: Modifier, onDragSta
             },
     ) {
         val pad = 16.dp.toPx()
-        drawCurveGraph(curve, pad, ChromeInk, 2.5.dp.toPx())
+        drawCurveGraph(curve, pad, chromeInk, 2.5.dp.toPx())
         val w = size.width - 2f * pad
         val h = size.height - 2f * pad
         curve.points.forEach {
             val c = Offset(pad + it.x * w, pad + (1f - it.y) * h)
             drawCircle(Color.Black.copy(alpha = .08f), 11.dp.toPx(), c + Offset(0f, 1.dp.toPx()))
             drawCircle(Color.White, 10.dp.toPx(), c)
-            drawCircle(ChromeInk, 10.dp.toPx(), c, style = Stroke(1.5.dp.toPx()))
+            drawCircle(chromeInk, 10.dp.toPx(), c, style = Stroke(1.5.dp.toPx()))
         }
     }
 }

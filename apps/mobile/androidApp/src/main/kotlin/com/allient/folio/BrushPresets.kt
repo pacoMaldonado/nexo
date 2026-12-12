@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import android.content.SharedPreferences
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -232,7 +234,7 @@ internal fun BrushPresetBar(
 private fun ScrollHint(symbol: String, label: String, enabled: Boolean, onClick: () -> Unit) {
     Box(Modifier.width(18.dp).height(36.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = label },
         contentAlignment = Alignment.Center) {
-        Text(symbol, fontSize = 20.sp, color = if (enabled) ChromeInk else Color(0xFFCCCCCC))
+        Text(symbol, fontSize = 20.sp, color = if (enabled) ChromeInk else NexoTheme.colors.outlineVariant)
     }
 }
 

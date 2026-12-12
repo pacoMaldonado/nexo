@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -1124,9 +1126,10 @@ internal fun NotebookEditor(
                         Text(stringResource(R.string.editor_line_style), Modifier.weight(1f), fontSize = 12.sp, fontWeight = FontWeight.Medium)
                         ShapeLineStyle.entries.forEach { style ->
                             Surface(onClick = { shapeLineStyle = style }, shape = RoundedCornerShape(10.dp),
-                                color = if (shapeLineStyle == style) Color(0xFFE5EFEC) else Color.Transparent,
-                                border = androidx.compose.foundation.BorderStroke(1.dp, if (shapeLineStyle == style) Color(0xFF357568) else ChromeLine),
+                                color = if (shapeLineStyle == style) NexoTheme.colors.primaryContainer else Color.Transparent,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, if (shapeLineStyle == style) NexoTheme.colors.primary else ChromeLine),
                                 modifier = Modifier.padding(start = 4.dp).size(width = 52.dp, height = 36.dp).semantics { contentDescription = style.label; selected = shapeLineStyle == style }) {
+                                val chromeInk = ChromeInk
                                 Canvas(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 12.dp)) {
                                     val effect = when (style) {
                                         ShapeLineStyle.Dotted -> androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 4.dp.toPx()))
@@ -1134,7 +1137,7 @@ internal fun NotebookEditor(
                                         ShapeLineStyle.DashDot -> androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 3.dp.toPx(), 1.dp.toPx(), 3.dp.toPx()))
                                         else -> null
                                     }
-                                    drawLine(ChromeInk, Offset.Zero, Offset(size.width, 0f), 2.dp.toPx(), pathEffect = effect)
+                                    drawLine(chromeInk, Offset.Zero, Offset(size.width, 0f), 2.dp.toPx(), pathEffect = effect)
                                 }
                             }
                         }
@@ -1282,8 +1285,8 @@ internal fun NotebookEditor(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                         listOf(true to stringResource(R.string.editor_fill), false to stringResource(R.string.editor_border)).forEach { (fill, label) ->
                             val chosen = editingFill == fill
-                            Surface(shape = RoundedCornerShape(14.dp), color = if (chosen) Color(0xFFE5EFEC) else Color(0xFFF7F8F7),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, if (chosen) Color(0xFF287463) else ChromeLine),
+                            Surface(shape = RoundedCornerShape(14.dp), color = if (chosen) NexoTheme.colors.primaryContainer else NexoTheme.colors.surfaceContainerLow,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, if (chosen) NexoTheme.colors.primary else ChromeLine),
                                 modifier = Modifier.clip(RoundedCornerShape(14.dp)).selectable(selected = chosen, enabled = !fill || fillable.isNotEmpty(), role = Role.RadioButton, onClick = { editingFill = fill })) {
                                 Text(label, Modifier.padding(horizontal = 24.dp, vertical = 12.dp), color = ChromeInk, fontSize = 13.sp)
                             }
@@ -1516,12 +1519,12 @@ internal fun NotebookEditor(
                         listOf(R.string.editor_paper_blank to "blank", R.string.editor_paper_ruled to "lined", R.string.editor_paper_grid to "grid", R.string.editor_paper_daily to "daily").forEach { (nameRes, id) ->
                             val name = stringResource(nameRes)
                             val addDescription = stringResource(R.string.editor_add_template_page, name)
-                            Column(Modifier.width(100.dp).clip(RoundedCornerShape(12.dp)).background(Color.White).border(1.dp, Color(0xFFD5DAD8), RoundedCornerShape(12.dp))
+                            Column(Modifier.width(100.dp).clip(RoundedCornerShape(12.dp)).background(Color.White).border(1.dp, NexoTheme.colors.outlineVariant, RoundedCornerShape(12.dp))
                                 .clickable(role = androidx.compose.ui.semantics.Role.Button) { insertTemplatePage(id, pagePlacement); sheet = null }
                                 .testTag("page-plus-$id").semantics { contentDescription = addDescription }.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(Modifier.fillMaxWidth().aspectRatio(.72f).clip(RoundedCornerShape(6.dp)).border(1.dp, Color(0xFFE6E9E8), RoundedCornerShape(6.dp))) {
+                                Box(Modifier.fillMaxWidth().aspectRatio(.72f).clip(RoundedCornerShape(6.dp)).border(1.dp, NexoTheme.colors.outlineVariant, RoundedCornerShape(6.dp))) {
                                     NotebookPageThumbnail(NotebookPage(template = id, paperColor = page.paperColor), Modifier.fillMaxSize().background(Color.White))
-                                    Box(Modifier.align(Alignment.Center).size(28.dp).clip(CircleShape).background(Color(0xFF2F7A68)), contentAlignment = Alignment.Center) {
+                                    Box(Modifier.align(Alignment.Center).size(28.dp).clip(CircleShape).background(NexoTheme.colors.primary), contentAlignment = Alignment.Center) {
                                         Text("+", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                                     }
                                 }
@@ -1756,7 +1759,7 @@ internal fun NotebookEditor(
             if ("Page +" in toolbarTools && !notebook.infiniteCanvas) add(RailItem("Page +") { InkRailButton(InkIcon.AddPage, stringResource(R.string.editor_rail_page_add), { openToolPanel("page+") }) })
             if ("Share" in toolbarTools) add(RailItem("Share") { InkRailButton(InkIcon.Share, stringResource(R.string.editor_rail_share), { openToolPanel("share & export") }) })
         }
-        Column(Modifier.width(49.dp).fillMaxHeight().background(Color(0xFFFAFAFA))) {
+        Column(Modifier.width(49.dp).fillMaxHeight().background(NexoTheme.colors.surfaceContainerLow)) {
             ReorderableRail(railOrder, items, { railOrder = it }, { saveRailOrder(preferences, railOrder) }) {
                 InkRailButton(InkIcon.More, stringResource(R.string.editor_more), { openToolPanel("more") })
             }
@@ -1766,8 +1769,8 @@ internal fun NotebookEditor(
         Column(Modifier.fillMaxSize()) {
             if (!focusMode) {
                 if (showNoteTabs) androidx.compose.material3.MaterialTheme(colorScheme = androidx.compose.material3.lightColorScheme(
-                    primary = ChromeInk, onSurface = ChromeInk, surface = Color(0xFFFAFAFA), secondaryContainer = com.allient.folio.FolioBrand.SageSoft,
-                    surfaceVariant = Color(0xFFE2E6E4), surfaceContainerHigh = Color(0xFFEEF1EF), onSurfaceVariant = ChromeMuted,
+                    primary = ChromeInk, onSurface = ChromeInk, surface = NexoTheme.colors.surfaceContainerLow, secondaryContainer = com.allient.folio.FolioBrand.SageSoft,
+                    surfaceVariant = Color(0xFFE2E6E4), surfaceContainerHigh = NexoTheme.colors.surfaceContainerLow, onSurfaceVariant = ChromeMuted,
                 )) {
                     DocumentTabs(recentNotes, notebook.id,
                         listTitle = stringResource(R.string.editor_recent_notes), tagPrefix = "notebook-note",
@@ -1793,7 +1796,7 @@ internal fun NotebookEditor(
                 val compactBar = screenWidthDp < 600
                 // The other controls take ~312dp (focus, back, eraser, undo, redo, page controls); each brush
                 // takes 36dp minus the last 4dp gap. More brushes overflow the row into the back button.
-                Row(Modifier.fillMaxWidth().height(54.dp).background(Color(0xFFFAFAFA)), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(54.dp).background(NexoTheme.colors.surfaceContainerLow), verticalAlignment = Alignment.CenterVertically) {
                     InkToolButton(InkIcon.Expand, stringResource(R.string.editor_focus_mode), { focusMode = true }, Modifier.width(48.dp), buttonSize = 44.dp, tag = english.getString(R.string.editor_focus_mode))
                     Box(Modifier.width(1.dp).fillMaxHeight().background(ChromeLine))
                     InkToolButton(InkIcon.HomeBack, backLabel, { save(); onBack() }, Modifier.padding(start = 3.dp), buttonSize = 32.dp)
@@ -1961,7 +1964,7 @@ internal fun NotebookEditor(
                             }
                             // Read the drag offset only in draw-phase lambdas so a drag never recomposes the editor.
                             val shiftSign by remember { derivedStateOf { kotlin.math.sign(pageShift.value) } }
-                            if (shiftSign != 0f) Box(Modifier.fillMaxSize().background(Color(0xFFE4E7E4)))
+                            if (shiftSign != 0f) Box(Modifier.fillMaxSize().background(NexoTheme.colors.desk))
                             landingSnapshot?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
                             val onLastPage = safeIndex >= notebook.pages.lastIndex
                             // On the last page the incoming neighbour is the blank page a release would add, so releasing just
@@ -2127,7 +2130,7 @@ internal fun NotebookEditor(
                                 .clickable { canvas?.resetViewport() }
                                 .semantics { contentDescription = zoomResetLabel },
                             shape = RoundedCornerShape(20.dp),
-                            color = Color(0xFFF7F7F7),
+                            color = NexoTheme.colors.surfaceContainerLow,
                             border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine),
                             shadowElevation = 2.dp,
                         ) {
@@ -2139,9 +2142,10 @@ internal fun NotebookEditor(
                         }
                         Surface(
                             modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp),
-                            shape = RoundedCornerShape(8.dp), color = Color(0xFFF7F7F7),
+                            shape = RoundedCornerShape(8.dp), color = NexoTheme.colors.surfaceContainerLow,
                             border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine), shadowElevation = 2.dp,
                         ) {
+                            val chromeLine = ChromeLine
                             Canvas(Modifier.size(112.dp, 76.dp).padding(8.dp).pointerInput(canvas, zoom) {
                                 detectDragGestures(onDrag = { change, _ ->
                                     change.consume()
@@ -2152,7 +2156,7 @@ internal fun NotebookEditor(
                                     canvas?.panToFraction((position.x / size.width).coerceIn(0f, 1f), (position.y / size.height).coerceIn(0f, 1f))
                                 })
                             }) {
-                                drawRect(ChromeLine, style = Stroke(1.dp.toPx()))
+                                drawRect(chromeLine, style = Stroke(1.dp.toPx()))
                                 val viewWidth = (1f / zoom).coerceIn(.08f, 1f)
                                 val viewHeight = viewWidth
                                 val left = (viewportCenterX - viewWidth / 2f).coerceIn(0f, 1f - viewWidth)
@@ -2193,7 +2197,7 @@ internal fun NotebookEditor(
                             }
                             .semantics { contentDescription = toolOptionsLabel },
                             shape = RoundedCornerShape(20.dp), shadowElevation = if (chipDrag != Offset.Zero) 6.dp else 0.dp,
-                            color = Color(0xFFF4F7F5), border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {
+                            color = NexoTheme.colors.surfaceContainerLow, border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {
                             TextButton(onClick = { sheet = when (mode) { CanvasMode.Shape -> "shapes"; CanvasMode.Lasso -> "lasso"; CanvasMode.MoveSelection -> "selection"; else -> "eraser" } }) {
                                 Text(toolLabel, fontSize = 11.sp, color = ChromeInk)
                                 Spacer(Modifier.width(8.dp)); InkSymbol(InkIcon.Tools, Modifier.size(16.dp))
@@ -2273,7 +2277,7 @@ internal fun NotebookEditor(
                         border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {
                         Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                InkSymbol(InkIcon.Microphone, Modifier.size(20.dp), Color(0xFF9F3030))
+                                InkSymbol(InkIcon.Microphone, Modifier.size(20.dp), NexoTheme.colors.error)
                                 Text(stringResource(when (repository.recordingStatus) {
                                     RecordingStatus.Starting -> R.string.editor_recording_starting
                                     RecordingStatus.Pausing -> R.string.editor_recording_pausing
@@ -2286,7 +2290,7 @@ internal fun NotebookEditor(
                             }
                             Spacer(Modifier.height(8.dp))
                             if (repository.recordingStatus == RecordingStatus.Paused) HorizontalDivider(thickness = 3.dp, color = ChromeLine)
-                            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = Color(0xFF9F3030))
+                            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = NexoTheme.colors.error)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 TextButton(onClick = {
                                     if (repository.recordingStatus == RecordingStatus.Paused) repository.resumeRecording(notebook.id)
@@ -2519,6 +2523,7 @@ private fun Notebook.withPageStrokes(pageId: String, strokes: List<InkStroke>): 
 internal fun LineSlider(value: Float, range: ClosedFloatingPointRange<Float>, label: String, modifier: Modifier = Modifier, onValueChange: (Float) -> Unit) {
     val currentChange by rememberUpdatedState(onValueChange)
     val span = (range.endInclusive - range.start).coerceAtLeast(.0001f)
+    val chromeLine = ChromeLine
     Canvas(
         modifier.fillMaxWidth().height(28.dp).semantics {
             contentDescription = label
@@ -2537,7 +2542,7 @@ internal fun LineSlider(value: Float, range: ClosedFloatingPointRange<Float>, la
     ) {
         val left = 9.dp.toPx(); val right = size.width - left; val center = size.height / 2f
         val thumb = Offset(left + (right - left) * ((value - range.start) / span).coerceIn(0f, 1f), center)
-        drawLine(ChromeLine, Offset(left, center), Offset(right, center), 3.dp.toPx(), cap = StrokeCap.Round)
+        drawLine(chromeLine, Offset(left, center), Offset(right, center), 3.dp.toPx(), cap = StrokeCap.Round)
         drawLine(Color(0xFF303030), Offset(left, center), Offset(thumb.x, center), 3.dp.toPx(), cap = StrokeCap.Round)
         drawCircle(Color.White, 9.dp.toPx(), thumb)
         drawCircle(Color(0xFF555555), 9.dp.toPx(), thumb, style = Stroke(1.5.dp.toPx()))
@@ -2605,15 +2610,15 @@ private fun AddPageReveal(revealPxOf: () -> Float, thresholdPx: Float, overPage:
     LaunchedEffect(armed) { if (armed) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress) }
     val progress = (revealPx / thresholdPx).coerceIn(0f, 1f)
     val scale by androidx.compose.animation.core.animateFloatAsState(if (armed) 1.08f else .72f + .28f * progress, label = "add-page-scale")
-    val sage = Color(0xFF2F7A68)
+    val sage = NexoTheme.colors.primary
     val revealDp = with(density) { revealPx.toDp() }
     Box((if (vertical) modifier.fillMaxWidth().height(revealDp) else modifier.fillMaxHeight().width(revealDp)).clipToBounds()
-        .background(if (overPage) Color(0xFF2F7A68).copy(alpha = .06f + .06f * progress) else Color(0xFFEDF1EE)).testTag("add-page-reveal"),
+        .background(if (overPage) NexoTheme.colors.primary.copy(alpha = .06f + .06f * progress) else NexoTheme.colors.surfaceContainerLow).testTag("add-page-reveal"),
         contentAlignment = Alignment.Center) {
         Column(Modifier.requiredWidth(200.dp).graphicsLayer { alpha = progress }, horizontalAlignment = Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 InkSymbol(InkIcon.Previous, Modifier.graphicsLayer { if (vertical) { rotationZ = 90f; translationY = (1f - progress) * 18f } else translationX = (1f - progress) * 18f }, color = sage)
-                Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }.size(64.dp).clip(CircleShape).background(if (armed) sage else Color(0xFFD6E8E1)),
+                Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }.size(64.dp).clip(CircleShape).background(if (armed) sage else NexoTheme.colors.primaryContainer),
                     contentAlignment = Alignment.Center) {
                     InkSymbol(InkIcon.AddPage, Modifier.size(30.dp), color = if (armed) Color.White else sage)
                 }

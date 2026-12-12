@@ -1,5 +1,7 @@
 package com.maldolabs.nexo.home
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,8 +42,8 @@ class ContinueItem(
     val cover: @Composable (Modifier) -> Unit, val onOpen: () -> Unit,
 )
 
-private val Ink = Color(0xFF1E2B28)
-private val Muted = Color(0xFF66716D)
+private val Ink: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurface
+private val Muted: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurfaceVariant
 private val Track = Color(0xFFDEDAD2)
 
 /**

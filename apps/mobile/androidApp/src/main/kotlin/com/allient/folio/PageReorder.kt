@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -160,9 +163,9 @@ internal fun PageGrip(state: PageReorderState, id: String, label: String, tag: S
     val active = state.dragged == id
     Box(modifier.size(48.dp).testTag(tag).semantics { contentDescription = label }
         .onGloballyPositioned { state.grips[id] = it.boundsInRoot() }, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(if (active) Color(0xFFCCE8DD) else Color.White)
-            .border(1.dp, if (active) Color(0xFF287463) else ChromeLine, RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
-            Text("⠿", color = Color(0xFF287463), fontSize = 16.sp)
+        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(if (active) NexoTheme.colors.primaryContainer else Color.White)
+            .border(1.dp, if (active) NexoTheme.colors.primary else ChromeLine, RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+            Text("⠿", color = NexoTheme.colors.primary, fontSize = 16.sp)
         }
     }
 }

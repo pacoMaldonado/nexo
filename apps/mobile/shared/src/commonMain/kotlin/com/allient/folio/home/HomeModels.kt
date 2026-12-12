@@ -1,7 +1,9 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -149,11 +151,12 @@ object TrashRules {
         if (retentionDays <= 0) null else ((deletedAt + retentionDays * DAY - now + DAY - 1) / DAY).toInt().coerceAtLeast(0)
 }
 
-internal val HomeInk = com.allient.folio.FolioBrand.Ink
-internal val HomeMuted = com.allient.folio.FolioBrand.Muted
-internal val HomeLine = Color(0xFFCBC5B8)
-internal val HomeHairline = com.allient.folio.FolioBrand.Hairline
-/** Screen and sidebar backgrounds: warm paper tones from the brand kit; cards and pages stay white. */
-internal val HomeBackground = com.allient.folio.FolioBrand.Paper
-internal val HomeSidebarBackground = com.allient.folio.FolioBrand.Cream
-internal val HomeDanger = Color(0xFFB3261E)
+// Nexo: the library colours come from the palette in use (com.maldolabs.nexo.design), so every palette recolours them.
+internal val HomeInk: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.onSurface
+internal val HomeMuted: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.onSurfaceVariant
+internal val HomeLine: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.outline
+internal val HomeHairline: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.outlineVariant
+/** Screen and sidebar backgrounds: the palette's background; cards and pages stay on the surface. */
+internal val HomeBackground: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.background
+internal val HomeSidebarBackground: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.surfaceContainerLow
+internal val HomeDanger: Color @Composable @ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.error

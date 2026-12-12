@@ -211,14 +211,14 @@ private fun TaskRow(task: NexoTask, projects: List<TaskProject>, now: Long, form
     val bucket = TaskGroups.bucket(task, now, format.clock)
     val edge = when { task.done -> Color.Transparent; task.urgency == TaskUrgency.Urgent -> TaskColors.Urgent; task.urgency == TaskUrgency.Important -> TaskColors.Important; else -> Color.Transparent }
     Surface(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp).testTag("task-row"), shape = RoundedCornerShape(14.dp),
-        color = if (task.done) Color(0xFFFBF9F4) else TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFEEE9DE))) {
+        color = if (task.done) TaskColors.Background else TaskColors.Card, border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Line)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
             Box(Modifier.width(3.dp).height(64.dp).background(edge))
             Row(Modifier.weight(1f).padding(end = 12.dp, top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.Top) {
                 TaskCheck(task.done, task.urgency, stringResource(if (task.done) Res.string.nexo_tasks_mark_open else Res.string.nexo_tasks_mark_done), onToggle)
                 if (task.origin != null && host.inkPreview != null && !task.done)
-                    Box(Modifier.padding(top = 8.dp, end = 10.dp).size(74.dp, 40.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFFFBFAF6))
-                        .border(1.dp, Color(0xFFEEE9DE), RoundedCornerShape(8.dp))) { host.inkPreview.invoke(task.id, Modifier.fillMaxSize()) }
+                    Box(Modifier.padding(top = 8.dp, end = 10.dp).size(74.dp, 40.dp).clip(RoundedCornerShape(8.dp)).background(TaskColors.Background)
+                        .border(1.dp, TaskColors.Line, RoundedCornerShape(8.dp))) { host.inkPreview.invoke(task.id, Modifier.fillMaxSize()) }
                 Column(Modifier.weight(1f).padding(top = 10.dp)) {
                     Text(task.title, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, lineHeight = 19.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         color = if (task.done) TaskColors.Muted else TaskColors.Ink, textDecoration = if (task.done) TextDecoration.LineThrough else null)

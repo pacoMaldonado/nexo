@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -69,7 +72,7 @@ internal fun NotebookPageThumbnail(page: NotebookPage, modifier: Modifier = Modi
         val cancel = NotebookImageStore.preload(page.images, filesDir, maxPixels = 256 * 1024) { loadedImages = it }
         onDispose(cancel)
     }
-    Canvas(modifier.background(if (pageAspect != null) Color(0xFFE4E4E0) else Color.White).then(if (bordered) Modifier.border(1.dp, ChromeLine) else Modifier)) {
+    Canvas(modifier.background(if (pageAspect != null) NexoTheme.colors.desk else Color.White).then(if (bordered) Modifier.border(1.dp, ChromeLine) else Modifier)) {
         val boxWidth = size.width.toInt(); val boxHeight = size.height.toInt()
         if (boxWidth <= 0 || boxHeight <= 0) return@Canvas
         // A wide page keeps its shape inside the box: as wide as fits, centred on the grey desk.
@@ -129,7 +132,7 @@ internal fun NotebookPageManager(
         onDismissRequest = { confirmDelete = false },
         title = { Text(pluralStringResource(R.plurals.panel_delete_pages, selectedIds.size, selectedIds.size)) },
         text = { Text(stringResource(R.string.panel_delete_pages_message)) },
-        confirmButton = { TextButton(onClick = { confirmDelete = false; onDeletePages(selectedIds); stopSelecting() }, Modifier.testTag("pages-delete-confirm")) { Text(stringResource(R.string.tools_delete), color = Color(0xFFB3261E)) } },
+        confirmButton = { TextButton(onClick = { confirmDelete = false; onDeletePages(selectedIds); stopSelecting() }, Modifier.testTag("pages-delete-confirm")) { Text(stringResource(R.string.tools_delete), color = NexoTheme.colors.error) } },
         dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.tools_cancel)) } },
     )
     // The colour the chosen pages share (none when they differ), as the menu's current value.
@@ -142,17 +145,17 @@ internal fun NotebookPageManager(
         },
         confirmButton = { TextButton(onClick = { colouringIds = null }) { Text(stringResource(R.string.tools_cancel)) } },
     ) }
-    Column(Modifier.fillMaxSize().background(Color(0xFFF7F8F7))) {
+    Column(Modifier.fillMaxSize().background(NexoTheme.colors.surfaceContainerLow)) {
         if (selecting && tab == 0) Row(Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             InkToolButton(InkIcon.Close, stringResource(R.string.panel_cancel_selection), ::stopSelecting, tag = "Cancel selection")
             Text(if (selectedIds.isEmpty()) stringResource(R.string.panel_select_pages) else pluralStringResource(R.plurals.panel_selected_count, selectedIds.size, selectedIds.size),
                 Modifier.weight(1f).padding(start = 8.dp), fontSize = 18.sp, color = ChromeInk, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             TextButton(onClick = { selectedIdList = if (selectedIds.size == notebook.pages.size) emptyList() else notebook.pages.map { it.id } }) {
-                Text(stringResource(if (selectedIds.size == notebook.pages.size) R.string.panel_clear else R.string.panel_select_all), color = Color(0xFF245B50))
+                Text(stringResource(if (selectedIds.size == notebook.pages.size) R.string.panel_clear else R.string.panel_select_all), color = NexoTheme.colors.primary)
             }
             if (selectedIds.isNotEmpty()) InkToolButton(InkIcon.Fill, stringResource(R.string.editor_page_colour), { colouringIds = selectedIds }, tag = "Page colour")
             Button(onClick = { confirmDelete = true }, enabled = canDelete, modifier = Modifier.testTag("pages-delete-selected"), shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB3261E)), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
+                colors = ButtonDefaults.buttonColors(containerColor = NexoTheme.colors.error), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
                 InkSymbol(InkIcon.Trash, Modifier.size(17.dp), color = if (canDelete) Color.White else ChromeMuted); Text(stringResource(R.string.tools_delete), Modifier.padding(start = 6.dp))
             }
         } else Row(Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -162,8 +165,8 @@ internal fun NotebookPageManager(
                 Text(pluralStringResource(R.plurals.panel_pages_title, notebook.pages.size, notebook.pages.size, notebook.title), fontSize = 11.sp, color = ChromeMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (tab == 0) {
-                TextButton(onClick = { gridMode = true }) { Text(stringResource(R.string.panel_grid), color = if (gridMode) Color(0xFF245B50) else ChromeMuted) }
-                TextButton(onClick = { gridMode = false }) { Text(stringResource(R.string.panel_list), color = if (!gridMode) Color(0xFF245B50) else ChromeMuted) }
+                TextButton(onClick = { gridMode = true }) { Text(stringResource(R.string.panel_grid), color = if (gridMode) NexoTheme.colors.primary else ChromeMuted) }
+                TextButton(onClick = { gridMode = false }) { Text(stringResource(R.string.panel_list), color = if (!gridMode) NexoTheme.colors.primary else ChromeMuted) }
                 if (notebook.pages.size > 1) TextButton(onClick = { startSelecting() }, Modifier.testTag("pages-select")) { Text(stringResource(R.string.panel_select), color = ChromeMuted) }
                 Button(onClick = onAdd, shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
                     InkSymbol(InkIcon.Add, Modifier.size(17.dp)); Text(stringResource(R.string.panel_add_page), Modifier.padding(start = 6.dp))
@@ -173,8 +176,8 @@ internal fun NotebookPageManager(
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
             listOf(R.string.panel_pages, R.string.panel_outline, R.string.panel_tags).map { stringResource(it) }.forEachIndexed { index, label ->
                 Column(Modifier.weight(1f).clickable(role = Role.Tab) { tab = index }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(label, fontSize = 13.sp, color = if (tab == index) Color(0xFF245B50) else ChromeMuted, modifier = Modifier.padding(vertical = 10.dp))
-                    Box(Modifier.fillMaxWidth().height(if (tab == index) 3.dp else 1.dp).background(if (tab == index) Color(0xFF367967) else ChromeLine))
+                    Text(label, fontSize = 13.sp, color = if (tab == index) NexoTheme.colors.primary else ChromeMuted, modifier = Modifier.padding(vertical = 10.dp))
+                    Box(Modifier.fillMaxWidth().height(if (tab == index) 3.dp else 1.dp).background(if (tab == index) NexoTheme.colors.primary else ChromeLine))
                 }
             }
         }
@@ -209,8 +212,8 @@ internal fun NotebookPageManager(
                 itemsIndexed(shownPages, key = { _, page -> page.id }) { index, page ->
                     ReorderablePage(reorder, page.id) {
                     val checked = selecting && page.id in selectedIds
-                    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = if (checked) Color(0xFFE6F1ED) else Color.White),
-                        border = androidx.compose.foundation.BorderStroke(if (page.id == currentPageId || checked) 2.dp else 1.dp, if (page.id == currentPageId || checked) Color(0xFF367967) else ChromeLine),
+                    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = if (checked) NexoTheme.colors.primaryContainer else Color.White),
+                        border = androidx.compose.foundation.BorderStroke(if (page.id == currentPageId || checked) 2.dp else 1.dp, if (page.id == currentPageId || checked) NexoTheme.colors.primary else ChromeLine),
                         modifier = Modifier.combinedClickable(onClick = { open(page.id) }, onLongClick = { if (!selecting) startSelecting(page.id) })) {
                         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (selecting) PageCheck(checked, Modifier.padding(end = 10.dp))
@@ -258,7 +261,7 @@ internal fun NotebookPageManager(
 
 @Composable
 private fun PageCheck(checked: Boolean, modifier: Modifier = Modifier) {
-    Box(modifier.size(24.dp).clip(CircleShape).background(if (checked) Color(0xFF2F7A68) else Color.White).border(1.5.dp, if (checked) Color(0xFF2F7A68) else ChromeMuted, CircleShape),
+    Box(modifier.size(24.dp).clip(CircleShape).background(if (checked) NexoTheme.colors.primary else Color.White).border(1.5.dp, if (checked) NexoTheme.colors.primary else ChromeMuted, CircleShape),
         contentAlignment = Alignment.Center) { if (checked) InkSymbol(InkIcon.Saved, Modifier.size(16.dp), color = Color.White) }
 }
 
@@ -269,8 +272,8 @@ private fun PageManagerCard(page: NotebookPage, index: Int, selected: Boolean, o
     grip: @Composable (Modifier) -> Unit = {}) {
     var menu by remember(page.id) { mutableStateOf(false) }
     val highlighted = checked == true
-    Card(shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = if (highlighted) Color(0xFFE6F1ED) else Color.White),
-        border = androidx.compose.foundation.BorderStroke(if (selected || highlighted) 2.dp else 1.dp, if (selected || highlighted) Color(0xFF367967) else ChromeLine)) {
+    Card(shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = if (highlighted) NexoTheme.colors.primaryContainer else Color.White),
+        border = androidx.compose.foundation.BorderStroke(if (selected || highlighted) 2.dp else 1.dp, if (selected || highlighted) NexoTheme.colors.primary else ChromeLine)) {
         Column(Modifier.combinedClickable(role = Role.Button, onClick = onSelect, onLongClick = onLongPress).padding(7.dp).testTag("page-card-${index + 1}")) {
             Box {
                 NotebookPageThumbnail(page, Modifier.fillMaxWidth().aspectRatio(1f / pageHeightRatio(pageAspect ?: 0f)).clip(RoundedCornerShape(8.dp)), pageAspect = pageAspect)
@@ -405,8 +408,8 @@ internal fun LayerControls(
                     if (lifted) { translationY = dragY - grabOffset - (rowBounds[layer.id]?.first ?: 0f); scaleX = 1.02f; scaleY = 1.02f; shadowElevation = 12.dp.toPx(); shape = RoundedCornerShape(16.dp); clip = false }
                 }
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (lifted) Color.White else if (layer.id == activeLayerId) Color(0xFFEAF3EF) else Color(0xFFF7F8F7))
-                .border(if (layer.id == activeLayerId) 2.dp else 1.dp, if (layer.id == activeLayerId) Color(0xFF347765) else ChromeLine, RoundedCornerShape(16.dp))
+                .background(if (lifted) Color.White else if (layer.id == activeLayerId) NexoTheme.colors.primaryContainer else NexoTheme.colors.surfaceContainerLow)
+                .border(if (layer.id == activeLayerId) 2.dp else 1.dp, if (layer.id == activeLayerId) NexoTheme.colors.primary else ChromeLine, RoundedCornerShape(16.dp))
                 .clickable(enabled = onChooseDestination == null || (layer.visible && !layer.locked)) {
                     if (onChooseDestination != null) onChooseDestination(page, layer.id) else onActiveLayer(layer.id)
                 }.padding(8.dp), verticalAlignment = Alignment.CenterVertically,
@@ -469,7 +472,7 @@ internal fun LayerControls(
 /** Six dots on a layer row's left: drag them to reorder (the drag itself is handled by the layer list). */
 @Composable
 private fun LayerGrip(label: String, active: Boolean) {
-    val dot = if (active) Color(0xFF287463) else ChromeMuted
+    val dot = if (active) NexoTheme.colors.primary else ChromeMuted
     androidx.compose.foundation.Canvas(Modifier.width(20.dp).height(40.dp).semantics { contentDescription = label }) {
         val r = 2.2.dp.toPx(); val gapX = 7.dp.toPx(); val gapY = 7.dp.toPx()
         val cx = size.width / 2f; val cy = size.height / 2f

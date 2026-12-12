@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
@@ -161,4 +164,4 @@ internal fun TemplateCropDialog(path: String, sizeId: String, startLandscape: Bo
 }
 
 private const val MIN_ZOOM = .15f
-private val MaterialSage = Color(0xFF2F7A68)
+private val MaterialSage: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary

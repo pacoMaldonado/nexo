@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Canvas
@@ -41,9 +43,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
 
-internal val ChromeInk = FolioBrand.Ink
-internal val ChromeMuted = Color(0xFF7D8582)
-internal val ChromeLine = Color(0xFFE2E2E2)
+// Nexo: editor and reader chrome colours come from the palette in use.
+internal val ChromeInk: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.onChrome
+internal val ChromeMuted: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.chromeMuted
+internal val ChromeLine: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = com.maldolabs.nexo.design.LocalNexoColors.current.chromeLine
 
 internal enum class InkIcon(val path: String) {
     ReaderTabList("M3 6 H5 M8 6 H21 M3 12 H5 M8 12 H21 M3 18 H5 M8 18 H21"),
@@ -248,7 +251,7 @@ internal fun InkToolButton(
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label; this.selected = selected },
         contentAlignment = Alignment.Center,
-    ) { InkSymbol(icon, Modifier.size(iconSize), color = if (enabled) tint else Color(0xFFCCCCCC)) }
+    ) { InkSymbol(icon, Modifier.size(iconSize), color = if (enabled) tint else NexoTheme.colors.outlineVariant) }
 }
 
 @Composable
@@ -297,9 +300,9 @@ internal fun BrushPreset(name: String, width: Float, color: Int, selected: Boole
                 onDragCancel = { dragging = false; currentEnd(); if (moved < viewConfiguration.touchSlop) currentLongPress?.invoke() },
             ) { change, drag -> change.consume(); moved += drag.getDistance(); currentDrag(draggedId, if (verticalDrag) drag.y else drag.x) } })
             .graphicsLayer { scaleX = lift; scaleY = lift }
-            .background(if (raised) Color(0xFFCCE8DD) else if (selected) Color(0xFFE8ECEA) else Color.Transparent)
+            .background(if (raised) NexoTheme.colors.primaryContainer else if (selected) Color(0xFFE8ECEA) else Color.Transparent)
             // No shadow: drawn after the clip it stayed inside the button and showed as a dark square around the pen.
-            .then(if (raised) Modifier.border(1.5.dp, Color(0xFF287463), RoundedCornerShape(8.dp)) else Modifier)
+            .then(if (raised) Modifier.border(1.5.dp, NexoTheme.colors.primary, RoundedCornerShape(8.dp)) else Modifier)
             .then(modifier)
             // No press/hover/focus overlay: it could stay on a pen and look like a second selection.
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = { if (!raised) currentClick() })

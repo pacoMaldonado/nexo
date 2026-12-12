@@ -1,5 +1,7 @@
 package com.maldolabs.nexo.penfields
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -78,10 +80,10 @@ import kotlin.math.roundToInt
 
 private val Card = Color(0xFFF6F1E6)
 private val Paper = Color.White
-private val Ink = Color(0xFF1E2B28)
-private val Muted = Color(0xFF66716D)
-private val Line = Color(0xFFE2DDD3)
-private val Sage = Color(0xFF2F7A68)
+private val Ink: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurface
+private val Muted: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurfaceVariant
+private val Line: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.outlineVariant
+private val Sage: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
 private val SageSoft = Color(0xFFDCEBE5)
 
 /** Pen rest before a line is read: long enough to dot an i, short enough to feel immediate. */
@@ -209,16 +211,17 @@ internal fun HandwritingPad(session: PenFieldInput.PadSession) {
                         }
                     }
                 }.testTag("pen-pad-surface")) {
+                val line = Line; val ink = Ink
                 Canvas(Modifier.fillMaxWidth().fillMaxHeight()) {
                     redraw.let { }
                     // A writing line two thirds down, dashed so it guides without looking like ruling.
                     val baseline = size.height * .7f
-                    drawLine(Line, Offset(16.dp.toPx(), baseline), Offset(size.width - 16.dp.toPx(), baseline), 1.5.dp.toPx(),
+                    drawLine(line, Offset(16.dp.toPx(), baseline), Offset(size.width - 16.dp.toPx(), baseline), 1.5.dp.toPx(),
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx())))
                     val pen = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     (strokes + listOfNotNull(live)).forEach { stroke ->
-                        if (stroke.points.size == 1) drawCircle(Ink, 1.6.dp.toPx(), stroke.points[0])
-                        else drawPath(Path().apply { moveTo(stroke.points[0].x, stroke.points[0].y); stroke.points.drop(1).forEach { lineTo(it.x, it.y) } }, Ink, style = pen)
+                        if (stroke.points.size == 1) drawCircle(ink, 1.6.dp.toPx(), stroke.points[0])
+                        else drawPath(Path().apply { moveTo(stroke.points[0].x, stroke.points[0].y); stroke.points.drop(1).forEach { lineTo(it.x, it.y) } }, ink, style = pen)
                     }
                 }
                 if (strokes.isEmpty() && live == null && !reading) Text(stringResource(R.string.nexo_pad_write_here), Modifier.align(Alignment.Center), fontSize = 15.sp, color = Line)

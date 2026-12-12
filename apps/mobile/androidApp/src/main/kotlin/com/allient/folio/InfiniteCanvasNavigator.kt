@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -55,6 +58,7 @@ import androidx.compose.ui.unit.sp
     Surface(modifier, color = Color.White, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, ChromeLine), shadowElevation = 2.dp) {
         Column(Modifier.padding(6.dp)) {
             val mapDescription = stringResource(R.string.tools_canvas_map)
+            val chromeMuted = ChromeMuted; val pinColor = NexoTheme.colors.primary
             Canvas(Modifier.size(140.dp, 82.dp).semantics { contentDescription = mapDescription }
                 .pointerInput(left, right, top, bottom) { detectTapGestures { onJump(left + it.x/size.width*(right-left), top + it.y/size.height*(bottom-top)) } }) {
                 fun point(px: Float, py: Float) = Offset((px-left)/(right-left)*size.width, (py-top)/(bottom-top)*size.height)
@@ -69,8 +73,8 @@ import androidx.compose.ui.unit.sp
                     drawContext.canvas.nativeCanvas.drawLines(group.pixels, inkPaint)
                 }
                 page.images.forEach { drawRect(Color.LightGray, point(it.x,it.y), Size(it.width/(right-left)*size.width,it.height/(bottom-top)*size.height)) }
-                page.texts.forEach { drawCircle(ChromeMuted, 2.dp.toPx(), point(it.x,it.y)) }
-                pins.forEach { drawCircle(Color(0xFF287463), 3.dp.toPx(), point(it.x,it.y)) }
+                page.texts.forEach { drawCircle(chromeMuted, 2.dp.toPx(), point(it.x,it.y)) }
+                pins.forEach { drawCircle(pinColor, 3.dp.toPx(), point(it.x,it.y)) }
                 drawRect(Color(0x443B79A8), point(x-spanX/2,y-spanY/2), Size(spanX/(right-left)*size.width, spanY/(bottom-top)*size.height))
                 drawRect(Color(0xFF376CA3), point(x-spanX/2,y-spanY/2), Size(spanX/(right-left)*size.width, spanY/(bottom-top)*size.height), style = Stroke(1.dp.toPx()))
             }

@@ -1,5 +1,7 @@
 package com.maldolabs.nexo.pens
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,8 +47,8 @@ import com.allient.folio.brushTypeLabel
 import com.allient.folio.brushes
 import com.allient.folio.penPressureFilter
 
-private val Muted = Color(0xFF66716D)
-private val Line = Color(0xFFE2DDD3)
+private val Muted: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurfaceVariant
+private val Line: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.outlineVariant
 
 /**
  * Edit the pen bar: every saved pen with a switch to show it on the bar or keep it out of the way (hidden pens are

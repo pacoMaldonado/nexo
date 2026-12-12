@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.composed
@@ -242,7 +245,7 @@ private fun FastScrollHandle(
         AnimatedVisibility((recent || drag != null || state.held || place.moving) && place.scrollable && place.total > 1,
             Modifier.align(Alignment.TopEnd).offset { IntOffset(0, top) }, enter = fadeIn(), exit = fadeOut()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (drag != null) Surface(Modifier.padding(end = 4.dp).testTag("fast-scroll-label"), shape = RoundedCornerShape(10.dp), color = Color(0xFF1E2B28), shadowElevation = 3.dp) {
+                if (drag != null) Surface(Modifier.padding(end = 4.dp).testTag("fast-scroll-label"), shape = RoundedCornerShape(10.dp), color = NexoTheme.colors.onSurface, shadowElevation = 3.dp) {
                     Text("${fastScrollIndex(fraction, place.total) + 1} / ${place.total}", Modifier.padding(horizontal = 12.dp, vertical = 8.dp), color = Color.White, fontSize = 14.sp, maxLines = 1)
                 }
                 DisposableEffect(Unit) { onDispose { state.thumb = null } }

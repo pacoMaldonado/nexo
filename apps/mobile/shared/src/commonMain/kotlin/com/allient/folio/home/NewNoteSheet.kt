@@ -372,9 +372,10 @@ fun FlatSelect(tag: String, description: String, choices: List<Choice>, selected
         ) {
             currentIcon?.invoke()
             Text(triggerLabel?.invoke(current) ?: current.label, fontSize = 14.sp, lineHeight = 18.sp, color = HomeInk, maxLines = 1)
+            val arrow = HomeInk
             Canvas(Modifier.size(width = 9.dp, height = 5.dp).rotate(turn)) {
                 val triangle = androidx.compose.ui.graphics.Path().apply { moveTo(0f, 0f); lineTo(size.width, 0f); lineTo(size.width / 2f, size.height); close() }
-                drawPath(triangle, HomeInk)
+                drawPath(triangle, arrow)
             }
         }
         DropdownMenu(open, { open = false }, modifier = Modifier.penPressureFilter()) {

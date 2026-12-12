@@ -1,5 +1,7 @@
 package com.maldolabs.nexo.home
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -37,9 +39,9 @@ fun OriginCard(accent: Color, soft: Color, corner: androidx.compose.ui.unit.Dp, 
     val shape = RoundedCornerShape(corner)
     Column(Modifier.padding(top = 24.dp).fillMaxWidth().clip(shape).background(Color.White).border(1.dp, soft, shape)
         .padding(18.dp).testTag("about-origin"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(Res.string.nexo_about_origin_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1E2B28))
-        Text(stringResource(Res.string.nexo_about_origin_body), fontSize = 14.sp, lineHeight = 21.sp, color = Color(0xFF1E2B28))
-        Text(stringResource(Res.string.nexo_about_origin_credit), fontSize = 13.sp, lineHeight = 19.sp, color = Color(0xFF66716D))
+        Text(stringResource(Res.string.nexo_about_origin_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = NexoTheme.colors.onSurface)
+        Text(stringResource(Res.string.nexo_about_origin_body), fontSize = 14.sp, lineHeight = 21.sp, color = NexoTheme.colors.onSurface)
+        Text(stringResource(Res.string.nexo_about_origin_credit), fontSize = 13.sp, lineHeight = 19.sp, color = NexoTheme.colors.onSurfaceVariant)
         Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onOpenGithub, Modifier.weight(1f).heightIn(min = 48.dp).testTag("about-origin-github"), shape = RoundedCornerShape(14.dp)) {
                 Text(stringResource(Res.string.nexo_about_origin_github), color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)

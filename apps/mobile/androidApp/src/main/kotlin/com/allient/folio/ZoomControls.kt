@@ -1,4 +1,7 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
+
+import com.maldolabs.nexo.design.NexoTheme
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -27,7 +30,7 @@ import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private val ZoomAccent = Color(0xFF287463)
+private val ZoomAccent: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
 
 /** Quick zoom levels: the infinite canvas spans 1 % to 500 % (issues #11, #13); pages stop at 25 %. */
 internal val CanvasZoomLevels = listOf(MIN_INFINITE_ZOOM, .12f, .5f, 1f, 2f, 5f)
@@ -81,6 +84,6 @@ internal fun ZoomLevelRow(levels: List<Float>, current: Float, onPick: (Float) -
 private fun StepButton(icon: InkIcon, label: String, enabled: Boolean, onClick: () -> Unit) {
     Surface(onClick = onClick, enabled = enabled, shape = CircleShape, color = Color.White, border = BorderStroke(1.dp, ChromeLine),
         modifier = Modifier.size(48.dp).semantics { contentDescription = label }) {
-        Box(contentAlignment = Alignment.Center) { InkSymbol(icon, color = if (enabled) ChromeInk else Color(0xFFCCCCCC)) }
+        Box(contentAlignment = Alignment.Center) { InkSymbol(icon, color = if (enabled) ChromeInk else NexoTheme.colors.outlineVariant) }
     }
 }

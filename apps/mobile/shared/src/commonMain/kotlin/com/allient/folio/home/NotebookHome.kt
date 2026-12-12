@@ -1,6 +1,8 @@
 // Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio.home
 
+import com.maldolabs.nexo.design.NexoTheme
+
 import com.allient.folio.FolioDialogSurface
 
 import com.allient.folio.penPressureFilter
@@ -77,9 +79,9 @@ import knotes.shared.generated.resources.*
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-private val Ink = HomeInk
-private val Muted = HomeMuted
-private val Line = HomeLine
+private val Ink: Color @Composable @ReadOnlyComposable get() = HomeInk
+private val Muted: Color @Composable @ReadOnlyComposable get() = HomeMuted
+private val Line: Color @Composable @ReadOnlyComposable get() = HomeLine
 private enum class HomeView { Home, Recent, Favorites }
 internal enum class Symbol(val icon: ImageVector) {
     Trash(Lucide.Trash2), Copy(Lucide.Copy), Rename(Lucide.PencilLine), Share(Lucide.Share2), Folder(Lucide.Folder),
@@ -510,7 +512,7 @@ fun NotebookHome(
                                                         .combinedClickable(onClick = { if (selecting && folder != null) toggle(entry.key) else folderId = folder?.id ?: parentFolderId }, onLongClickLabel = stringResource(Res.string.home_folder_options),
                                                             onLongClick = { if (folder != null) detailsFolderId = folder.id })
                                                         .testTag("folder-$target").semantics { contentDescription = openFolderLabel },
-                                                    mark, highlighted = dragId != null && bounds[target]?.contains(dragPoint) == true, previewBackground = Color(0xFFFAFAFA),
+                                                    mark, highlighted = dragId != null && bounds[target]?.contains(dragPoint) == true, previewBackground = NexoTheme.colors.surfaceContainerLow,
                                                     // Beside covers a folder is an object on the desk too, unless it shows a mosaic of its notes.
                                                     framed = !(preferences.showCovers && grid && folder?.style != "mosaic"), previewAspect = 1.15f) {
                                                     val covers = if (folder?.style == "mosaic") folderPreviews[folder.id].orEmpty() else emptyList()
@@ -816,7 +818,7 @@ private fun TemplateHub(settings: LibrarySettings, onSettingsChange: (LibrarySet
         val shown = if (category == "Recent") NotebookTemplateCatalog.inCategory("Recent", settings.downloaded.toList()) else NotebookTemplateCatalog.inCategory(category).filter { it.id != "blank" }
         LazyVerticalGrid(GridCells.Adaptive(166.dp), contentPadding = PaddingValues(20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(shown, key = { it.id }) { paper -> Column(Modifier.border(1.dp, Ink, RoundedCornerShape(20.dp)).padding(10.dp)) {
-                TemplatePreview(paper.id, templatePreview, Modifier.fillMaxWidth().aspectRatio(.75f).background(Color(0xFFFAFAFA)).padding(8.dp))
+                TemplatePreview(paper.id, templatePreview, Modifier.fillMaxWidth().aspectRatio(.75f).background(NexoTheme.colors.surfaceContainerLow).padding(8.dp))
                 Text(templateName(paper), Modifier.padding(top = 10.dp), fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium)
                 Text(stringResource(Res.string.template_ready), Modifier.padding(top = 8.dp).border(1.dp, Line, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp), fontSize = 9.sp, lineHeight = 13.sp, color = Muted)
                 Spacer(Modifier.height(38.dp))
@@ -844,7 +846,7 @@ fun PaperPreview(template: String, modifier: Modifier = Modifier) {
         val ink = Color(0xFFB6BDBA)
         val spacing = size.width / when (template) { "wide-ruled", "english", "custom-ruled" -> 15f; else -> 24f }
         val left = size.width * .07f; val right = size.width * .93f
-        fun heading(text: String) { drawText(measurer, text, topLeft = Offset(left, size.height * .035f), style = TextStyle(color = Ink, fontSize = (size.width * .065f).toSp(), fontWeight = FontWeight.Medium)) }
+        fun heading(text: String) { drawText(measurer, text, topLeft = Offset(left, size.height * .035f), style = TextStyle(color = com.allient.folio.FolioBrand.Ink, fontSize = (size.width * .065f).toSp(), fontWeight = FontWeight.Medium)) }
         fun ruled(top: Float = size.height * .08f, bottom: Float = size.height * .94f, gap: Float = spacing) {
             var y = top
             while (y < bottom) { drawLine(ink, Offset(left, y), Offset(right, y), 1f); y += gap }

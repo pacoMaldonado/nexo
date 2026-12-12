@@ -91,9 +91,9 @@ fun QuickTaskSheet(store: TasksStore, host: TasksHost, draft: NexoTask, context:
     Dialog(onDismissRequest = { onDone(false) }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().clickable(MutableInteractionSource(), null) { onDone(false) }.imePadding(), contentAlignment = Alignment.BottomCenter) {
             Surface(Modifier.fillMaxWidth().widthIn(max = 640.dp).clickable(MutableInteractionSource(), null) {}.testTag("quick-task"),
-                shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp), color = Color(0xFFF6F1E6)) {
+                shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp), color = com.maldolabs.nexo.design.LocalNexoColors.current.surfaceContainerLow) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 10.dp, bottom = 20.dp)) {
-                    Box(Modifier.align(Alignment.CenterHorizontally).size(36.dp, 4.dp).background(Color(0xFFCFC8B8), RoundedCornerShape(2.dp)))
+                    Box(Modifier.align(Alignment.CenterHorizontally).size(36.dp, 4.dp).background(com.maldolabs.nexo.design.LocalNexoColors.current.outline, RoundedCornerShape(2.dp)))
                     Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(Res.string.nexo_tasks_new), Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = TaskColors.Ink)
                         TextButton(onClick = { details = true }, enabled = title.isNotBlank(), modifier = Modifier.testTag("quick-task-more")) { Text(stringResource(Res.string.nexo_tasks_more), color = accent) }
@@ -105,7 +105,7 @@ fun QuickTaskSheet(store: TasksStore, host: TasksHost, draft: NexoTask, context:
                         trailingIcon = if (reading) ({ CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = accent) }) else null,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
                     FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        context.forEach { TaskPill(it, Color(0xFFECE6D8), TaskColors.Muted) }
+                        context.forEach { TaskPill(it, TaskColors.Chip, TaskColors.Muted) }
                     }
                     Label(stringResource(Res.string.nexo_tasks_due))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
