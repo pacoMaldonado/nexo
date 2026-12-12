@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">自定义侧边栏</string>
     <string name="nexo_pens_done">完成</string>
     <string name="nexo_pens_edit">编辑笔</string>
+    <string name="nexo_eraser_highlighter_only">仅擦除荧光笔</string>
+    <string name="nexo_eraser_highlighter_only_hint">橡皮擦只擦除荧光笔，保留下面的字迹。</string>
+    <string name="nexo_eraser_chip_highlighter">仅荧光笔</string>
 </resources>

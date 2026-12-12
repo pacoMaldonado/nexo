@@ -67,6 +67,8 @@ internal object NotebookRenderer {
         val h = height.toFloat()
         if (drawBackground && !page.template.startsWith("inf-")) { canvas.drawColor(PagePaper.argb(page.paperColor)); drawTemplate(canvas, page.template, w, h, page.paperColor) }
         val scratch = local.get()!!
+        // Nexo: highlighter strokes go under the other ink of their layer.
+        val orderedStrokes = com.maldolabs.nexo.pens.Highlighter.drawingOrder(page.strokes)
         for (layer in page.layers) {
             if (!layer.visible) continue
             // Images, notes and text are stacked by their z; ink sits at a fixed level between them.
@@ -74,7 +76,7 @@ internal object NotebookRenderer {
             for (item in objects) if (PageOrder.z(item) < PageOrder.INK) drawObject(canvas, item, w, h, scratch, filesDir, allowImageDecode, imageBitmaps)
             // A big canvas skips the ink that is not in the clip (the view, when this draws to the screen).
             val clip = if (page.strokes.size >= CULL_MIN_STROKES) canvas.clipBounds else null
-            for (stroke in page.strokes) if (stroke.layerId == layer.id && (clip == null || strokeInView(stroke, clip, w, h))) drawStroke(canvas, stroke, w, h, ink, viewportZoom)
+            for (stroke in orderedStrokes) if (stroke.layerId == layer.id && (clip == null || strokeInView(stroke, clip, w, h))) drawStroke(canvas, stroke, w, h, ink, viewportZoom)
             for (item in objects) if (PageOrder.z(item) >= PageOrder.INK) drawObject(canvas, item, w, h, scratch, filesDir, allowImageDecode, imageBitmaps)
         }
     }

@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">साइड रेल बदलें</string>
     <string name="nexo_pens_done">हो गया</string>
     <string name="nexo_pens_edit">पेन बदलें</string>
+    <string name="nexo_eraser_highlighter_only">केवल हाइलाइटर मिटाएँ</string>
+    <string name="nexo_eraser_highlighter_only_hint">रबर केवल हाइलाइटर हटाता है, नीचे का लिखा रहता है।</string>
+    <string name="nexo_eraser_chip_highlighter">केवल हाइलाइटर</string>
 </resources>

@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.graphics.Bitmap
@@ -76,7 +77,8 @@ internal class CompletedInkPageCache {
                         blocks = below.filterIsInstance<InkBlock>(), texts = below.filterIsInstance<InkText>()), w, h, filesDir,
                         allowImageDecode = false, imageBitmaps = images, drawBackground = false)
                 }
-                val layerStrokes = page.strokes.filter { it.layerId == layer.id }
+                // Nexo: highlighter strokes go under the other ink of their layer.
+                val layerStrokes = com.maldolabs.nexo.pens.Highlighter.drawingOrder(page.strokes.filter { it.layerId == layer.id })
                 // With a window: how big a stroke has to look to get its full shape (see detailCutoff).
                 val cutoff = if (window == null) 0f else detailCutoff(layerStrokes.filter { strokeInView(it, extent, w.toFloat(), h.toFloat()) }
                     .map { strokeScreenSize(it, w.toFloat(), h.toFloat(), scale) }, FULL_DETAIL_MAX)

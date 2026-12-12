@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.content.Context
@@ -153,7 +154,8 @@ internal fun ToolToggle(title: String, description: String, checked: Boolean, on
 internal fun EraserControls(mode: EraserMode, widthMm: Float, minWidthMm: Float, maxWidthMm: Float, activeLayerOnly: Boolean, autoReturn: Boolean,
                            onMode: (EraserMode) -> Unit, onWidth: (Float) -> Unit,
                            onScope: (Boolean) -> Unit, onAutoReturn: (Boolean) -> Unit,
-                           onClearLayer: () -> Unit, onClearAll: () -> Unit) {
+                           onClearLayer: () -> Unit, onClearAll: () -> Unit,
+                           highlighterOnly: Boolean = false, onHighlighterOnly: ((Boolean) -> Unit)? = null) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         EraserMode.entries.forEach { option -> DrawingChoice(stringResource(option.labelRes), mode == option, { onMode(option) }, Modifier.weight(1f), tag = option.label) {
             InkSymbol(when (option) { EraserMode.Pixel -> InkIcon.PartialEraser; EraserMode.Stroke -> InkIcon.Eraser; EraserMode.Lasso -> InkIcon.LassoEraser })
@@ -174,6 +176,7 @@ internal fun EraserControls(mode: EraserMode, widthMm: Float, minWidthMm: Float,
         }
         VariableWidthSlider(widthMm, minWidthMm, maxWidthMm, Modifier.fillMaxWidth().height(34.dp), diameter, onWidth)
     }
+    if (onHighlighterOnly != null) ToolToggle(stringResource(R.string.nexo_eraser_highlighter_only), stringResource(R.string.nexo_eraser_highlighter_only_hint), highlighterOnly, onHighlighterOnly)
     ToolToggle(stringResource(R.string.tools_active_layer_only), stringResource(R.string.tools_active_layer_only_hint), activeLayerOnly, onScope)
     ToolToggle(stringResource(R.string.tools_auto_deselect_eraser), stringResource(R.string.tools_auto_deselect_eraser_hint), autoReturn, onAutoReturn)
     HorizontalDivider(color = ChromeLine)

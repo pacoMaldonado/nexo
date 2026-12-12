@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">Personnaliser la barre latérale</string>
     <string name="nexo_pens_done">OK</string>
     <string name="nexo_pens_edit">Modifier les stylos</string>
+    <string name="nexo_eraser_highlighter_only">Effacer seulement le surligneur</string>
+    <string name="nexo_eraser_highlighter_only_hint">La gomme retire le surligneur et garde l’écriture en dessous.</string>
+    <string name="nexo_eraser_chip_highlighter">Surligneur seul</string>
 </resources>

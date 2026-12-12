@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">Customize side rail</string>
     <string name="nexo_pens_done">Done</string>
     <string name="nexo_pens_edit">Edit pens</string>
+    <string name="nexo_eraser_highlighter_only">Erase highlighter only</string>
+    <string name="nexo_eraser_highlighter_only_hint">The eraser removes highlighter marks and leaves the writing under them.</string>
+    <string name="nexo_eraser_chip_highlighter">Highlighter only</string>
 </resources>

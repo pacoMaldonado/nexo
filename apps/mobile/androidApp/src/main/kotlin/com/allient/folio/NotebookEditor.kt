@@ -295,6 +295,7 @@ internal fun NotebookEditor(
     var eraserMode by remember { mutableStateOf(runCatching { EraserMode.valueOf(preferences.getString("eraserMode", "Stroke")!!) }.getOrDefault(EraserMode.Stroke)) }
     var eraserWidth by remember { mutableFloatStateOf(preferences.getFloat("eraserWidth", 22f).coerceIn(4f, 80f)) }
     var eraseActiveLayerOnly by remember { mutableStateOf(preferences.getBoolean("eraseActiveLayerOnly", true)) }
+    var eraseHighlighterOnly by remember { mutableStateOf(preferences.getBoolean("nexo-erase-highlighter-only", false)) }
     var unwritten by remember { mutableStateOf(emptySet<String>()) }
     var holdForShapes by remember { mutableStateOf(preferences.getBoolean("holdForShapes", false)) }
     var scribbleErases by remember { mutableStateOf(preferences.getBoolean("scribbleErases", false)) }
@@ -401,6 +402,7 @@ internal fun NotebookEditor(
         preferences.edit().putBoolean("horizontalPageSwipe", horizontalPageSwipe).putBoolean("longPressSelectEnabled", longPressSelectEnabled).apply()
     }
     LaunchedEffect(toolbarTools) { preferences.edit().putStringSet("toolbarTools", toolbarTools).putBoolean("toolbarBlockToolsAdded", true).putBoolean("toolbarLaserAdded", true).putBoolean("toolbarPagesAdded", true).apply() }
+    LaunchedEffect(eraseHighlighterOnly) { preferences.edit().putBoolean("nexo-erase-highlighter-only", eraseHighlighterOnly).apply() }
     LaunchedEffect(eraserMode, eraserWidth, eraseActiveLayerOnly, autoReturnToPen) {
         preferences.edit().putString("eraserMode", eraserMode.name).putFloat("eraserWidth", eraserWidth)
             .putBoolean("eraseActiveLayerOnly", eraseActiveLayerOnly).putBoolean("autoReturnToPen", autoReturnToPen).apply()
@@ -1140,7 +1142,8 @@ internal fun NotebookEditor(
                     brushWidthMillimetres(80f, drawingViewportWidthPx, panelXdpi), eraseActiveLayerOnly, autoReturnToPen,
                     onMode = { eraserMode = it; selectEraser() }, onWidth = { eraserWidth = brushWidthDocumentUnits(it, drawingViewportWidthPx, panelXdpi).coerceIn(4f, 80f) },
                     onScope = { eraseActiveLayerOnly = it }, onAutoReturn = { autoReturnToPen = it },
-                    onClearLayer = { sheet = "erase layer ink" }, onClearAll = { sheet = "erase all ink" })
+                    onClearLayer = { sheet = "erase layer ink" }, onClearAll = { sheet = "erase all ink" },
+                    highlighterOnly = eraseHighlighterOnly, onHighlighterOnly = { eraseHighlighterOnly = it; selectEraser() })
                 "erase layer ink", "erase all ink" -> {
                     Text(if (dialog == "erase layer ink") stringResource(R.string.editor_clear_layer_question) else stringResource(R.string.editor_clear_all_layers_question), fontSize = 14.sp)
                     Text(stringResource(R.string.editor_clear_layers_detail), fontSize = 12.sp, color = ChromeMuted)
@@ -1884,7 +1887,7 @@ internal fun NotebookEditor(
                                             tiltCurveEnabled = tiltCurveEnabled, tiltCurve = tiltCurve,
                                             mode = mode, shape = shape, shapeFilled = shapeFilled, shapeFillColor = shapeFillColor, shapeBorderNone = shapeBorderNone, shapeColor = shapeColor, shapeWidth = shapeWidth,
                                             shapeLineStyle = shapeLineStyle, fillColor = fillColor, eraserMode = eraserMode, eraserWidth = eraserWidth,
-                                            eraseActiveLayerOnly = eraseActiveLayerOnly, lassoKind = lassoKind, fingerDrawing = fingerDrawing, pinchToZoom = pinchToZoom,
+                                            eraseActiveLayerOnly = eraseActiveLayerOnly, eraseHighlighterOnly = eraseHighlighterOnly, lassoKind = lassoKind, fingerDrawing = fingerDrawing, pinchToZoom = pinchToZoom,
                                             penButtons = penButtons, onPenButton = { penButton(it) },
                                             holdForShapes = holdForShapes, scribbleErases = scribbleErases, unwritten = unwritten,
                                             activeLayerId = if (model.id == page.id) activeLayer else model.layers.takeIf { it.isNotEmpty() }?.let(::startLayer) ?: "ink",
@@ -1994,7 +1997,7 @@ internal fun NotebookEditor(
                                         view.onBlocksChanged = { updatedBlocks, updatedStrokes, updatedTexts, updatedImages -> applyPage(page.copy(blocks = updatedBlocks, strokes = updatedStrokes, texts = updatedTexts, images = updatedImages)) }
                                         view.onGroupChanged = { updatedStrokes, updatedTexts, updatedImages, updatedBlocks -> applyPage(page.copy(strokes = updatedStrokes, texts = updatedTexts, images = updatedImages, blocks = updatedBlocks)) }
                                         view.zoomWindow = zoomBox; view.zoomWindowRatio = zoomRatio; view.onZoomWindowChanged = { zoomBox = it }
-                                        view.eraserWidth = eraserWidth; view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.lassoKind = lassoKind
+                                        view.eraserWidth = eraserWidth; view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.eraseHighlighterOnly = eraseHighlighterOnly; view.lassoKind = lassoKind
                                         view.onEraseFinished = { if (autoReturnToPen) { selectedBrush = previousPen; mode = CanvasMode.Write } }
                                         view.layers = page.layers; view.activeLayerId = activeLayer; view.template = page.template; view.paperColor = page.paperColor
                                         view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = pinchToZoom
@@ -2149,7 +2152,8 @@ internal fun NotebookEditor(
                             CanvasMode.MoveSelection -> stringResource(R.string.editor_chip_move)
                             CanvasMode.Shape -> stringResource(R.string.editor_chip_pair, shape.label, stringResource(if (shapeFilled && shape.closed) R.string.editor_chip_filled else R.string.editor_chip_outline))
                             CanvasMode.Lasso -> stringResource(when (lassoKind) { LassoKind.Smart -> R.string.editor_lasso_smart; LassoKind.Rectangle -> R.string.editor_chip_rectangle_selection; else -> R.string.editor_chip_freehand_lasso })
-                            else -> stringResource(R.string.editor_chip_pair, eraserMode.label, stringResource(if (eraseActiveLayerOnly) R.string.editor_chip_active_layer else R.string.editor_chip_editable_layers))
+                            else -> stringResource(R.string.editor_chip_pair, eraserMode.label, stringResource(if (eraseHighlighterOnly) R.string.nexo_eraser_chip_highlighter
+                                else if (eraseActiveLayerOnly) R.string.editor_chip_active_layer else R.string.editor_chip_editable_layers))
                         }
                         val toolOptionsLabel = stringResource(R.string.editor_tool_options_description)
                         var chipDrag by remember { mutableStateOf(Offset.Zero) }
@@ -2344,6 +2348,7 @@ private fun NotebookPageCanvas(
     eraserMode: EraserMode,
     eraserWidth: Float,
     eraseActiveLayerOnly: Boolean,
+    eraseHighlighterOnly: Boolean,
     lassoKind: LassoKind,
     fingerDrawing: Boolean,
     penButtons: PenButtonSettings,
@@ -2401,7 +2406,7 @@ private fun NotebookPageCanvas(
                 view.mode = mode; view.shapeKind = shape; view.shapeFilled = shapeFilled; view.shapeFillColor = shapeFillColor; view.shapeBorderNone = shapeBorderNone; view.shapeColor = shapeColor
                 view.shapeWidth = shapeWidth; view.shapeLineStyle = shapeLineStyle; view.fillColor = fillColor
                 view.onColorPicked = onColorPicked; view.eraserMode = eraserMode; view.eraserWidth = eraserWidth
-                view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.lassoKind = lassoKind
+                view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.eraseHighlighterOnly = eraseHighlighterOnly; view.lassoKind = lassoKind
                 view.onEraseFinished = onEraseFinished
                 view.layers = model.layers; view.activeLayerId = activeLayerId; view.template = model.template; view.paperColor = model.paperColor
                 view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = pinchToZoom; view.singleFingerVerticalSwipe = swipeEnabled

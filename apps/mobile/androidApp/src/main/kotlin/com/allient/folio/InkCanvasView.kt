@@ -321,6 +321,8 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
     var eraserWidth: Float = 22f
         set(value) { if (field != value) finishGesture(); field = value.coerceIn(4f, 80f) }
     var eraseActiveLayerOnly = true
+    /** Nexo: the eraser leaves everything but highlighter strokes alone. */
+    var eraseHighlighterOnly = false
     var onEraseFinished: () -> Unit = {}
     val hasPendingEdits: Boolean get() = editBaseline != null || dragBaseline != null || objectsBaseline != null || blocksBaseline != null || groupBase != null
     var activeLayerId: String = "ink"
@@ -1984,7 +1986,8 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
         if (!scribbleErases || stroke.brush !in SCRIBBLE_PENS) return false
         val scribble = pagePixels(stroke.points)
         if (!isScribble(scribble, dp(SCRIBBLE_MIN_DP) / zoomValue)) return false
-        val crossed = strokes.filter { canErase(it) && crossesOut(scribble, pagePixels(it.points), dp(6f) / zoomValue) }.map { it.id }.toSet()
+        // A scribble is written with a pen, not the eraser, so the eraser's highlighter-only switch does not apply.
+        val crossed = strokes.filter { layerErasable(it) && crossesOut(scribble, pagePixels(it.points), dp(6f) / zoomValue) }.map { it.id }.toSet()
         if (crossed.isEmpty()) return false
         discardLiveStroke()
         strokes = strokes.filterNot { it.id in crossed }; onStrokesChanged(strokes)
@@ -2049,7 +2052,8 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             selectedStrokeIds = setOf(stroke.id); onSelectionChanged(selectedStrokeIds)
         }
     }
-    private fun canErase(stroke: InkStroke) = editable(stroke.layerId) && (!eraseActiveLayerOnly || stroke.layerId == activeLayerId)
+    private fun canErase(stroke: InkStroke) = layerErasable(stroke) && (!eraseHighlighterOnly || com.maldolabs.nexo.pens.Highlighter.isHighlighter(stroke))
+    private fun layerErasable(stroke: InkStroke) = editable(stroke.layerId) && (!eraseActiveLayerOnly || stroke.layerId == activeLayerId)
     private fun lassoPolygon(): List<Offset> {
         if (lassoKind != LassoKind.Rectangle || lasso.size < 2 || (gestureMode == CanvasMode.Write && activeBrush.eraser)) return lasso
         val a = lasso.first(); val b = lasso.last()

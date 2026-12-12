@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">Personalizar barra lateral</string>
     <string name="nexo_pens_done">Pronto</string>
     <string name="nexo_pens_edit">Editar canetas</string>
+    <string name="nexo_eraser_highlighter_only">Apagar só o marca-texto</string>
+    <string name="nexo_eraser_highlighter_only_hint">A borracha remove o marca-texto e mantém a escrita por baixo.</string>
+    <string name="nexo_eraser_chip_highlighter">Só marca-texto</string>
 </resources>

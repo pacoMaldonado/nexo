@@ -25,4 +25,7 @@
     <string name="nexo_pens_rail">Personalizar barra lateral</string>
     <string name="nexo_pens_done">Listo</string>
     <string name="nexo_pens_edit">Editar plumas</string>
+    <string name="nexo_eraser_highlighter_only">Borrar solo marcatextos</string>
+    <string name="nexo_eraser_highlighter_only_hint">La goma quita el marcatextos y deja intacto lo escrito debajo.</string>
+    <string name="nexo_eraser_chip_highlighter">Solo marcatextos</string>
 </resources>
