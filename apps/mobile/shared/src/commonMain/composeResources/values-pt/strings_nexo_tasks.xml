@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_title">Tarefas</string>
+    <string name="nexo_tasks_task">Tarefa</string>
+    <string name="nexo_tasks_new">Nova tarefa</string>
+    <string name="nexo_tasks_menu">Menu</string>
+    <string name="nexo_tasks_back">Voltar</string>
+    <string name="nexo_tasks_search">Pesquisar tarefas</string>
+    <string name="nexo_tasks_settings">Lembretes de tarefas</string>
+    <string name="nexo_tasks_view_date">Por data</string>
+    <string name="nexo_tasks_view_notebook">Por caderno</string>
+    <string name="nexo_tasks_view_project">Por projeto</string>
+    <string name="nexo_tasks_filter_all">Todas</string>
+    <string name="nexo_tasks_overdue">Atrasadas</string>
+    <string name="nexo_tasks_undated">Sem data</string>
+    <string name="nexo_tasks_undated_hint">dê uma data ou marque-as</string>
+    <string name="nexo_tasks_undated_quick">Sem data, o Nexo lembra a cada %1$d h até você definir uma.</string>
+    <string name="nexo_tasks_today">Hoje</string>
+    <string name="nexo_tasks_tomorrow">Amanhã</string>
+    <string name="nexo_tasks_yesterday">Ontem</string>
+    <string name="nexo_tasks_this_week">Esta semana</string>
+    <string name="nexo_tasks_in_week">Em uma semana</string>
+    <string name="nexo_tasks_later">Mais tarde</string>
+    <string name="nexo_tasks_done">Concluídas</string>
+    <string name="nexo_tasks_show_all_done">Ver todas (%1$d)</string>
+    <string name="nexo_tasks_show_less">Ver menos</string>
+    <string name="nexo_tasks_no_notebook">Sem caderno</string>
+    <string name="nexo_tasks_no_project">Sem projeto</string>
+    <string name="nexo_tasks_empty">Ainda não há tarefas.</string>
+    <string name="nexo_tasks_empty_hint">Crie uma aqui, ou circule uma frase com o laço em um caderno e toque em Criar tarefa.</string>
+    <string name="nexo_tasks_empty_filter">Nenhuma tarefa corresponde.</string>
+    <string name="nexo_tasks_mark_done">Marcar como concluída</string>
+    <string name="nexo_tasks_mark_open">Marcar como pendente</string>
+    <string name="nexo_tasks_due_none">Sem data</string>
+    <string name="nexo_tasks_late_minutes">há %1$d min</string>
+    <string name="nexo_tasks_late_hours">há %1$d h</string>
+    <string name="nexo_tasks_late_days">há %1$d dias</string>
+    <string name="nexo_tasks_done_at">Concluída %1$s</string>
+    <string name="nexo_tasks_page">%1$s · pág. %2$d</string>
+    <string name="nexo_tasks_notifications_off">As notificações do Nexo estão desativadas: nenhum lembrete chegará.</string>
+    <string name="nexo_tasks_allow">Permitir</string>
+    <string name="nexo_tasks_exact_off">Os lembretes podem chegar alguns minutos atrasados.</string>
+    <string name="nexo_tasks_title_hint">O que precisa ser feito?</string>
+    <string name="nexo_tasks_notes_hint">Descrição (opcional)</string>
+    <string name="nexo_tasks_due">Prazo</string>
+    <string name="nexo_tasks_urgency">Urgência</string>
+    <string name="nexo_tasks_normal">Normal</string>
+    <string name="nexo_tasks_important">Importante</string>
+    <string name="nexo_tasks_urgent">Urgente</string>
+    <string name="nexo_tasks_project">Projeto</string>
+    <string name="nexo_tasks_new_project">+ Novo</string>
+    <string name="nexo_tasks_project_name">Nome do projeto</string>
+    <string name="nexo_tasks_project_options">Opções do projeto</string>
+    <string name="nexo_tasks_rename_project">Renomear projeto</string>
+    <string name="nexo_tasks_delete_project">Excluir projeto</string>
+    <string name="nexo_tasks_delete_project_question">Excluir o projeto %1$s?</string>
+    <string name="nexo_tasks_delete_project_detail">As tarefas ficam, sem projeto.</string>
+    <string name="nexo_tasks_tags">Etiquetas</string>
+    <string name="nexo_tasks_tags_hint">#entregavel, ligar</string>
+    <string name="nexo_tasks_save">Salvar</string>
+    <string name="nexo_tasks_cancel">Cancelar</string>
+    <string name="nexo_tasks_delete">Excluir</string>
+    <string name="nexo_tasks_delete_question">Excluir esta tarefa?</string>
+    <string name="nexo_tasks_delete_detail">Não pode ser desfeito. O caderno não muda.</string>
+    <string name="nexo_tasks_change">Alterar</string>
+    <string name="nexo_tasks_when">Quando lembra você</string>
+    <string name="nexo_tasks_when_detail">Calculado pelo prazo e pela urgência.</string>
+    <string name="nexo_tasks_when_undated">Sem data: volta no lembrete de tarefas sem data, a cada %1$d h.</string>
+    <string name="nexo_tasks_when_off">Os lembretes estão desligados em Lembretes de tarefas.</string>
+    <string name="nexo_tasks_after_normal">Se não estiver concluída: um lembrete toda manhã.</string>
+    <string name="nexo_tasks_after_important">Se não estiver concluída: um lembrete a cada 2 horas.</string>
+    <string name="nexo_tasks_after_urgent">Se não estiver concluída: um lembrete a cada hora.</string>
+    <string name="nexo_tasks_open_notebook">Abrir no caderno</string>
+    <string name="nexo_tasks_created">Criada %1$s</string>
+    <string name="nexo_tasks_device">Escrita em %1$s</string>
+    <string name="nexo_tasks_completed">Concluída %1$s</string>
+    <string name="nexo_tasks_r_day">falta 1 dia</string>
+    <string name="nexo_tasks_r_days">faltam %1$d dias</string>
+    <string name="nexo_tasks_r_dayof">no dia</string>
+    <string name="nexo_tasks_r_hours">faltam %1$d h</string>
+    <string name="nexo_tasks_r_minutes">faltam %1$d min</string>
+    <string name="nexo_tasks_r_due">vence</string>
+    <string name="nexo_tasks_pick_due">Prazo</string>
+    <string name="nexo_tasks_pick_date">Escolher data</string>
+    <string name="nexo_tasks_date">Data</string>
+    <string name="nexo_tasks_time">Hora</string>
+    <string name="nexo_tasks_with_time">Com horário</string>
+    <string name="nexo_tasks_clear">Sem data</string>
+    <string name="nexo_tasks_done_button">Pronto</string>
+    <string name="nexo_tasks_more">Mais detalhes</string>
+    <string name="nexo_tasks_suggested">%1$s · lido da nota</string>
+    <string name="nexo_tasks_read_hint">Título (lido da sua letra, pode corrigir)</string>
+    <string name="nexo_tasks_reading">Lendo sua letra…</string>
+    <string name="nexo_tasks_every_hours">A cada %1$d h</string>
+    <string name="nexo_tasks_set_dated">Lembrar tarefas com prazo</string>
+    <string name="nexo_tasks_set_dated_hint">Conforme o plano abaixo</string>
+    <string name="nexo_tasks_set_undated">Lembrar tarefas sem data</string>
+    <string name="nexo_tasks_set_undated_hint">A cada %1$d h, em uma única notificação</string>
+    <string name="nexo_tasks_set_insist">Insistir se atrasar</string>
+    <string name="nexo_tasks_set_insist_hint">Até você marcar como concluída</string>
+    <string name="nexo_tasks_set_hours">Horário dos lembretes</string>
+    <string name="nexo_tasks_set_hours_hint">Das %1$s às %2$s. Fora desse horário os lembretes esperam a manhã; o do prazo sempre chega.</string>
+    <string name="nexo_tasks_set_start">Das</string>
+    <string name="nexo_tasks_set_end">Até</string>
+    <string name="nexo_tasks_set_morning">Lembrete da manhã</string>
+    <string name="nexo_tasks_set_plan">Plano de lembretes por urgência</string>
+    <string name="nexo_tasks_plan_normal">Um dia antes, na manhã do dia e no horário. Atrasada: uma vez por dia.</string>
+    <string name="nexo_tasks_plan_important">Na metade do prazo, 1 semana, 2 dias e 1 dia antes, de manhã, 2 h antes e no horário. Atrasada: a cada 2 h.</string>
+    <string name="nexo_tasks_plan_urgent">Na metade, 1 semana, 5, 2 e 1 dia antes, de manhã, 2 h e 30 min antes e no horário. Atrasada: a cada hora.</string>
+    <string name="nexo_tasks_set_permissions">Sistema</string>
+    <string name="nexo_tasks_set_notifications">Notificações</string>
+    <string name="nexo_tasks_set_notifications_on">Permitidas</string>
+    <string name="nexo_tasks_set_exact">Lembretes no horário</string>
+    <string name="nexo_tasks_set_sound">Som e vibração</string>
+    <string name="nexo_tasks_set_sound_hint">Cada urgência tem seu próprio canal nas configurações do sistema.</string>
+    <string name="nexo_tasks_set_background">Permitir que o Nexo lembre em segundo plano</string>
+    <string name="nexo_tasks_set_background_hint">O HarmonyOS fecha apps que considera inativos. Configurações › Bateria › Inicialização de apps › Nexo › Gerenciar manualmente, e ative as três opções.</string>
+    <string name="nexo_tasks_open">Abrir</string>
+    <string-array name="nexo_tasks_weekdays">
+        <item>seg</item>
+        <item>ter</item>
+        <item>qua</item>
+        <item>qui</item>
+        <item>sex</item>
+        <item>sáb</item>
+        <item>dom</item>
+    </string-array>
+    <string-array name="nexo_tasks_months">
+        <item>jan</item>
+        <item>fev</item>
+        <item>mar</item>
+        <item>abr</item>
+        <item>mai</item>
+        <item>jun</item>
+        <item>jul</item>
+        <item>ago</item>
+        <item>set</item>
+        <item>out</item>
+        <item>nov</item>
+        <item>dez</item>
+    </string-array>
+</resources>

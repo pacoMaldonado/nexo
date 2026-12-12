@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_title">任务</string>
+    <string name="nexo_tasks_task">任务</string>
+    <string name="nexo_tasks_new">新建任务</string>
+    <string name="nexo_tasks_menu">菜单</string>
+    <string name="nexo_tasks_back">返回</string>
+    <string name="nexo_tasks_search">搜索任务</string>
+    <string name="nexo_tasks_settings">任务提醒</string>
+    <string name="nexo_tasks_view_date">按日期</string>
+    <string name="nexo_tasks_view_notebook">按笔记本</string>
+    <string name="nexo_tasks_view_project">按项目</string>
+    <string name="nexo_tasks_filter_all">全部</string>
+    <string name="nexo_tasks_overdue">已逾期</string>
+    <string name="nexo_tasks_undated">无截止日期</string>
+    <string name="nexo_tasks_undated_hint">设置日期或标记完成</string>
+    <string name="nexo_tasks_undated_quick">没有截止日期时，每 %1$d 小时提醒一次，直到你设置日期。</string>
+    <string name="nexo_tasks_today">今天</string>
+    <string name="nexo_tasks_tomorrow">明天</string>
+    <string name="nexo_tasks_yesterday">昨天</string>
+    <string name="nexo_tasks_this_week">本周</string>
+    <string name="nexo_tasks_in_week">一周后</string>
+    <string name="nexo_tasks_later">以后</string>
+    <string name="nexo_tasks_done">已完成</string>
+    <string name="nexo_tasks_show_all_done">显示全部 (%1$d)</string>
+    <string name="nexo_tasks_show_less">收起</string>
+    <string name="nexo_tasks_no_notebook">不属于笔记本</string>
+    <string name="nexo_tasks_no_project">无项目</string>
+    <string name="nexo_tasks_empty">还没有任务。</string>
+    <string name="nexo_tasks_empty_hint">在这里新建，或在笔记本中用套索圈住一句话并点“创建任务”。</string>
+    <string name="nexo_tasks_empty_filter">没有匹配的任务。</string>
+    <string name="nexo_tasks_mark_done">标记为完成</string>
+    <string name="nexo_tasks_mark_open">标记为未完成</string>
+    <string name="nexo_tasks_due_none">无截止日期</string>
+    <string name="nexo_tasks_late_minutes">%1$d 分钟前</string>
+    <string name="nexo_tasks_late_hours">%1$d 小时前</string>
+    <string name="nexo_tasks_late_days">%1$d 天前</string>
+    <string name="nexo_tasks_done_at">完成于 %1$s</string>
+    <string name="nexo_tasks_page">%1$s · 第 %2$d 页</string>
+    <string name="nexo_tasks_notifications_off">Nexo 的通知已关闭：不会收到提醒。</string>
+    <string name="nexo_tasks_allow">允许</string>
+    <string name="nexo_tasks_exact_off">提醒可能会晚几分钟。</string>
+    <string name="nexo_tasks_title_hint">要做什么？</string>
+    <string name="nexo_tasks_notes_hint">描述（可选）</string>
+    <string name="nexo_tasks_due">截止时间</string>
+    <string name="nexo_tasks_urgency">紧急程度</string>
+    <string name="nexo_tasks_normal">普通</string>
+    <string name="nexo_tasks_important">重要</string>
+    <string name="nexo_tasks_urgent">紧急</string>
+    <string name="nexo_tasks_project">项目</string>
+    <string name="nexo_tasks_new_project">+ 新建</string>
+    <string name="nexo_tasks_project_name">项目名称</string>
+    <string name="nexo_tasks_project_options">项目选项</string>
+    <string name="nexo_tasks_rename_project">重命名项目</string>
+    <string name="nexo_tasks_delete_project">删除项目</string>
+    <string name="nexo_tasks_delete_project_question">删除项目 %1$s？</string>
+    <string name="nexo_tasks_delete_project_detail">其任务会保留，但不再属于项目。</string>
+    <string name="nexo_tasks_tags">标签</string>
+    <string name="nexo_tasks_tags_hint">#交付, 电话</string>
+    <string name="nexo_tasks_save">保存</string>
+    <string name="nexo_tasks_cancel">取消</string>
+    <string name="nexo_tasks_delete">删除</string>
+    <string name="nexo_tasks_delete_question">删除此任务？</string>
+    <string name="nexo_tasks_delete_detail">此操作无法撤销。笔记本不会改变。</string>
+    <string name="nexo_tasks_change">更改</string>
+    <string name="nexo_tasks_when">何时提醒</string>
+    <string name="nexo_tasks_when_detail">根据截止时间和紧急程度计算。</string>
+    <string name="nexo_tasks_when_undated">无截止日期：每 %1$d 小时出现在无日期任务提醒中。</string>
+    <string name="nexo_tasks_when_off">任务提醒中已关闭提醒。</string>
+    <string name="nexo_tasks_after_normal">若届时未完成：每天早上提醒一次。</string>
+    <string name="nexo_tasks_after_important">若届时未完成：每 2 小时提醒一次。</string>
+    <string name="nexo_tasks_after_urgent">若届时未完成：每小时提醒一次。</string>
+    <string name="nexo_tasks_open_notebook">在笔记本中打开</string>
+    <string name="nexo_tasks_created">创建于 %1$s</string>
+    <string name="nexo_tasks_device">写于 %1$s</string>
+    <string name="nexo_tasks_completed">完成于 %1$s</string>
+    <string name="nexo_tasks_r_day">剩 1 天</string>
+    <string name="nexo_tasks_r_days">剩 %1$d 天</string>
+    <string name="nexo_tasks_r_dayof">当天</string>
+    <string name="nexo_tasks_r_hours">剩 %1$d 小时</string>
+    <string name="nexo_tasks_r_minutes">剩 %1$d 分钟</string>
+    <string name="nexo_tasks_r_due">到期</string>
+    <string name="nexo_tasks_pick_due">截止时间</string>
+    <string name="nexo_tasks_pick_date">选择日期</string>
+    <string name="nexo_tasks_date">日期</string>
+    <string name="nexo_tasks_time">时间</string>
+    <string name="nexo_tasks_with_time">指定时间</string>
+    <string name="nexo_tasks_clear">无截止日期</string>
+    <string name="nexo_tasks_done_button">完成</string>
+    <string name="nexo_tasks_more">更多详情</string>
+    <string name="nexo_tasks_suggested">%1$s · 从笔记识别</string>
+    <string name="nexo_tasks_read_hint">标题（从手写识别，可修改）</string>
+    <string name="nexo_tasks_reading">正在识别手写…</string>
+    <string name="nexo_tasks_every_hours">每 %1$d 小时</string>
+    <string name="nexo_tasks_set_dated">提醒有截止日期的任务</string>
+    <string name="nexo_tasks_set_dated_hint">按下方计划</string>
+    <string name="nexo_tasks_set_undated">提醒无日期任务</string>
+    <string name="nexo_tasks_set_undated_hint">每 %1$d 小时，合并为一条通知</string>
+    <string name="nexo_tasks_set_insist">逾期后持续提醒</string>
+    <string name="nexo_tasks_set_insist_hint">直到标记为完成</string>
+    <string name="nexo_tasks_set_hours">提醒时段</string>
+    <string name="nexo_tasks_set_hours_hint">%1$s 至 %2$s。时段外的提醒会等到早上；到期提醒总会准时发出。</string>
+    <string name="nexo_tasks_set_start">开始</string>
+    <string name="nexo_tasks_set_end">结束</string>
+    <string name="nexo_tasks_set_morning">早间提醒</string>
+    <string name="nexo_tasks_set_plan">按紧急程度的提醒计划</string>
+    <string name="nexo_tasks_plan_normal">前一天、当天早上和到期时。逾期后：每天一次。</string>
+    <string name="nexo_tasks_plan_important">期限过半、提前一周、两天、一天、当天早上、提前两小时和到期时。逾期后：每 2 小时。</string>
+    <string name="nexo_tasks_plan_urgent">期限过半、提前一周、5 天、2 天、1 天、当天早上、提前 2 小时和 30 分钟以及到期时。逾期后：每小时。</string>
+    <string name="nexo_tasks_set_permissions">系统</string>
+    <string name="nexo_tasks_set_notifications">通知</string>
+    <string name="nexo_tasks_set_notifications_on">已允许</string>
+    <string name="nexo_tasks_set_exact">准时提醒</string>
+    <string name="nexo_tasks_set_sound">声音和振动</string>
+    <string name="nexo_tasks_set_sound_hint">每种紧急程度在系统设置中都有单独的通知渠道。</string>
+    <string name="nexo_tasks_set_background">允许 Nexo 在后台提醒</string>
+    <string name="nexo_tasks_set_background_hint">HarmonyOS 会关闭它认为空闲的应用。设置 › 电池 › 应用启动管理 › Nexo › 手动管理，并开启全部三项。</string>
+    <string name="nexo_tasks_open">打开</string>
+    <string-array name="nexo_tasks_weekdays">
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+        <item>周日</item>
+    </string-array>
+    <string-array name="nexo_tasks_months">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
+</resources>

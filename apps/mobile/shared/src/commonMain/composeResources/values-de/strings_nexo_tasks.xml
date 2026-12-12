@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_title">Aufgaben</string>
+    <string name="nexo_tasks_task">Aufgabe</string>
+    <string name="nexo_tasks_new">Neue Aufgabe</string>
+    <string name="nexo_tasks_menu">Menü</string>
+    <string name="nexo_tasks_back">Zurück</string>
+    <string name="nexo_tasks_search">Aufgaben suchen</string>
+    <string name="nexo_tasks_settings">Erinnerungen</string>
+    <string name="nexo_tasks_view_date">Nach Datum</string>
+    <string name="nexo_tasks_view_notebook">Nach Notizbuch</string>
+    <string name="nexo_tasks_view_project">Nach Projekt</string>
+    <string name="nexo_tasks_filter_all">Alle</string>
+    <string name="nexo_tasks_overdue">Überfällig</string>
+    <string name="nexo_tasks_undated">Ohne Datum</string>
+    <string name="nexo_tasks_undated_hint">gib ihnen ein Datum oder hake sie ab</string>
+    <string name="nexo_tasks_undated_quick">Ohne Datum erinnert Nexo alle %1$d Std., bis du eines setzt.</string>
+    <string name="nexo_tasks_today">Heute</string>
+    <string name="nexo_tasks_tomorrow">Morgen</string>
+    <string name="nexo_tasks_yesterday">Gestern</string>
+    <string name="nexo_tasks_this_week">Diese Woche</string>
+    <string name="nexo_tasks_in_week">In einer Woche</string>
+    <string name="nexo_tasks_later">Später</string>
+    <string name="nexo_tasks_done">Erledigt</string>
+    <string name="nexo_tasks_show_all_done">Alle zeigen (%1$d)</string>
+    <string name="nexo_tasks_show_less">Weniger zeigen</string>
+    <string name="nexo_tasks_no_notebook">Ohne Notizbuch</string>
+    <string name="nexo_tasks_no_project">Kein Projekt</string>
+    <string name="nexo_tasks_empty">Noch keine Aufgaben.</string>
+    <string name="nexo_tasks_empty_hint">Erstelle hier eine oder kreise in einem Notizbuch einen Satz mit dem Lasso ein und tippe auf Aufgabe erstellen.</string>
+    <string name="nexo_tasks_empty_filter">Keine Aufgabe passt.</string>
+    <string name="nexo_tasks_mark_done">Als erledigt markieren</string>
+    <string name="nexo_tasks_mark_open">Als offen markieren</string>
+    <string name="nexo_tasks_due_none">Ohne Datum</string>
+    <string name="nexo_tasks_late_minutes">vor %1$d Min.</string>
+    <string name="nexo_tasks_late_hours">vor %1$d Std.</string>
+    <string name="nexo_tasks_late_days">vor %1$d Tagen</string>
+    <string name="nexo_tasks_done_at">Erledigt %1$s</string>
+    <string name="nexo_tasks_page">%1$s · S. %2$d</string>
+    <string name="nexo_tasks_notifications_off">Benachrichtigungen für Nexo sind aus: Es kommen keine Erinnerungen.</string>
+    <string name="nexo_tasks_allow">Erlauben</string>
+    <string name="nexo_tasks_exact_off">Erinnerungen können einige Minuten zu spät kommen.</string>
+    <string name="nexo_tasks_title_hint">Was ist zu tun?</string>
+    <string name="nexo_tasks_notes_hint">Beschreibung (optional)</string>
+    <string name="nexo_tasks_due">Fällig</string>
+    <string name="nexo_tasks_urgency">Dringlichkeit</string>
+    <string name="nexo_tasks_normal">Normal</string>
+    <string name="nexo_tasks_important">Wichtig</string>
+    <string name="nexo_tasks_urgent">Dringend</string>
+    <string name="nexo_tasks_project">Projekt</string>
+    <string name="nexo_tasks_new_project">+ Neu</string>
+    <string name="nexo_tasks_project_name">Projektname</string>
+    <string name="nexo_tasks_project_options">Projektoptionen</string>
+    <string name="nexo_tasks_rename_project">Projekt umbenennen</string>
+    <string name="nexo_tasks_delete_project">Projekt löschen</string>
+    <string name="nexo_tasks_delete_project_question">Projekt %1$s löschen?</string>
+    <string name="nexo_tasks_delete_project_detail">Die Aufgaben bleiben, ohne Projekt.</string>
+    <string name="nexo_tasks_tags">Schlagwörter</string>
+    <string name="nexo_tasks_tags_hint">#lieferung, anrufen</string>
+    <string name="nexo_tasks_save">Speichern</string>
+    <string name="nexo_tasks_cancel">Abbrechen</string>
+    <string name="nexo_tasks_delete">Löschen</string>
+    <string name="nexo_tasks_delete_question">Diese Aufgabe löschen?</string>
+    <string name="nexo_tasks_delete_detail">Das lässt sich nicht rückgängig machen. Das Notizbuch bleibt unverändert.</string>
+    <string name="nexo_tasks_change">Ändern</string>
+    <string name="nexo_tasks_when">Wann erinnert wird</string>
+    <string name="nexo_tasks_when_detail">Aus Fälligkeit und Dringlichkeit berechnet.</string>
+    <string name="nexo_tasks_when_undated">Ohne Datum: Sie kommt in der Erinnerung an Aufgaben ohne Datum, alle %1$d Std.</string>
+    <string name="nexo_tasks_when_off">Erinnerungen sind in den Aufgaben-Erinnerungen aus.</string>
+    <string name="nexo_tasks_after_normal">Falls dann nicht erledigt: jeden Morgen eine Erinnerung.</string>
+    <string name="nexo_tasks_after_important">Falls dann nicht erledigt: alle 2 Stunden eine Erinnerung.</string>
+    <string name="nexo_tasks_after_urgent">Falls dann nicht erledigt: jede Stunde eine Erinnerung.</string>
+    <string name="nexo_tasks_open_notebook">Im Notizbuch öffnen</string>
+    <string name="nexo_tasks_created">Erstellt %1$s</string>
+    <string name="nexo_tasks_device">Geschrieben auf %1$s</string>
+    <string name="nexo_tasks_completed">Erledigt %1$s</string>
+    <string name="nexo_tasks_r_day">noch 1 Tag</string>
+    <string name="nexo_tasks_r_days">noch %1$d Tage</string>
+    <string name="nexo_tasks_r_dayof">am Tag</string>
+    <string name="nexo_tasks_r_hours">noch %1$d Std.</string>
+    <string name="nexo_tasks_r_minutes">noch %1$d Min.</string>
+    <string name="nexo_tasks_r_due">fällig</string>
+    <string name="nexo_tasks_pick_due">Fälligkeit</string>
+    <string name="nexo_tasks_pick_date">Datum wählen</string>
+    <string name="nexo_tasks_date">Datum</string>
+    <string name="nexo_tasks_time">Uhrzeit</string>
+    <string name="nexo_tasks_with_time">Mit Uhrzeit</string>
+    <string name="nexo_tasks_clear">Ohne Datum</string>
+    <string name="nexo_tasks_done_button">Fertig</string>
+    <string name="nexo_tasks_more">Mehr Details</string>
+    <string name="nexo_tasks_suggested">%1$s · aus der Notiz gelesen</string>
+    <string name="nexo_tasks_read_hint">Titel (aus deiner Handschrift gelesen, änderbar)</string>
+    <string name="nexo_tasks_reading">Handschrift wird gelesen…</string>
+    <string name="nexo_tasks_every_hours">Alle %1$d Std.</string>
+    <string name="nexo_tasks_set_dated">An Aufgaben mit Datum erinnern</string>
+    <string name="nexo_tasks_set_dated_hint">Nach dem Plan unten</string>
+    <string name="nexo_tasks_set_undated">An Aufgaben ohne Datum erinnern</string>
+    <string name="nexo_tasks_set_undated_hint">Alle %1$d Std., gesammelt in einer Mitteilung</string>
+    <string name="nexo_tasks_set_insist">Bei Verspätung weiter erinnern</string>
+    <string name="nexo_tasks_set_insist_hint">Bis du sie als erledigt markierst</string>
+    <string name="nexo_tasks_set_hours">Erinnerungszeiten</string>
+    <string name="nexo_tasks_set_hours_hint">Von %1$s bis %2$s. Außerhalb warten Erinnerungen bis zum Morgen; die zur Fälligkeit kommt immer.</string>
+    <string name="nexo_tasks_set_start">Von</string>
+    <string name="nexo_tasks_set_end">Bis</string>
+    <string name="nexo_tasks_set_morning">Morgendliche Erinnerung</string>
+    <string name="nexo_tasks_set_plan">Erinnerungsplan nach Dringlichkeit</string>
+    <string name="nexo_tasks_plan_normal">Am Vortag, am Morgen des Tages und zur Fälligkeit. Überfällig: einmal täglich.</string>
+    <string name="nexo_tasks_plan_important">Zur Hälfte der Frist, 1 Woche, 2 Tage und 1 Tag vorher, morgens, 2 Std. vorher und zur Fälligkeit. Überfällig: alle 2 Std.</string>
+    <string name="nexo_tasks_plan_urgent">Zur Hälfte, 1 Woche, 5, 2 und 1 Tag vorher, morgens, 2 Std. und 30 Min. vorher und zur Fälligkeit. Überfällig: stündlich.</string>
+    <string name="nexo_tasks_set_permissions">System</string>
+    <string name="nexo_tasks_set_notifications">Benachrichtigungen</string>
+    <string name="nexo_tasks_set_notifications_on">Erlaubt</string>
+    <string name="nexo_tasks_set_exact">Pünktliche Erinnerungen</string>
+    <string name="nexo_tasks_set_sound">Ton und Vibration</string>
+    <string name="nexo_tasks_set_sound_hint">Jede Dringlichkeit hat einen eigenen Kanal in den Systemeinstellungen.</string>
+    <string name="nexo_tasks_set_background">Nexo im Hintergrund erinnern lassen</string>
+    <string name="nexo_tasks_set_background_hint">HarmonyOS beendet Apps, die es für inaktiv hält. Einstellungen › Akku › App-Start › Nexo › Manuell verwalten, und alle drei einschalten.</string>
+    <string name="nexo_tasks_open">Öffnen</string>
+    <string-array name="nexo_tasks_weekdays">
+        <item>Mo</item>
+        <item>Di</item>
+        <item>Mi</item>
+        <item>Do</item>
+        <item>Fr</item>
+        <item>Sa</item>
+        <item>So</item>
+    </string-array>
+    <string-array name="nexo_tasks_months">
+        <item>Jan.</item>
+        <item>Feb.</item>
+        <item>März</item>
+        <item>Apr.</item>
+        <item>Mai</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>Aug.</item>
+        <item>Sep.</item>
+        <item>Okt.</item>
+        <item>Nov.</item>
+        <item>Dez.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_mark">कार्य</string>
+    <string name="nexo_tasks_mark_done">पूरा</string>
+    <string name="nexo_tasks_create">कार्य बनाएँ</string>
+    <string name="nexo_tasks_channel_normal">कार्य: सामान्य</string>
+    <string name="nexo_tasks_channel_important">कार्य: महत्वपूर्ण</string>
+    <string name="nexo_tasks_channel_urgent">कार्य: अत्यावश्यक</string>
+    <string name="nexo_tasks_channel_undated">बिना तारीख वाले कार्य</string>
+    <string name="nexo_tasks_n_days">%1$d दिन में: %2$s</string>
+    <string name="nexo_tasks_n_tomorrow">कल: %1$s</string>
+    <string name="nexo_tasks_n_today">आज: %1$s</string>
+    <string name="nexo_tasks_n_hours">%1$d घंटे में: %2$s</string>
+    <string name="nexo_tasks_n_minutes">%1$d मिनट में: %2$s</string>
+    <string name="nexo_tasks_n_due">अभी देय: %1$s</string>
+    <string name="nexo_tasks_n_late">समय निकल गया: %1$s</string>
+    <string name="nexo_tasks_n_late_hours">%1$d घंटे से बाकी: %2$s</string>
+    <string name="nexo_tasks_n_reminder">रिमाइंडर: %1$s</string>
+    <string name="nexo_tasks_n_due_at">देय %1$s</string>
+    <string name="nexo_tasks_n_page">%1$s · पृ. %2$d</string>
+    <string name="nexo_tasks_n_done">पूरा</string>
+    <string name="nexo_tasks_n_later">1 घंटे बाद</string>
+    <string name="nexo_tasks_n_open">खोलें</string>
+    <string name="nexo_tasks_n_set_dates">तारीख दें</string>
+    <string name="nexo_tasks_n_digest_later">बाद में</string>
+    <string name="nexo_tasks_n_more">+%1$d और</string>
+    <plurals name="nexo_tasks_n_undated">
+        <item quantity="one">बिना तारीख का %1$d कार्य</item>
+        <item quantity="other">बिना तारीख के %1$d कार्य</item>
+    </plurals>
+</resources>

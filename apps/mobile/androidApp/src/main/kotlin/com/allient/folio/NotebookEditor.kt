@@ -315,6 +315,11 @@ internal fun NotebookEditor(
     var documentPanX by rememberSaveable { mutableFloatStateOf(0f) }
     val savedPage = notebook.pages[safeIndex]
     var page by remember(savedPage.id) { mutableStateOf(savedPage) }
+    // Nexo tasks written in this notebook: a label next to each, by page.
+    val nexoTasks = remember { com.maldolabs.nexo.tasks.NexoTasks.get(context) }
+    var taskCapture by remember { mutableStateOf<List<InkStroke>?>(null) }
+    var openTaskId by rememberSaveable { mutableStateOf<String?>(null) }
+    val taskMarks = com.maldolabs.nexo.tasks.rememberTaskMarks(nexoTasks, notebook.id) { openTaskId = it }
     var slideInPageId by remember { mutableStateOf<String?>(null) }
     val editingText = page.texts.firstOrNull { it.id == editingTextId }
     var undoStack by remember(savedPage.id) { mutableStateOf(emptyList<NotebookPage>()) }
@@ -1005,6 +1010,7 @@ internal fun NotebookEditor(
             CanvasAction.Arrange -> sheet = "arrange"
             CanvasAction.More -> sheet = "selection"
             CanvasAction.ToText -> { canvas?.flushInput(); sheet = "to text" }
+            CanvasAction.Task -> { canvas?.flushInput(); page.strokes.filter { it.id in selectedIds }.takeIf { it.isNotEmpty() }?.let { taskCapture = it } }
             CanvasAction.Edit -> if (page.blocks.any { it.id == selectedBlockId && it.kind == InkBlock.Table }) sheet = "table"
                 else page.blocks.firstOrNull { it.id == selectedBlockId && it.kind == InkBlock.Sticky }?.let { sheet = "note" }
                 ?: page.texts.firstOrNull { it.id == selectedObjectId && it.kind == "plain" }?.let { editingTextId = it.id; draft = it.text; sheet = "edit text" }
@@ -1020,6 +1026,16 @@ internal fun NotebookEditor(
         onTiltEnabled = { tiltCurveEnabled = it }, onTiltCurve = { tiltCurve = it },
         onDismiss = { sheet = null })
 
+    // Nexo tasks: the quick sheet of lasso → Create task, the task a page label opens, and the labels themselves.
+    val taskHost = com.maldolabs.nexo.tasks.rememberTasksHost(openOrigin = { origin ->
+        if (origin.notebookId != notebook.id) onNavigateNotebook(origin.notebookId, origin.pageId)
+        else notebook.pages.indexOfFirst { it.id == origin.pageId }.takeIf { it >= 0 }?.let { pageIndex = it }
+    })
+    taskCapture?.let { strokes ->
+        com.maldolabs.nexo.tasks.TaskCaptureSheet(notebook.id, notebook.title, page.id, pageIndex.coerceIn(0, notebook.pages.lastIndex) + 1, strokes,
+            canvas?.pageShape ?: HandwritingRecognizer.PORTRAIT_SHAPE, taskHost) { taskCapture = null; selectedIds = emptySet() }
+    }
+    openTaskId?.let { id -> com.maldolabs.nexo.tasks.TaskDetail(nexoTasks, taskHost, id) { openTaskId = null } }
     val dialog = sheet
     if (dialog != null && dialog !in listOf("pressure", "image", "pdf", "attachment")) {
         ToolDialog(editorSheetTitle(dialog), { sheet = null },
@@ -1876,7 +1892,7 @@ internal fun NotebookEditor(
                                             .padding(start = if (railBeside && !railOnRight) 0.dp else sheetMargin, end = if (railBeside && railOnRight) 0.dp else sheetMargin, top = sheetGap / 2, bottom = if (index == notebook.pages.lastIndex) sheetGap else sheetGap / 2)
                                             .then(if (sharedZoom) Modifier.background(Color(PagePaper.argb(model.paperColor))).border(1.dp, if (showPageBoundary) Color(0xFF8E8E8E) else Color(0xFFCBCBC6)) else Modifier)) {
                                         NotebookPageCanvas(
-                                            model = model, isActive = model.id == page.id,
+                                            model = model, isActive = model.id == page.id, taskMarks = taskMarks[model.id],
                                             pageHeight = if (sharedZoom) pageHeight * documentZoom else pageHeight,
                                             documentViewport = if (sharedZoom) Triple(pageShape, documentZoom, documentPanX) else null,
                                             penState = if (sharesPen) penState else null,
@@ -1998,6 +2014,7 @@ internal fun NotebookEditor(
                                         view.onGroupChanged = { updatedStrokes, updatedTexts, updatedImages, updatedBlocks -> applyPage(page.copy(strokes = updatedStrokes, texts = updatedTexts, images = updatedImages, blocks = updatedBlocks)) }
                                         view.zoomWindow = zoomBox; view.zoomWindowRatio = zoomRatio; view.onZoomWindowChanged = { zoomBox = it }
                                         view.eraserWidth = eraserWidth; view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.eraseHighlighterOnly = eraseHighlighterOnly; view.lassoKind = lassoKind
+                                        view.taskMarks = taskMarks[page.id]
                                         view.onEraseFinished = { if (autoReturnToPen) { selectedBrush = previousPen; mode = CanvasMode.Write } }
                                         view.layers = page.layers; view.activeLayerId = activeLayer; view.template = page.template; view.paperColor = page.paperColor
                                         view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = pinchToZoom
@@ -2325,6 +2342,7 @@ internal fun NotebookEditor(
 private fun NotebookPageCanvas(
     model: NotebookPage,
     isActive: Boolean,
+    taskMarks: com.maldolabs.nexo.tasks.TaskMarks?,
     pageHeight: androidx.compose.ui.unit.Dp,
     swipeEnabled: Boolean,
     stackedCanvas: Boolean,
@@ -2407,6 +2425,7 @@ private fun NotebookPageCanvas(
                 view.shapeWidth = shapeWidth; view.shapeLineStyle = shapeLineStyle; view.fillColor = fillColor
                 view.onColorPicked = onColorPicked; view.eraserMode = eraserMode; view.eraserWidth = eraserWidth
                 view.eraseActiveLayerOnly = eraseActiveLayerOnly; view.eraseHighlighterOnly = eraseHighlighterOnly; view.lassoKind = lassoKind
+                view.taskMarks = taskMarks
                 view.onEraseFinished = onEraseFinished
                 view.layers = model.layers; view.activeLayerId = activeLayerId; view.template = model.template; view.paperColor = model.paperColor
                 view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = pinchToZoom; view.singleFingerVerticalSwipe = swipeEnabled

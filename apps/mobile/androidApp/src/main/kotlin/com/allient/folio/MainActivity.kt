@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
         }
         // Recreation (rotation, process restore) or relaunch from Recents delivers the same intent again.
         val fromHistory = intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (savedInstanceState == null && !fromHistory) openViewIntent(intent)
+        if (savedInstanceState == null && !fromHistory && !com.maldolabs.nexo.tasks.TaskNavigation.handle(intent)) openViewIntent(intent)
     }
 
     /**
@@ -140,7 +140,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        openViewIntent(intent)
+        if (!com.maldolabs.nexo.tasks.TaskNavigation.handle(intent)) openViewIntent(intent)
     }
 
     override fun onResume() {
@@ -314,6 +314,16 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
         if (purge.changed(repository.notebooks, repository.library)) repository.saveAll(purge.notes, purge.library)
         reader.purgeTrash(now, homePreferences.trashRetentionDays, purge.removedFolderIds)
     }
+    // Nexo tasks: the Tasks section, its sidebar count, and tasks opened from a notification.
+    val nexoTasks = remember(context) { com.maldolabs.nexo.tasks.NexoTasks.get(context) }
+    val taskRequest by com.maldolabs.nexo.tasks.TaskNavigation.request.collectAsState()
+    var pendingTaskId by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(taskRequest) { if (taskRequest != null) { openNotebookId = null; showSettings = false } }
+    val tasksHost = com.maldolabs.nexo.tasks.rememberTasksHost(openOrigin = { origin ->
+        repository.notebooks.firstOrNull { it.id == origin.notebookId && it.deletedAt == 0L }?.let { repository.markOpened(it.id, origin.pageId); openNotebookId = it.id }
+    })
+    val allTasks by nexoTasks.tasks.collectAsState()
+    val tasksCount = remember(allTasks) { com.maldolabs.nexo.tasks.TaskGroups.attention(allTasks, System.currentTimeMillis(), com.maldolabs.nexo.tasks.LocalClock(com.maldolabs.nexo.tasks.TaskReminders.zone)) }
     val current = notebooks.firstOrNull { it.id == openNotebookId && it.deletedAt == 0L }
     BackHandler(enabled = current == null && homeBack != null && !importing) { homeBack?.invoke() }
     BackHandler(enabled = current != null && !importing) { openNotebookId = null }
@@ -403,6 +413,10 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                         onSaved = { id, photo -> repository.saveNotes(repository.notebooks.map { if (it.id == id) com.maldolabs.nexo.covers.CoverPhotos.withPhoto(it, photo) else it }) },
                         onError = { importError = it })
                     com.allient.folio.home.NotebookHome(
+                        tasksScreen = { onMenu -> com.maldolabs.nexo.tasks.TasksScreen(nexoTasks, tasksHost, onMenu, pendingTaskId) { pendingTaskId = null } },
+                        tasksCount = tasksCount,
+                        screenRequest = if (taskRequest != null) "tasks" else null,
+                        onScreenRequestHandled = { pendingTaskId = taskRequest?.ifEmpty { null }; com.maldolabs.nexo.tasks.TaskNavigation.request.value = null },
                         coverPhoto = { id, modifier -> repository.notebooks.firstOrNull { it.id == id }?.let(com.maldolabs.nexo.covers.CoverPhotos::of)?.let { com.maldolabs.nexo.covers.CoverPhotoImage(it.path, modifier) } },
                         onCoverPhoto = { id, source -> takeCoverPhoto(id, repository.notebooks.firstOrNull { it.id == id }?.infiniteCanvas == true, source) },
                         notebooks = notebooks.map { note -> com.allient.folio.home.HomeNotebook(

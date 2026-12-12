@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -11,6 +12,11 @@
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
     <!-- WorkManager declares it, but backups never run as a foreground service. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <!-- Nexo tasks: reminder notifications, at their exact time, re-planned after a restart. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Voice notes are optional: don't hide Folio on Play from tablets without a microphone. -->
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
@@ -130,6 +136,18 @@
                 <data android:mimeType="application/vnd.ms-powerpoint" />
             </intent-filter>
         </activity>
+        <!-- Nexo tasks: the reminder alarm, notification buttons, and restarts or clock changes. -->
+        <receiver android:name="com.maldolabs.nexo.tasks.TaskAlarmReceiver" android:exported="false" />
+        <receiver android:name="com.maldolabs.nexo.tasks.TaskActionReceiver" android:exported="false" />
+        <receiver android:name="com.maldolabs.nexo.tasks.TaskSystemReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

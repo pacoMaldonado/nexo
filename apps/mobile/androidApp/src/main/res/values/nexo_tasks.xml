@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_mark">Task</string>
+    <string name="nexo_tasks_mark_done">Done</string>
+    <string name="nexo_tasks_create">Create task</string>
+    <string name="nexo_tasks_channel_normal">Tasks: normal</string>
+    <string name="nexo_tasks_channel_important">Tasks: important</string>
+    <string name="nexo_tasks_channel_urgent">Tasks: urgent</string>
+    <string name="nexo_tasks_channel_undated">Tasks without a deadline</string>
+    <string name="nexo_tasks_n_days">In %1$d days: %2$s</string>
+    <string name="nexo_tasks_n_tomorrow">Tomorrow: %1$s</string>
+    <string name="nexo_tasks_n_today">Today: %1$s</string>
+    <string name="nexo_tasks_n_hours">In %1$d h: %2$s</string>
+    <string name="nexo_tasks_n_minutes">In %1$d min: %2$s</string>
+    <string name="nexo_tasks_n_due">Due now: %1$s</string>
+    <string name="nexo_tasks_n_late">Overdue: %1$s</string>
+    <string name="nexo_tasks_n_late_hours">Overdue by %1$d h: %2$s</string>
+    <string name="nexo_tasks_n_reminder">Reminder: %1$s</string>
+    <string name="nexo_tasks_n_due_at">Due %1$s</string>
+    <string name="nexo_tasks_n_page">%1$s · p. %2$d</string>
+    <string name="nexo_tasks_n_done">Done</string>
+    <string name="nexo_tasks_n_later">Remind in 1 h</string>
+    <string name="nexo_tasks_n_open">Open</string>
+    <string name="nexo_tasks_n_set_dates">Give them a date</string>
+    <string name="nexo_tasks_n_digest_later">Later</string>
+    <string name="nexo_tasks_n_more">+%1$d more</string>
+    <plurals name="nexo_tasks_n_undated">
+        <item quantity="one">%1$d task without a deadline</item>
+        <item quantity="other">%1$d tasks without a deadline</item>
+    </plurals>
+</resources>

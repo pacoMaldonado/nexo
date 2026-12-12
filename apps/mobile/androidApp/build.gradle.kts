@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.ksp)
 }
 
 // Firebase (Google Analytics, Crashlytics). google-services.json comes from the Firebase console and
@@ -17,6 +18,11 @@ if (googleServices.exists()) {
     // Dev builds (com.maldolabs.nexo.dev) never ship: no Firebase config is generated for them, so
     // Analytics and Crashlytics stay off and testing never reaches the real statistics.
     tasks.matching { it.name == "processDebugGoogleServices" }.configureEach { enabled = false }
+}
+
+ksp {
+    arg("room.schemaLocation", file("schemas").path)
+    arg("room.generateKotlin", "true")
 }
 
 kotlin {
@@ -67,6 +73,10 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
     implementation(libs.lucide.icons)
+    // Nexo tasks: its own Room database, apart from the notebooks.
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
 
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)

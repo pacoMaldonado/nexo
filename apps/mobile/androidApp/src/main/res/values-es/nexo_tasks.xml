@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_mark">Tarea</string>
+    <string name="nexo_tasks_mark_done">Hecha</string>
+    <string name="nexo_tasks_create">Crear tarea</string>
+    <string name="nexo_tasks_channel_normal">Tareas: normal</string>
+    <string name="nexo_tasks_channel_important">Tareas: importantes</string>
+    <string name="nexo_tasks_channel_urgent">Tareas: urgentes</string>
+    <string name="nexo_tasks_channel_undated">Tareas sin fecha</string>
+    <string name="nexo_tasks_n_days">En %1$d días: %2$s</string>
+    <string name="nexo_tasks_n_tomorrow">Mañana: %1$s</string>
+    <string name="nexo_tasks_n_today">Hoy: %1$s</string>
+    <string name="nexo_tasks_n_hours">En %1$d h: %2$s</string>
+    <string name="nexo_tasks_n_minutes">En %1$d min: %2$s</string>
+    <string name="nexo_tasks_n_due">Vence ahora: %1$s</string>
+    <string name="nexo_tasks_n_late">Vencida: %1$s</string>
+    <string name="nexo_tasks_n_late_hours">Vencida hace %1$d h: %2$s</string>
+    <string name="nexo_tasks_n_reminder">Recordatorio: %1$s</string>
+    <string name="nexo_tasks_n_due_at">Vence %1$s</string>
+    <string name="nexo_tasks_n_page">%1$s · pág. %2$d</string>
+    <string name="nexo_tasks_n_done">Hecha</string>
+    <string name="nexo_tasks_n_later">Posponer 1 h</string>
+    <string name="nexo_tasks_n_open">Abrir</string>
+    <string name="nexo_tasks_n_set_dates">Ponerles fecha</string>
+    <string name="nexo_tasks_n_digest_later">Más tarde</string>
+    <string name="nexo_tasks_n_more">y %1$d más</string>
+    <plurals name="nexo_tasks_n_undated">
+        <item quantity="one">%1$d tarea sin fecha</item>
+        <item quantity="other">%1$d tareas sin fecha</item>
+    </plurals>
+</resources>

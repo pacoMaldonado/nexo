@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import androidx.compose.ui.draw.drawWithContent
@@ -109,6 +110,8 @@ internal enum class InkIcon(val path: String) {
     /** Plus sized like [Next] (10 units tall) for the top-bar page controls. */
     PlusSmall("M12 7 V17 M7 12 H17"),
     Minus("M5 12 H19"),
+    // Nexo: Lucide square-check-big.
+    Task("M21 10.5 V19 A2 2 0 0 1 19 21 H5 A2 2 0 0 1 3 19 V5 A2 2 0 0 1 5 3 H17 M9 11 L12 14 L22 4"),
     ToText("M3 7 V5 A2 2 0 0 1 5 3 H7 M17 3 H19 A2 2 0 0 1 21 5 V7 M21 17 V19 A2 2 0 0 1 19 21 H17 M7 21 H5 A2 2 0 0 1 3 19 V17 M8 8 H16 M12 8 V17"),
     Search("M16 10 A6 6 0 1 1 4 10 A6 6 0 1 1 16 10 M15 15 L21 21"),
     Trash("M4 6 H20 M9 6 V3 H15 V6 M6 6 L7 21 H17 L18 6 M10 10 V17 M14 10 V17"),

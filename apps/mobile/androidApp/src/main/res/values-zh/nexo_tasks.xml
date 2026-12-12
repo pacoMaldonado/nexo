@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_mark">任务</string>
+    <string name="nexo_tasks_mark_done">已完成</string>
+    <string name="nexo_tasks_create">创建任务</string>
+    <string name="nexo_tasks_channel_normal">任务：普通</string>
+    <string name="nexo_tasks_channel_important">任务：重要</string>
+    <string name="nexo_tasks_channel_urgent">任务：紧急</string>
+    <string name="nexo_tasks_channel_undated">无截止日期的任务</string>
+    <string name="nexo_tasks_n_days">%1$d 天后：%2$s</string>
+    <string name="nexo_tasks_n_tomorrow">明天：%1$s</string>
+    <string name="nexo_tasks_n_today">今天：%1$s</string>
+    <string name="nexo_tasks_n_hours">%1$d 小时后：%2$s</string>
+    <string name="nexo_tasks_n_minutes">%1$d 分钟后：%2$s</string>
+    <string name="nexo_tasks_n_due">现在到期：%1$s</string>
+    <string name="nexo_tasks_n_late">已逾期：%1$s</string>
+    <string name="nexo_tasks_n_late_hours">已逾期 %1$d 小时：%2$s</string>
+    <string name="nexo_tasks_n_reminder">提醒：%1$s</string>
+    <string name="nexo_tasks_n_due_at">到期 %1$s</string>
+    <string name="nexo_tasks_n_page">%1$s · 第 %2$d 页</string>
+    <string name="nexo_tasks_n_done">完成</string>
+    <string name="nexo_tasks_n_later">1 小时后提醒</string>
+    <string name="nexo_tasks_n_open">打开</string>
+    <string name="nexo_tasks_n_set_dates">设置日期</string>
+    <string name="nexo_tasks_n_digest_later">稍后</string>
+    <string name="nexo_tasks_n_more">还有 %1$d 项</string>
+    <plurals name="nexo_tasks_n_undated">
+        <item quantity="one">%1$d 个无截止日期的任务</item>
+        <item quantity="other">%1$d 个无截止日期的任务</item>
+    </plurals>
+</resources>

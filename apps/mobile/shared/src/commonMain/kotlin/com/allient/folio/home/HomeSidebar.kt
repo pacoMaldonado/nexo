@@ -29,7 +29,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /** Library navigation. [current] is "home", "recent", "favorites", "trash", "preferences", "about" or "folder:<id>". */
 @Composable
-internal fun HomeSidebar(folders: List<NoteFolder>, current: String, trashCount: Int, modifier: Modifier, onSelect: (String) -> Unit, onCreateFolder: () -> Unit) {
+internal fun HomeSidebar(folders: List<NoteFolder>, current: String, trashCount: Int, modifier: Modifier, onSelect: (String) -> Unit, onCreateFolder: () -> Unit,
+    /** Nexo: shows Tasks under Notes, with the count of tasks that need attention; hidden when null. */
+    tasksCount: Int? = null) {
     var expanded by rememberSaveable { mutableStateOf(true) }
     Column(modifier.background(HomeSidebarBackground).padding(horizontal = 12.dp).testTag("home-sidebar")) {
         Row(Modifier.padding(start = 12.dp, top = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -38,6 +40,9 @@ internal fun HomeSidebar(folders: List<NoteFolder>, current: String, trashCount:
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             SidebarItem(Symbol.Notes, stringResource(Res.string.sidebar_notes), current == "home", { onSelect("home") }, tag = "notes")
+            if (tasksCount != null) SidebarItem(Symbol.Tasks, stringResource(Res.string.nexo_tasks_title), current == "tasks", { onSelect("tasks") }, tag = "tasks") {
+                if (tasksCount > 0) Text("$tasksCount", Modifier.padding(end = 8.dp), fontSize = 12.sp, color = LocalHomeStyle.current.accent, fontWeight = FontWeight.SemiBold)
+            }
             SidebarItem(Symbol.Folder, stringResource(Res.string.sidebar_folders), false, { expanded = !expanded }, tag = "folders") {
                 val createLabel = stringResource(Res.string.sidebar_create_folder)
                 val toggleLabel = stringResource(if (expanded) Res.string.sidebar_collapse_folders else Res.string.sidebar_expand_folders)

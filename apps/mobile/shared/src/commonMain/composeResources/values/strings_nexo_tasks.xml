@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_title">Tasks</string>
+    <string name="nexo_tasks_task">Task</string>
+    <string name="nexo_tasks_new">New task</string>
+    <string name="nexo_tasks_menu">Menu</string>
+    <string name="nexo_tasks_back">Back</string>
+    <string name="nexo_tasks_search">Search tasks</string>
+    <string name="nexo_tasks_settings">Task reminders</string>
+    <string name="nexo_tasks_view_date">By date</string>
+    <string name="nexo_tasks_view_notebook">By notebook</string>
+    <string name="nexo_tasks_view_project">By project</string>
+    <string name="nexo_tasks_filter_all">All</string>
+    <string name="nexo_tasks_overdue">Overdue</string>
+    <string name="nexo_tasks_undated">No deadline</string>
+    <string name="nexo_tasks_undated_hint">give them a date or tick them off</string>
+    <string name="nexo_tasks_undated_quick">Without a deadline it reminds you every %1$d h until you give it one.</string>
+    <string name="nexo_tasks_today">Today</string>
+    <string name="nexo_tasks_tomorrow">Tomorrow</string>
+    <string name="nexo_tasks_yesterday">Yesterday</string>
+    <string name="nexo_tasks_this_week">This week</string>
+    <string name="nexo_tasks_in_week">In a week</string>
+    <string name="nexo_tasks_later">Later</string>
+    <string name="nexo_tasks_done">Completed</string>
+    <string name="nexo_tasks_show_all_done">Show all (%1$d)</string>
+    <string name="nexo_tasks_show_less">Show less</string>
+    <string name="nexo_tasks_no_notebook">Not from a notebook</string>
+    <string name="nexo_tasks_no_project">No project</string>
+    <string name="nexo_tasks_empty">No tasks yet.</string>
+    <string name="nexo_tasks_empty_hint">Create one here, or circle a sentence with the lasso in a notebook and tap Create task.</string>
+    <string name="nexo_tasks_empty_filter">No task matches.</string>
+    <string name="nexo_tasks_mark_done">Mark as done</string>
+    <string name="nexo_tasks_mark_open">Mark as not done</string>
+    <string name="nexo_tasks_due_none">No deadline</string>
+    <string name="nexo_tasks_late_minutes">%1$d min ago</string>
+    <string name="nexo_tasks_late_hours">%1$d h ago</string>
+    <string name="nexo_tasks_late_days">%1$d days ago</string>
+    <string name="nexo_tasks_done_at">Done %1$s</string>
+    <string name="nexo_tasks_page">%1$s · p. %2$d</string>
+    <string name="nexo_tasks_notifications_off">Notifications are off for Nexo: no reminders will come.</string>
+    <string name="nexo_tasks_allow">Allow</string>
+    <string name="nexo_tasks_exact_off">Reminders may come a few minutes late.</string>
+    <string name="nexo_tasks_title_hint">What needs doing?</string>
+    <string name="nexo_tasks_notes_hint">Description (optional)</string>
+    <string name="nexo_tasks_due">Deadline</string>
+    <string name="nexo_tasks_urgency">Urgency</string>
+    <string name="nexo_tasks_normal">Normal</string>
+    <string name="nexo_tasks_important">Important</string>
+    <string name="nexo_tasks_urgent">Urgent</string>
+    <string name="nexo_tasks_project">Project</string>
+    <string name="nexo_tasks_new_project">+ New</string>
+    <string name="nexo_tasks_project_name">Project name</string>
+    <string name="nexo_tasks_project_options">Project options</string>
+    <string name="nexo_tasks_rename_project">Rename project</string>
+    <string name="nexo_tasks_delete_project">Delete project</string>
+    <string name="nexo_tasks_delete_project_question">Delete the project %1$s?</string>
+    <string name="nexo_tasks_delete_project_detail">Its tasks stay, without a project.</string>
+    <string name="nexo_tasks_tags">Tags</string>
+    <string name="nexo_tasks_tags_hint">#deliverable, call</string>
+    <string name="nexo_tasks_save">Save</string>
+    <string name="nexo_tasks_cancel">Cancel</string>
+    <string name="nexo_tasks_delete">Delete</string>
+    <string name="nexo_tasks_delete_question">Delete this task?</string>
+    <string name="nexo_tasks_delete_detail">This cannot be undone. The notebook does not change.</string>
+    <string name="nexo_tasks_change">Change</string>
+    <string name="nexo_tasks_when">When it reminds you</string>
+    <string name="nexo_tasks_when_detail">Worked out from the deadline and the urgency.</string>
+    <string name="nexo_tasks_when_undated">No deadline: it comes back in the reminder of undated tasks, every %1$d h.</string>
+    <string name="nexo_tasks_when_off">Reminders are off in Task reminders.</string>
+    <string name="nexo_tasks_after_normal">If it is not done by then: one reminder every morning.</string>
+    <string name="nexo_tasks_after_important">If it is not done by then: a reminder every 2 hours.</string>
+    <string name="nexo_tasks_after_urgent">If it is not done by then: a reminder every hour.</string>
+    <string name="nexo_tasks_open_notebook">Open in the notebook</string>
+    <string name="nexo_tasks_created">Created %1$s</string>
+    <string name="nexo_tasks_device">Written on %1$s</string>
+    <string name="nexo_tasks_completed">Done %1$s</string>
+    <string name="nexo_tasks_r_day">1 day left</string>
+    <string name="nexo_tasks_r_days">%1$d days left</string>
+    <string name="nexo_tasks_r_dayof">on the day</string>
+    <string name="nexo_tasks_r_hours">%1$d h left</string>
+    <string name="nexo_tasks_r_minutes">%1$d min left</string>
+    <string name="nexo_tasks_r_due">due</string>
+    <string name="nexo_tasks_pick_due">Deadline</string>
+    <string name="nexo_tasks_pick_date">Pick a date</string>
+    <string name="nexo_tasks_date">Date</string>
+    <string name="nexo_tasks_time">Time</string>
+    <string name="nexo_tasks_with_time">At a set time</string>
+    <string name="nexo_tasks_clear">No deadline</string>
+    <string name="nexo_tasks_done_button">Done</string>
+    <string name="nexo_tasks_more">More details</string>
+    <string name="nexo_tasks_suggested">%1$s · read from the note</string>
+    <string name="nexo_tasks_read_hint">Title (read from your handwriting, you can fix it)</string>
+    <string name="nexo_tasks_reading">Reading your handwriting…</string>
+    <string name="nexo_tasks_every_hours">Every %1$d h</string>
+    <string name="nexo_tasks_set_dated">Remind me of tasks with a deadline</string>
+    <string name="nexo_tasks_set_dated_hint">Following the plan below</string>
+    <string name="nexo_tasks_set_undated">Remind me of undated tasks</string>
+    <string name="nexo_tasks_set_undated_hint">Every %1$d h, all in one notification</string>
+    <string name="nexo_tasks_set_insist">Keep reminding when late</string>
+    <string name="nexo_tasks_set_insist_hint">Until you mark it as done</string>
+    <string name="nexo_tasks_set_hours">Reminder hours</string>
+    <string name="nexo_tasks_set_hours_hint">From %1$s to %2$s. Reminders outside these hours wait for the morning; the one at the deadline always comes.</string>
+    <string name="nexo_tasks_set_start">From</string>
+    <string name="nexo_tasks_set_end">Until</string>
+    <string name="nexo_tasks_set_morning">Morning reminder</string>
+    <string name="nexo_tasks_set_plan">Reminder plan by urgency</string>
+    <string name="nexo_tasks_plan_normal">The day before, the morning of the day and at the deadline. When late: once a day.</string>
+    <string name="nexo_tasks_plan_important">Halfway, a week, 2 days and 1 day before, the morning, 2 h before and at the deadline. When late: every 2 h.</string>
+    <string name="nexo_tasks_plan_urgent">Halfway, a week, 5, 2 and 1 day before, the morning, 2 h and 30 min before and at the deadline. When late: every hour.</string>
+    <string name="nexo_tasks_set_permissions">System</string>
+    <string name="nexo_tasks_set_notifications">Notifications</string>
+    <string name="nexo_tasks_set_notifications_on">Allowed</string>
+    <string name="nexo_tasks_set_exact">Reminders on time</string>
+    <string name="nexo_tasks_set_sound">Sound and vibration</string>
+    <string name="nexo_tasks_set_sound_hint">Each urgency has its own channel in the system settings.</string>
+    <string name="nexo_tasks_set_background">Let Nexo remind you in the background</string>
+    <string name="nexo_tasks_set_background_hint">HarmonyOS closes apps it thinks are idle. Settings › Battery › App launch › Nexo › Manage manually, and turn on all three.</string>
+    <string name="nexo_tasks_open">Open</string>
+    <string-array name="nexo_tasks_weekdays">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string-array name="nexo_tasks_months">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+</resources>

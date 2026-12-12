@@ -26,10 +26,12 @@ private const val ROTATE_HANDLE_DP = 40f
 /** Buttons of the bar shown next to a selection. Copy, Edit and More are handled by the editor. */
 internal enum class CanvasAction(val icon: InkIcon) {
     ToText(InkIcon.ToText), Cut(InkIcon.Cut), Copy(InkIcon.Copy), Paste(InkIcon.Paste), Edit(InkIcon.Rename), MirrorX(InkIcon.FlipHorizontal), MirrorY(InkIcon.FlipVertical),
-    RotateLeft(InkIcon.Rotate), Rotate(InkIcon.RotateRight), Fill(InkIcon.Fill), Arrange(InkIcon.BringFront), Delete(InkIcon.Trash), More(InkIcon.More);
+    RotateLeft(InkIcon.Rotate), Rotate(InkIcon.RotateRight), Fill(InkIcon.Fill), Arrange(InkIcon.BringFront), Delete(InkIcon.Trash), More(InkIcon.More),
+    /** Nexo: turns the selected handwriting into a task. */
+    Task(InkIcon.Task);
 
     /** Clipboard, styling and the full menu live in the editor; the canvas only reports them. */
-    val handledByEditor get() = this in setOf(ToText, Cut, Copy, Paste, Edit, Fill, Arrange, More)
+    val handledByEditor get() = this in setOf(ToText, Cut, Copy, Paste, Edit, Fill, Arrange, More, Task)
 }
 
 internal enum class CanvasMode { Write, Lasso, MoveSelection, Shape, Pan, FreeZoom, Fill, Objects, ColorPicker, ZoomWindow }
@@ -249,7 +251,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
     /** Whether the editor's clipboard holds ink, so the bar offers Paste. */
     var canPaste = false
         set(value) { if (field != value) { field = value; invalidate() } }
-    private val strokeActions get() = listOfNotNull(CanvasAction.ToText, CanvasAction.Copy, CanvasAction.Paste.takeIf { canPaste },
+    private val strokeActions get() = listOfNotNull(CanvasAction.ToText, CanvasAction.Task, CanvasAction.Copy, CanvasAction.Paste.takeIf { canPaste },
         CanvasAction.MirrorX, CanvasAction.MirrorY, CanvasAction.RotateLeft, CanvasAction.Rotate, CanvasAction.Fill, CanvasAction.Delete, CanvasAction.More)
     private fun blockActions(block: InkBlock) = if (block.kind == InkBlock.Sticky) listOf(CanvasAction.Edit, CanvasAction.Arrange, CanvasAction.Delete) else listOf(CanvasAction.Edit, CanvasAction.Fill, CanvasAction.Arrange, CanvasAction.Delete)
     private fun objectActions() = listOfNotNull(CanvasAction.Edit.takeIf { selectedObjectIsText }, CanvasAction.Copy, CanvasAction.Cut,
@@ -323,6 +325,9 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
     var eraseActiveLayerOnly = true
     /** Nexo: the eraser leaves everything but highlighter strokes alone. */
     var eraseHighlighterOnly = false
+    /** Nexo: labels next to handwriting that became a task; drawn over the page, a tap opens the task. */
+    var taskMarks: com.maldolabs.nexo.tasks.TaskMarks? = null
+        set(value) { if (field !== value) { field = value; invalidate() } }
     var onEraseFinished: () -> Unit = {}
     val hasPendingEdits: Boolean get() = editBaseline != null || dragBaseline != null || objectsBaseline != null || blocksBaseline != null || groupBase != null
     var activeLayerId: String = "ink"
@@ -1167,6 +1172,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
         eraserCursor?.takeIf { brush.eraser && eraserMode != EraserMode.Lasso }?.let {
             canvas.drawCircle(it.x * width, it.y * documentHeight, eraserWidth * width / 1200f, selectionPaint)
         }
+        taskMarks?.takeIf { !it.isEmpty }?.draw(canvas, width.toFloat(), documentHeight.toFloat(), zoomValue, resources.displayMetrics.density, Color.rgb(47, 122, 104))
         canvas.restore()
         if (ruler.visible) RulerRenderer.draw(canvas, ruler, width, height, resources.displayMetrics.density, resources.displayMetrics.xdpi / 2.54f * zoomValue)
         // A sticky note dragged past the edge: a bar on that edge says letting go moves it to the next page.
@@ -1189,6 +1195,8 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) palmGesture = false
             return true
         }
+        taskMarks?.let { marks -> if (!marks.isEmpty && marks.touch(event, ::position, width.toFloat(), documentHeight.toFloat(), zoomValue, resources.displayMetrics.density,
+            com.maldolabs.nexo.tasks.TaskMarks.slop(context))) return true }
         if (ruler.visible && handleRulerTouch(event)) { penState?.grabbed = true; return true }
         if (infiniteCanvas) {
             when (event.actionMasked) {

@@ -87,7 +87,7 @@ internal enum class Symbol(val icon: ImageVector) {
     Search(Lucide.Search), Menu(Lucide.Menu), Back(Lucide.ArrowLeft), Plus(Lucide.Plus), Close(Lucide.X), More(Lucide.Menu),
     Download(Lucide.Download), Sidebar(Lucide.PanelLeft), ChevronDown(Lucide.ChevronDown), Smartphone(Lucide.Smartphone), ChevronRight(Lucide.ChevronRight),
     Check(Lucide.Check), Gear(Lucide.Settings), Info(Lucide.Info), Book(Lucide.BookOpen), Notes(Lucide.NotebookText),
-    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink), Cover(Lucide.Palette),
+    Dots(Lucide.EllipsisVertical), Select(Lucide.SquareCheck), Open(Lucide.ExternalLink), Cover(Lucide.Palette), Tasks(Lucide.ListTodo),
     // Create menu: one distinct icon per action.
     NewNotebook(Lucide.NotebookPen), NewCanvas(Lucide.Infinity), NewFolder(Lucide.FolderPlus),
     ImportBook(Lucide.BookPlus), ImportAsNotebook(Lucide.FileInput), ImportBackup(Lucide.ArchiveRestore),
@@ -153,6 +153,10 @@ fun NotebookHome(
     /** Nexo: draws a notebook's own cover photo (by notebook id), and takes a new one (id, "gallery" or "camera"). */
     coverPhoto: (@Composable (String, Modifier) -> Unit)? = null, onCoverPhoto: ((String, String) -> Unit)? = null,
     now: () -> Long = { 0L }, formatDate: (Long) -> String = { "" }, appVersion: String = "",
+    /** Nexo: the Tasks section (given the library menu opener on narrow screens) and its sidebar count; hidden when null. */
+    tasksScreen: (@Composable (onMenu: (() -> Unit)?) -> Unit)? = null, tasksCount: Int = 0,
+    /** Nexo: a screen to show now ("tasks"), from a notification; [onScreenRequestHandled] clears it. */
+    screenRequest: String? = null, onScreenRequestHandled: () -> Unit = {},
 ) {
     var screen by rememberSaveable { mutableStateOf("home") }
     var viewName by rememberSaveable { mutableStateOf(HomeView.Home.name) }
@@ -206,6 +210,7 @@ fun NotebookHome(
     // Resolved when shown, so the message is in the current app language.
     var notice by remember { mutableStateOf<(@Composable () -> String)?>(null) }
     val exitSelection = { selecting = false; selected = emptySet() }
+    LaunchedEffect(screenRequest) { if (screenRequest != null) { if (screenRequest == "tasks" && tasksScreen != null) screen = "tasks"; drawerOpen = false; onScreenRequestHandled() } }
     DisposableEffect(screen, folderId, searchMode, tag, drawerOpen, selecting, view, dragArmedId) {
         onBackAction(when {
             drawerOpen -> ({ drawerOpen = false })
@@ -307,19 +312,19 @@ fun NotebookHome(
     BoxWithConstraints(Modifier.fillMaxSize().background(HomeBackground).onGloballyPositioned { rootOrigin = it.boundsInRoot().topLeft }) {
         val wide = maxWidth >= 720.dp
         val screenWidth = maxWidth
-        val sidebarShown = wide && sidebarPinned && screen in setOf("home", "trash", "preferences", "about")
+        val sidebarShown = wide && sidebarPinned && screen in setOf("home", "trash", "preferences", "about", "tasks")
         val compactBar = (if (sidebarShown) maxWidth - 265.dp else maxWidth) < 560.dp
         LaunchedEffect(wide) { if (wide) drawerOpen = false }
         val sidebarKey = when {
-            screen == "trash" || screen == "preferences" || screen == "about" -> screen
+            screen == "trash" || screen == "preferences" || screen == "about" || screen == "tasks" -> screen
             currentFolder != null -> "folder:${currentFolder.id}"
             view == HomeView.Recent -> "recent"; view == HomeView.Favorites -> "favorites"; else -> "home"
         }
         val sidebar: @Composable (Modifier) -> Unit = { modifier ->
-            HomeSidebar(folders, sidebarKey, trashItems.size, modifier, onCreateFolder = { drawerOpen = false; editedFolderId = null; folderDialog = true }, onSelect = { key ->
+            HomeSidebar(folders, sidebarKey, trashItems.size, modifier, tasksCount = if (tasksScreen != null) tasksCount else null, onCreateFolder = { drawerOpen = false; editedFolderId = null; folderDialog = true }, onSelect = { key ->
                 drawerOpen = false; exitSelection(); searchMode = ""; search = ""; tag = null; dragArmedId = null; notice = null
                 when {
-                    key == "trash" || key == "preferences" || key == "about" -> changeScreen(key)
+                    key == "trash" || key == "preferences" || key == "about" || key == "tasks" -> changeScreen(key)
                     key.startsWith("folder:") -> { screen = "home"; viewName = HomeView.Home.name; folderId = key.removePrefix("folder:") }
                     else -> { screen = "home"; folderId = null; viewName = when (key) { "recent" -> HomeView.Recent; "favorites" -> HomeView.Favorites; else -> HomeView.Home }.name }
                 }
@@ -363,6 +368,7 @@ fun NotebookHome(
                     }, onBack = { changeScreen("home") }, onRestore = { onRestore(it.kind, it.id) }, onDelete = { onDeleteForever(it.kind, setOf(it.id)) }, onEmpty = onEmptyTrash)
                     "preferences" -> PreferencesScreen(preferences, onPreferencesChange, onBack = { changeScreen("home") }, onOpenBackup = onOpenSettings, onOpenPen = onOpenPenSettings)
                     "about" -> AboutScreen(appVersion, onBack = { changeScreen("home") })
+                    "tasks" -> tasksScreen?.invoke(if (sidebarShown) null else ({ drawerOpen = true }))
                     else -> Column(Modifier.fillMaxSize()) {
                         if (selecting) Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp).testTag("selection-bar"), verticalAlignment = Alignment.CenterVertically) {
                             // Phones get icon actions so the selected count keeps room next to five buttons.
@@ -624,7 +630,7 @@ fun NotebookHome(
                 }
             }
         }
-        if (!wide && drawerOpen && screen in setOf("home", "trash", "preferences", "about")) {
+        if ((!wide || !sidebarShown) && drawerOpen && screen in setOf("home", "trash", "preferences", "about", "tasks")) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .28f)).clickable(onClickLabel = stringResource(Res.string.home_close_sidebar)) { drawerOpen = false })
             Surface(Modifier.fillMaxHeight().widthIn(max = 300.dp).fillMaxWidth(.84f), shadowElevation = 8.dp, color = HomeSidebarBackground) { sidebar(Modifier.fillMaxSize()) }
         }

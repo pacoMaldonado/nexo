@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_tasks_title">कार्य</string>
+    <string name="nexo_tasks_task">कार्य</string>
+    <string name="nexo_tasks_new">नया कार्य</string>
+    <string name="nexo_tasks_menu">मेनू</string>
+    <string name="nexo_tasks_back">वापस</string>
+    <string name="nexo_tasks_search">कार्य खोजें</string>
+    <string name="nexo_tasks_settings">कार्य रिमाइंडर</string>
+    <string name="nexo_tasks_view_date">तारीख से</string>
+    <string name="nexo_tasks_view_notebook">नोटबुक से</string>
+    <string name="nexo_tasks_view_project">प्रोजेक्ट से</string>
+    <string name="nexo_tasks_filter_all">सभी</string>
+    <string name="nexo_tasks_overdue">समय निकल गया</string>
+    <string name="nexo_tasks_undated">बिना तारीख</string>
+    <string name="nexo_tasks_undated_hint">तारीख दें या पूरा करें</string>
+    <string name="nexo_tasks_undated_quick">बिना तारीख के, यह हर %1$d घंटे याद दिलाएगा जब तक आप तारीख न दें।</string>
+    <string name="nexo_tasks_today">आज</string>
+    <string name="nexo_tasks_tomorrow">कल</string>
+    <string name="nexo_tasks_yesterday">बीता कल</string>
+    <string name="nexo_tasks_this_week">इस सप्ताह</string>
+    <string name="nexo_tasks_in_week">एक सप्ताह में</string>
+    <string name="nexo_tasks_later">बाद में</string>
+    <string name="nexo_tasks_done">पूरे हुए</string>
+    <string name="nexo_tasks_show_all_done">सभी देखें (%1$d)</string>
+    <string name="nexo_tasks_show_less">कम दिखाएँ</string>
+    <string name="nexo_tasks_no_notebook">नोटबुक के बिना</string>
+    <string name="nexo_tasks_no_project">कोई प्रोजेक्ट नहीं</string>
+    <string name="nexo_tasks_empty">अभी कोई कार्य नहीं।</string>
+    <string name="nexo_tasks_empty_hint">यहाँ बनाएँ, या नोटबुक में लैसो से वाक्य घेरकर कार्य बनाएँ पर टैप करें।</string>
+    <string name="nexo_tasks_empty_filter">कोई कार्य मेल नहीं खाता।</string>
+    <string name="nexo_tasks_mark_done">पूरा चिह्नित करें</string>
+    <string name="nexo_tasks_mark_open">अधूरा चिह्नित करें</string>
+    <string name="nexo_tasks_due_none">बिना तारीख</string>
+    <string name="nexo_tasks_late_minutes">%1$d मिनट पहले</string>
+    <string name="nexo_tasks_late_hours">%1$d घंटे पहले</string>
+    <string name="nexo_tasks_late_days">%1$d दिन पहले</string>
+    <string name="nexo_tasks_done_at">पूरा %1$s</string>
+    <string name="nexo_tasks_page">%1$s · पृ. %2$d</string>
+    <string name="nexo_tasks_notifications_off">Nexo की सूचनाएँ बंद हैं: कोई रिमाइंडर नहीं आएगा।</string>
+    <string name="nexo_tasks_allow">अनुमति दें</string>
+    <string name="nexo_tasks_exact_off">रिमाइंडर कुछ मिनट देर से आ सकते हैं।</string>
+    <string name="nexo_tasks_title_hint">क्या करना है?</string>
+    <string name="nexo_tasks_notes_hint">विवरण (वैकल्पिक)</string>
+    <string name="nexo_tasks_due">अंतिम तिथि</string>
+    <string name="nexo_tasks_urgency">तात्कालिकता</string>
+    <string name="nexo_tasks_normal">सामान्य</string>
+    <string name="nexo_tasks_important">महत्वपूर्ण</string>
+    <string name="nexo_tasks_urgent">अत्यावश्यक</string>
+    <string name="nexo_tasks_project">प्रोजेक्ट</string>
+    <string name="nexo_tasks_new_project">+ नया</string>
+    <string name="nexo_tasks_project_name">प्रोजेक्ट का नाम</string>
+    <string name="nexo_tasks_project_options">प्रोजेक्ट विकल्प</string>
+    <string name="nexo_tasks_rename_project">प्रोजेक्ट का नाम बदलें</string>
+    <string name="nexo_tasks_delete_project">प्रोजेक्ट हटाएँ</string>
+    <string name="nexo_tasks_delete_project_question">प्रोजेक्ट %1$s हटाएँ?</string>
+    <string name="nexo_tasks_delete_project_detail">इसके कार्य बने रहेंगे, बिना प्रोजेक्ट के।</string>
+    <string name="nexo_tasks_tags">टैग</string>
+    <string name="nexo_tasks_tags_hint">#डिलीवरी, कॉल</string>
+    <string name="nexo_tasks_save">सहेजें</string>
+    <string name="nexo_tasks_cancel">रद्द करें</string>
+    <string name="nexo_tasks_delete">हटाएँ</string>
+    <string name="nexo_tasks_delete_question">यह कार्य हटाएँ?</string>
+    <string name="nexo_tasks_delete_detail">इसे पूर्ववत नहीं किया जा सकता। नोटबुक नहीं बदलेगी।</string>
+    <string name="nexo_tasks_change">बदलें</string>
+    <string name="nexo_tasks_when">कब याद दिलाएगा</string>
+    <string name="nexo_tasks_when_detail">अंतिम तिथि और तात्कालिकता से तय।</string>
+    <string name="nexo_tasks_when_undated">बिना तारीख: बिना तारीख वाले कार्यों के रिमाइंडर में हर %1$d घंटे आएगा।</string>
+    <string name="nexo_tasks_when_off">कार्य रिमाइंडर में रिमाइंडर बंद हैं।</string>
+    <string name="nexo_tasks_after_normal">तब तक पूरा न हो तो: हर सुबह एक रिमाइंडर।</string>
+    <string name="nexo_tasks_after_important">तब तक पूरा न हो तो: हर 2 घंटे एक रिमाइंडर।</string>
+    <string name="nexo_tasks_after_urgent">तब तक पूरा न हो तो: हर घंटे एक रिमाइंडर।</string>
+    <string name="nexo_tasks_open_notebook">नोटबुक में खोलें</string>
+    <string name="nexo_tasks_created">बनाया %1$s</string>
+    <string name="nexo_tasks_device">%1$s पर लिखा</string>
+    <string name="nexo_tasks_completed">पूरा %1$s</string>
+    <string name="nexo_tasks_r_day">1 दिन बाकी</string>
+    <string name="nexo_tasks_r_days">%1$d दिन बाकी</string>
+    <string name="nexo_tasks_r_dayof">उसी दिन</string>
+    <string name="nexo_tasks_r_hours">%1$d घंटे बाकी</string>
+    <string name="nexo_tasks_r_minutes">%1$d मिनट बाकी</string>
+    <string name="nexo_tasks_r_due">अंतिम समय</string>
+    <string name="nexo_tasks_pick_due">अंतिम तिथि</string>
+    <string name="nexo_tasks_pick_date">तारीख चुनें</string>
+    <string name="nexo_tasks_date">तारीख</string>
+    <string name="nexo_tasks_time">समय</string>
+    <string name="nexo_tasks_with_time">तय समय पर</string>
+    <string name="nexo_tasks_clear">बिना तारीख</string>
+    <string name="nexo_tasks_done_button">हो गया</string>
+    <string name="nexo_tasks_more">और विवरण</string>
+    <string name="nexo_tasks_suggested">%1$s · नोट से पढ़ा</string>
+    <string name="nexo_tasks_read_hint">शीर्षक (आपकी लिखावट से पढ़ा, बदल सकते हैं)</string>
+    <string name="nexo_tasks_reading">आपकी लिखावट पढ़ी जा रही है…</string>
+    <string name="nexo_tasks_every_hours">हर %1$d घंटे</string>
+    <string name="nexo_tasks_set_dated">तारीख वाले कार्य याद दिलाएँ</string>
+    <string name="nexo_tasks_set_dated_hint">नीचे दी गई योजना के अनुसार</string>
+    <string name="nexo_tasks_set_undated">बिना तारीख वाले कार्य याद दिलाएँ</string>
+    <string name="nexo_tasks_set_undated_hint">हर %1$d घंटे, एक ही सूचना में</string>
+    <string name="nexo_tasks_set_insist">देर होने पर याद दिलाते रहें</string>
+    <string name="nexo_tasks_set_insist_hint">जब तक आप पूरा चिह्नित न करें</string>
+    <string name="nexo_tasks_set_hours">रिमाइंडर का समय</string>
+    <string name="nexo_tasks_set_hours_hint">%1$s से %2$s तक। इसके बाहर रिमाइंडर सुबह तक रुकते हैं; अंतिम समय वाला हमेशा आता है।</string>
+    <string name="nexo_tasks_set_start">से</string>
+    <string name="nexo_tasks_set_end">तक</string>
+    <string name="nexo_tasks_set_morning">सुबह का रिमाइंडर</string>
+    <string name="nexo_tasks_set_plan">तात्कालिकता के अनुसार योजना</string>
+    <string name="nexo_tasks_plan_normal">एक दिन पहले, उस दिन सुबह और अंतिम समय पर। देर होने पर: दिन में एक बार।</string>
+    <string name="nexo_tasks_plan_important">आधे समय पर, 1 सप्ताह, 2 दिन और 1 दिन पहले, सुबह, 2 घंटे पहले और अंतिम समय पर। देर होने पर: हर 2 घंटे।</string>
+    <string name="nexo_tasks_plan_urgent">आधे समय पर, 1 सप्ताह, 5, 2 और 1 दिन पहले, सुबह, 2 घंटे और 30 मिनट पहले और अंतिम समय पर। देर होने पर: हर घंटे।</string>
+    <string name="nexo_tasks_set_permissions">सिस्टम</string>
+    <string name="nexo_tasks_set_notifications">सूचनाएँ</string>
+    <string name="nexo_tasks_set_notifications_on">अनुमति है</string>
+    <string name="nexo_tasks_set_exact">समय पर रिमाइंडर</string>
+    <string name="nexo_tasks_set_sound">ध्वनि और कंपन</string>
+    <string name="nexo_tasks_set_sound_hint">हर तात्कालिकता का सिस्टम सेटिंग्स में अपना चैनल है।</string>
+    <string name="nexo_tasks_set_background">Nexo को बैकग्राउंड में याद दिलाने दें</string>
+    <string name="nexo_tasks_set_background_hint">HarmonyOS निष्क्रिय ऐप बंद कर देता है। सेटिंग्स › बैटरी › ऐप लॉन्च › Nexo › मैन्युअल रूप से प्रबंधित करें, और तीनों चालू करें।</string>
+    <string name="nexo_tasks_open">खोलें</string>
+    <string-array name="nexo_tasks_weekdays">
+        <item>सोम</item>
+        <item>मंगल</item>
+        <item>बुध</item>
+        <item>गुरु</item>
+        <item>शुक्र</item>
+        <item>शनि</item>
+        <item>रवि</item>
+    </string-array>
+    <string-array name="nexo_tasks_months">
+        <item>जन॰</item>
+        <item>फ़र॰</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुल॰</item>
+        <item>अग॰</item>
+        <item>सित॰</item>
+        <item>अक्तू॰</item>
+        <item>नव॰</item>
+        <item>दिस॰</item>
+    </string-array>
+</resources>
