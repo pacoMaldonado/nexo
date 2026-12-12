@@ -58,6 +58,7 @@
     <string name="nexo_tasks_tags">Schlagwörter</string>
     <string name="nexo_tasks_tags_hint">#lieferung, anrufen</string>
     <string name="nexo_tasks_save">Speichern</string>
+    <string name="nexo_tasks_save_task">Aufgabe speichern</string>
     <string name="nexo_tasks_cancel">Abbrechen</string>
     <string name="nexo_tasks_delete">Löschen</string>
     <string name="nexo_tasks_delete_question">Diese Aufgabe löschen?</string>

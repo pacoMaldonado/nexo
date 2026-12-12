@@ -24,7 +24,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -84,12 +91,10 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
     }
     val style = LocalHomeStyle.current
     Dialog(onDismissRequest = ::close, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
-        Surface(Modifier.fillMaxSize().imePadding().testTag("task-editor"), color = TaskColors.Background) {
-            Column(Modifier.fillMaxSize()) {
-                TopBack(stringResource(if (isNew) Res.string.nexo_tasks_new else Res.string.nexo_tasks_task), ::close) {
-                    if (!isNew) TextButton(onClick = { confirmDelete = true }, Modifier.testTag("task-delete")) { Text(stringResource(Res.string.nexo_tasks_delete), color = TaskColors.Urgent) }
-                    TextButton(onClick = ::close, enabled = title.isNotBlank(), modifier = Modifier.testTag("task-save")) { Text(stringResource(Res.string.nexo_tasks_save), color = style.accent, fontWeight = FontWeight.SemiBold) }
-                }
+        // Full screen: kept clear of the status bar and the camera cutout, whose corner covered the old Save button.
+        Surface(Modifier.fillMaxSize().testTag("task-editor"), color = TaskColors.Background) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
+                TopBack(stringResource(if (isNew) Res.string.nexo_tasks_new else Res.string.nexo_tasks_task), ::close)
                 Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)
                     .widthIn(max = 720.dp)) {
                     Row(verticalAlignment = Alignment.Top) {
@@ -143,6 +148,19 @@ internal fun TaskEditor(task: NexoTask, isNew: Boolean, projects: List<TaskProje
                             task.completedAt?.let { add(stringResource(Res.string.nexo_tasks_completed, format.moment(it, true, now))) }
                         }
                         Text(meta.joinToString("\n"), Modifier.padding(top = 14.dp, start = 4.dp), fontSize = 12.sp, color = TaskColors.Muted, lineHeight = 18.sp)
+                    }
+                }
+                // Save and Delete stay at the foot of the form, large and away from the screen corners.
+                HorizontalDivider(color = TaskColors.Line)
+                Row(Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    if (!isNew) OutlinedButton(onClick = { confirmDelete = true }, Modifier.height(56.dp).testTag("task-delete"), shape = RoundedCornerShape(28.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, TaskColors.Urgent)) {
+                        Text(stringResource(Res.string.nexo_tasks_delete), color = TaskColors.Urgent, fontSize = 15.sp)
+                    }
+                    Button(onClick = ::close, enabled = title.isNotBlank(), modifier = Modifier.weight(1f).height(56.dp).testTag("task-save"), shape = RoundedCornerShape(28.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = style.accent)) {
+                        Text(stringResource(Res.string.nexo_tasks_save_task), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

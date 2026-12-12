@@ -58,6 +58,7 @@
     <string name="nexo_tasks_tags">Tags</string>
     <string name="nexo_tasks_tags_hint">#deliverable, call</string>
     <string name="nexo_tasks_save">Save</string>
+    <string name="nexo_tasks_save_task">Save task</string>
     <string name="nexo_tasks_cancel">Cancel</string>
     <string name="nexo_tasks_delete">Delete</string>
     <string name="nexo_tasks_delete_question">Delete this task?</string>

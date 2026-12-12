@@ -58,6 +58,7 @@
     <string name="nexo_tasks_tags">Etiquetas</string>
     <string name="nexo_tasks_tags_hint">#entregavel, ligar</string>
     <string name="nexo_tasks_save">Salvar</string>
+    <string name="nexo_tasks_save_task">Salvar tarefa</string>
     <string name="nexo_tasks_cancel">Cancelar</string>
     <string name="nexo_tasks_delete">Excluir</string>
     <string name="nexo_tasks_delete_question">Excluir esta tarefa?</string>

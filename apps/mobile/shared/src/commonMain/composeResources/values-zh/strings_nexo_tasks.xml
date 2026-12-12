@@ -58,6 +58,7 @@
     <string name="nexo_tasks_tags">标签</string>
     <string name="nexo_tasks_tags_hint">#交付, 电话</string>
     <string name="nexo_tasks_save">保存</string>
+    <string name="nexo_tasks_save_task">保存任务</string>
     <string name="nexo_tasks_cancel">取消</string>
     <string name="nexo_tasks_delete">删除</string>
     <string name="nexo_tasks_delete_question">删除此任务？</string>
