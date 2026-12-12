@@ -142,7 +142,20 @@ class ReaderActivity : AppCompatActivity() {
             catch (error: OutOfMemoryError) { AppAnalytics.recordError(error, "reader-open"); engineError = getString(R.string.reader_error_memory_open) }
             finally { engineLoading = false }
         }
-        setContent { val appStyle = HomePreferencesStore(this).read(); val accent = folioAccent(appStyle.accent); MaterialTheme(shapes = folioShapes(appStyle.corners), colorScheme = if (themeName == "Dark") darkColorScheme(primary = Color.White, onPrimary = Color.Black, secondary = Color.LightGray, secondaryContainer = Color.DarkGray) else lightColorScheme(primary = FolioBrand.Ink, secondary = FolioBrand.Muted, secondaryContainer = accent.soft, onSecondaryContainer = FolioBrand.Ink, tertiary = accent.primary, surfaceContainerHigh = androidx.compose.ui.graphics.lerp(Color.White, accent.soft, .6f), surface = Color.White, onSurface = FolioBrand.Ink, surfaceContainerLow = Color.White), typography = folioTypography()) { androidx.compose.runtime.CompositionLocalProvider(LocalPenThreshold provides PenSettings.thresholdState.floatValue) { ReaderContent() } } }
+        setContent {
+            val appStyle = HomePreferencesStore(this).read()
+            // Nexo: the palette reaches the reader through FolioTheme; its chrome stays quiet (ink as primary, the palette's
+            // container for the selected state and its primary colour as the accent). The dark reading theme keeps its own scheme.
+            FolioTheme(appStyle, com.maldolabs.nexo.design.SystemPalette.keys(this)) {
+                val c = com.maldolabs.nexo.design.NexoTheme.colors
+                MaterialTheme(shapes = folioShapes(appStyle.corners), colorScheme = if (themeName == "Dark") darkColorScheme(primary = Color.White, onPrimary = Color.Black, secondary = Color.LightGray, secondaryContainer = Color.DarkGray)
+                    else lightColorScheme(primary = c.onSurface, secondary = c.onSurfaceVariant, secondaryContainer = c.primaryContainer, onSecondaryContainer = c.onPrimaryContainer, tertiary = c.primary,
+                        surfaceContainerHigh = androidx.compose.ui.graphics.lerp(c.surface, c.primaryContainer, .6f), surface = c.surface, onSurface = c.onSurface, surfaceContainerLow = c.surface,
+                        outline = c.outline, outlineVariant = c.outlineVariant, error = c.error, errorContainer = c.errorContainer, onErrorContainer = c.onErrorContainer), typography = folioTypography()) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalPenThreshold provides PenSettings.thresholdState.floatValue) { ReaderContent() }
+                }
+            }
+        }
     }
     // API 36+ displays may ignore app orientation requests even at phone-sized
     // window widths (for example a resized tablet). Follow the display to avoid letterboxing.

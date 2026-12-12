@@ -133,12 +133,15 @@ internal fun ReaderContrastRow(label: String, value: Int, maximum: Int, kind: St
     icon: @Composable (tint: Color) -> Unit,
 ) {
     val ink = MaterialTheme.colorScheme.onSurface
+    // Nexo: the active control sits on the palette's container (Material's navigation indicator) instead of an ink pill.
+    val activeFill = MaterialTheme.colorScheme.secondaryContainer
+    val activeInk = MaterialTheme.colorScheme.onSecondaryContainer
     Column(modifier.testTag("reader-${stableControlSlug(tag)}").heightIn(min = 50.dp).clickable(enabled, role = Role.Button, onClick = onClick)
         .semantics(mergeDescendants = true) { contentDescription = label; selected = active },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Box(Modifier.padding(bottom = 1.dp).size(width = 38.dp, height = 28.dp).clip(RoundedCornerShape(14.dp))
-            .background(if (active) ink else Color.Transparent), contentAlignment = Alignment.Center) {
-            icon(if (!enabled) ink.copy(alpha = .3f) else if (active) MaterialTheme.colorScheme.surface else ink)
+            .background(if (active) activeFill else Color.Transparent), contentAlignment = Alignment.Center) {
+            icon(if (!enabled) ink.copy(alpha = .3f) else if (active) activeInk else ink)
         }
         Text(label, fontSize = 10.5.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = ink.copy(alpha = if (enabled) 1f else .3f))
@@ -200,21 +203,22 @@ internal fun readerBrushes(presets: List<BrushStyle>, selected: BrushStyle): Lis
     return (saved + listOfNotNull(extra)).map { ReaderBrushSlot(readerPenLabel(it), it) }
 }
 
-/** [ReaderAction]'s compact layout for drawing tools: the selected tool gets a sage pill and a sage label. */
+/** [ReaderAction]'s compact layout for drawing tools: the selected tool gets a pill and a label in the palette's primary colour. */
 @Composable private fun ReaderToolAction(
     label: String, tag: String, description: String, modifier: Modifier, active: Boolean,
     onClick: () -> Unit, onLongClick: (() -> Unit)? = null, icon: @Composable (tint: Color) -> Unit,
 ) {
     val ink = MaterialTheme.colorScheme.onSurface
+    val sage = com.maldolabs.nexo.design.NexoTheme.colors.primary
     Column(modifier.testTag(tag).heightIn(min = 50.dp).combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick)
         .semantics(mergeDescendants = true) { contentDescription = description; selected = active },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Box(Modifier.padding(bottom = 1.dp).size(width = 38.dp, height = 28.dp).clip(RoundedCornerShape(14.dp))
-            .background(if (active) FolioBrand.Sage.copy(alpha = .16f) else Color.Transparent)
-            .then(if (active) Modifier.border(1.5.dp, FolioBrand.Sage, RoundedCornerShape(14.dp)) else Modifier),
-            contentAlignment = Alignment.Center) { icon(if (active) FolioBrand.Sage else ink) }
+            .background(if (active) sage.copy(alpha = .16f) else Color.Transparent)
+            .then(if (active) Modifier.border(1.5.dp, sage, RoundedCornerShape(14.dp)) else Modifier),
+            contentAlignment = Alignment.Center) { icon(if (active) sage else ink) }
         Text(label, fontSize = 10.5.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            color = if (active) FolioBrand.Sage else ink, fontWeight = if (active) FontWeight.SemiBold else null)
+            color = if (active) sage else ink, fontWeight = if (active) FontWeight.SemiBold else null)
     }
 }
 

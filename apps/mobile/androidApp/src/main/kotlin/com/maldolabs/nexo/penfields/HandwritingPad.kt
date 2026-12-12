@@ -78,13 +78,13 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private val Card = Color(0xFFF6F1E6)
+private val Card: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.surfaceContainerLow
 private val Paper = Color.White
 private val Ink: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurface
 private val Muted: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.onSurfaceVariant
 private val Line: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.outlineVariant
 private val Sage: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primary
-private val SageSoft = Color(0xFFDCEBE5)
+private val SageSoft: androidx.compose.ui.graphics.Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() = NexoTheme.colors.primaryContainer
 
 /** Pen rest before a line is read: long enough to dot an i, short enough to feel immediate. */
 private const val READ_AFTER_MS = 650L

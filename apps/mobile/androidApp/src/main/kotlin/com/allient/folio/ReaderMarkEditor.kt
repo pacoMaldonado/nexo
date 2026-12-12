@@ -85,7 +85,7 @@ internal fun ReaderMarkEditor(
     onSave: () -> Unit, onDelete: () -> Unit, onCancel: () -> Unit,
 ) {
     val ink = MaterialTheme.colorScheme.onSurface
-    val sage = Color(0xFF2F7A68)
+    val sage = MaterialTheme.colorScheme.tertiary
     Dialog(onDismissRequest = onCancel, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         FolioDialogSurface(Modifier.padding(16.dp).widthIn(max = 380.dp).fillMaxWidth().testTag("reader-mark-editor")) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -117,8 +117,8 @@ internal fun ReaderMarkEditor(
                 }
                 // Actions
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onDelete, colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFFB3261E)), modifier = Modifier.testTag("reader-mark-delete")) {
-                        InkSymbol(InkIcon.Trash, Modifier.size(18.dp), Color(0xFFB3261E)); Text(stringResource(R.string.reader_delete), Modifier.padding(start = 6.dp))
+                    TextButton(onClick = onDelete, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("reader-mark-delete")) {
+                        InkSymbol(InkIcon.Trash, Modifier.size(18.dp), MaterialTheme.colorScheme.error); Text(stringResource(R.string.reader_delete), Modifier.padding(start = 6.dp))
                     }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = onCancel) { Text(stringResource(R.string.reader_cancel), color = ink) }

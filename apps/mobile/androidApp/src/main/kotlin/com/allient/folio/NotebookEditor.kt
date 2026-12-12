@@ -1791,7 +1791,7 @@ internal fun NotebookEditor(
         Column(Modifier.fillMaxSize()) {
             if (!focusMode) {
                 if (showNoteTabs) androidx.compose.material3.MaterialTheme(colorScheme = androidx.compose.material3.lightColorScheme(
-                    primary = ChromeInk, onSurface = ChromeInk, surface = NexoTheme.colors.surfaceContainerLow, secondaryContainer = com.allient.folio.FolioBrand.SageSoft,
+                    primary = ChromeInk, onSurface = ChromeInk, surface = NexoTheme.colors.surfaceContainerLow, secondaryContainer = NexoTheme.colors.primaryContainer,
                     surfaceVariant = Color(0xFFE2E6E4), surfaceContainerHigh = NexoTheme.colors.surfaceContainerLow, onSurfaceVariant = ChromeMuted,
                 )) {
                     DocumentTabs(recentNotes, notebook.id,

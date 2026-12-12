@@ -334,7 +334,7 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
         Surface(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).semantics { testTagsAsResourceId = true }, color = Color.White) {
             when {
                 repository.loading -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    CircularProgressIndicator(color = FolioBrand.Sage)
+                    CircularProgressIndicator(color = com.maldolabs.nexo.design.NexoTheme.colors.primary)
                     Text(stringResource(R.string.main_opening), Modifier.padding(top = 18.dp))
                 }
                 repository.loadError != null -> Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -588,7 +588,7 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                 Dialog(onDismissRequest = {}, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
                     FolioDialogSurface {
                         Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            CircularProgressIndicator(color = FolioBrand.Sage)
+                            CircularProgressIndicator(color = com.maldolabs.nexo.design.NexoTheme.colors.primary)
                             Text(stringResource(R.string.main_importing_document), Modifier.padding(top = 20.dp))
                             Text(stringResource(R.string.main_large_pdfs), Modifier.padding(top = 8.dp), fontSize = 12.sp, color = ChromeMuted)
                         }
