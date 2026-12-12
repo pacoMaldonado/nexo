@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import android.annotation.SuppressLint
@@ -108,7 +109,7 @@ class LiveBoardActivity : ComponentActivity() {
         mapper = PenPressureMapper(this)
         web = createWebView()
         setContent {
-            FolioTheme(HomePreferencesStore(this).read()) {
+            FolioTheme(HomePreferencesStore(this).read(), com.maldolabs.nexo.design.SystemPalette.keys(this)) {
                 val view = web
                 if (view == null) WebViewMissingScreen(onUpdate = ::openWebViewUpdate, onClose = ::finish)
                 else LiveBoards(store, view, mapper, intent.getStringExtra(EXTRA_BOARD_ID), loadState, loadAttempt, onLoadEvent = ::onLoadEvent,

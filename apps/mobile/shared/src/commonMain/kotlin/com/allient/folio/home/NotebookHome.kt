@@ -157,6 +157,10 @@ fun NotebookHome(
     tasksScreen: (@Composable (onMenu: (() -> Unit)?) -> Unit)? = null, tasksCount: Int = 0,
     /** Nexo: a screen to show now ("tasks"), from a notification; [onScreenRequestHandled] clears it. */
     screenRequest: String? = null, onScreenRequestHandled: () -> Unit = {},
+    /** Nexo: the device's colours (Preferences › Colour palette › From the system); the option is hidden when null. */
+    systemPalette: com.maldolabs.nexo.design.PaletteKeys? = null,
+    /** Nexo: picks one palette colour; the String is the colour's name, for the dialog title. */
+    paletteColourPicker: (@Composable (initial: Int, title: String, onDismiss: () -> Unit, onApply: (Int) -> Unit) -> Unit)? = null,
 ) {
     var screen by rememberSaveable { mutableStateOf("home") }
     var viewName by rememberSaveable { mutableStateOf(HomeView.Home.name) }
@@ -225,7 +229,7 @@ fun NotebookHome(
         })
         onDispose { onBackAction(null) }
     }
-    val style = homeStyle(preferences)
+    val style = homeStyle(preferences, com.maldolabs.nexo.design.NexoTheme.colors)
     val liveNotes = notebooks.filter { it.deletedAt == 0L }
     val liveBooks = books.filter { it.deletedAt == 0L }
     val folders = settings.activeFolders
@@ -366,7 +370,8 @@ fun NotebookHome(
                             else -> settings.folders.firstOrNull { it.id == item.id }?.let { FolderArtwork(it.color, it.style, Modifier.fillMaxWidth(.85f).aspectRatio(1.35f)) }
                         }
                     }, onBack = { changeScreen("home") }, onRestore = { onRestore(it.kind, it.id) }, onDelete = { onDeleteForever(it.kind, setOf(it.id)) }, onEmpty = onEmptyTrash)
-                    "preferences" -> PreferencesScreen(preferences, onPreferencesChange, onBack = { changeScreen("home") }, onOpenBackup = onOpenSettings, onOpenPen = onOpenPenSettings)
+                    "preferences" -> PreferencesScreen(preferences, onPreferencesChange, onBack = { changeScreen("home") }, onOpenBackup = onOpenSettings, onOpenPen = onOpenPenSettings,
+                        systemPalette = systemPalette, colourPicker = paletteColourPicker)
                     "about" -> AboutScreen(appVersion, onBack = { changeScreen("home") })
                     "tasks" -> tasksScreen?.invoke(if (sidebarShown) null else ({ drawerOpen = true }))
                     else -> Column(Modifier.fillMaxSize()) {

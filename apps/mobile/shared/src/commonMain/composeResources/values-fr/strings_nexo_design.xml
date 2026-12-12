@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_design_palette">Palette de couleurs</string>
+    <string name="nexo_design_palette_detail">Les couleurs de toute l’app : boutons, menus, tâches, éditeur et lecteur. Vos pages gardent leur papier et leur encre.</string>
+    <string name="nexo_design_palette_salvia">Sauge</string>
+    <string name="nexo_design_palette_ocean">Océan</string>
+    <string name="nexo_design_palette_indigo">Indigo</string>
+    <string name="nexo_design_palette_lavender">Lavande</string>
+    <string name="nexo_design_palette_rose">Rose</string>
+    <string name="nexo_design_palette_terracotta">Terre cuite</string>
+    <string name="nexo_design_palette_amber">Ambre</string>
+    <string name="nexo_design_palette_forest">Forêt</string>
+    <string name="nexo_design_palette_graphite">Graphite</string>
+    <string name="nexo_design_palette_system">Du système</string>
+    <string name="nexo_design_palette_custom">Personnalisée</string>
+    <string name="nexo_design_custom_title">Vos couleurs : touchez-en une pour la changer</string>
+    <string name="nexo_design_contrast_warning">La couleur du texte se lit mal sur le fond. Nexo en utilise une lisible si besoin ; choisissez un texte plus foncé ou un fond plus clair.</string>
+    <string name="nexo_design_key_primary">Principale</string>
+    <string name="nexo_design_key_secondary">Secondaire</string>
+    <string name="nexo_design_key_tertiary">Tertiaire</string>
+    <string name="nexo_design_key_urgent">Urgent et en retard</string>
+    <string name="nexo_design_key_soon">Bientôt dû</string>
+    <string name="nexo_design_key_done">Terminé</string>
+    <string name="nexo_design_key_background">Fond</string>
+    <string name="nexo_design_key_surface">Surface (cartes)</string>
+    <string name="nexo_design_key_text">Texte</string>
+    <string name="nexo_design_key_outline">Contour</string>
+    <string name="nexo_design_preview">Aperçu</string>
+    <string name="nexo_design_preview_button">Enregistrer</string>
+    <string name="nexo_design_preview_chip">Carnets</string>
+    <string name="nexo_design_preview_title">Envoyer le manuel</string>
+    <string name="nexo_design_preview_detail">Réunion client · p. 3</string>
+    <string name="nexo_design_preview_late">En retard</string>
+    <string name="nexo_design_preview_soon">Demain</string>
+    <string name="nexo_design_preview_done">Faite</string>
+    <string name="nexo_design_preview_extra">#livrable</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_design_palette">Paleta de cores</string>
+    <string name="nexo_design_palette_detail">As cores de todo o app: botões, menus, tarefas, editor e leitor. Suas páginas mantêm o papel e a tinta.</string>
+    <string name="nexo_design_palette_salvia">Sálvia</string>
+    <string name="nexo_design_palette_ocean">Oceano</string>
+    <string name="nexo_design_palette_indigo">Índigo</string>
+    <string name="nexo_design_palette_lavender">Lavanda</string>
+    <string name="nexo_design_palette_rose">Rosa</string>
+    <string name="nexo_design_palette_terracotta">Terracota</string>
+    <string name="nexo_design_palette_amber">Âmbar</string>
+    <string name="nexo_design_palette_forest">Floresta</string>
+    <string name="nexo_design_palette_graphite">Grafite</string>
+    <string name="nexo_design_palette_system">Do sistema</string>
+    <string name="nexo_design_palette_custom">Personalizada</string>
+    <string name="nexo_design_custom_title">Suas cores: toque para mudar</string>
+    <string name="nexo_design_contrast_warning">A cor do texto fica difícil de ler no fundo. O Nexo usa uma legível onde precisa; escolha um texto mais escuro ou um fundo mais claro.</string>
+    <string name="nexo_design_key_primary">Primária</string>
+    <string name="nexo_design_key_secondary">Secundária</string>
+    <string name="nexo_design_key_tertiary">Terciária</string>
+    <string name="nexo_design_key_urgent">Urgente e atrasado</string>
+    <string name="nexo_design_key_soon">Vence em breve</string>
+    <string name="nexo_design_key_done">Concluído</string>
+    <string name="nexo_design_key_background">Fundo</string>
+    <string name="nexo_design_key_surface">Superfície (cartões)</string>
+    <string name="nexo_design_key_text">Texto</string>
+    <string name="nexo_design_key_outline">Contorno</string>
+    <string name="nexo_design_preview">Prévia</string>
+    <string name="nexo_design_preview_button">Salvar</string>
+    <string name="nexo_design_preview_chip">Cadernos</string>
+    <string name="nexo_design_preview_title">Enviar manual do usuário</string>
+    <string name="nexo_design_preview_detail">Reunião com cliente · pág. 3</string>
+    <string name="nexo_design_preview_late">Atrasada</string>
+    <string name="nexo_design_preview_soon">Amanhã</string>
+    <string name="nexo_design_preview_done">Concluída</string>
+    <string name="nexo_design_preview_extra">#entregavel</string>
+</resources>

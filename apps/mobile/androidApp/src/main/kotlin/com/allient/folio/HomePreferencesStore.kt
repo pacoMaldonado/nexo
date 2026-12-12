@@ -25,13 +25,17 @@ internal class HomePreferencesStore(private val context: Context) {
             trashRetentionDays = preferences.getInt(RETENTION, defaults.trashRetentionDays).takeIf { it in setOf(0, 7, 30) } ?: defaults.trashRetentionDays,
             // The language lives with the platform (AppLocales), so Android 13's per-app setting and this one stay the same.
             language = AppLocales.choice(context),
+            palette = preferences.getString(PALETTE, null).orEmpty(),
+            customColors = preferences.getString(PALETTE_CUSTOM, null).orEmpty().split(',').mapNotNull { it.trim().toLongOrNull(16) }
+                .takeIf { it.size == com.maldolabs.nexo.design.PaletteKeys.KEYS.size }.orEmpty(),
         )
     }
 
     fun write(value: HomePreferences) {
         preferences.edit().putString(ACCENT, value.accent).putString(CORNERS, value.corners).putString(VIEW, value.viewMode)
             .putString(SORT, value.sort).putBoolean(FULLSCREEN, value.startFullscreen).putBoolean(INK_SEARCH, value.searchHandwriting).putInt(RETENTION, value.trashRetentionDays)
-            .putBoolean(SHOW_COVERS, value.showCovers).apply()
+            .putBoolean(SHOW_COVERS, value.showCovers).putString(PALETTE, value.palette)
+            .putString(PALETTE_CUSTOM, value.customColors.joinToString(",") { it.toString(16) }).apply()
         com.maldolabs.nexo.penfields.PenFieldInput.setEnabled(context, value.penInFields)
     }
 
@@ -44,6 +48,8 @@ internal class HomePreferencesStore(private val context: Context) {
         const val FULLSCREEN = "start_fullscreen"
         private const val INK_SEARCH = "search-handwriting"
         private const val SHOW_COVERS = "nexo-show-covers"
+        private const val PALETTE = "nexo-palette"
+        private const val PALETTE_CUSTOM = "nexo-palette-custom"
         const val RETENTION = "trash_retention_days"
     }
 }

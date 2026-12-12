@@ -102,6 +102,10 @@ data class HomePreferences(
     val showCovers: Boolean = true,
     /** Nexo: a pen tap on a text field opens a writing pad instead of the keyboard. Stored by the platform. */
     val penInFields: Boolean = true,
+    /** Nexo: colour palette id (com.maldolabs.nexo.design.NexoPalettes), "" = the one matching [accent]. */
+    val palette: String = "",
+    /** Nexo: the ten key colours of the custom palette (ARGB), empty until edited. */
+    val customColors: List<Long> = emptyList(),
 )
 
 /** [id] is stored; [name] is the English fallback, the UI shows [accentName]. */
@@ -120,12 +124,14 @@ val AccentPresets = listOf(
 val CornerStyles = listOf("sharp" to "Sharp", "rounded" to "Rounded", "soft" to "Soft")
 
 @Immutable data class HomeStyle(val accent: Color, val soft: Color, val card: Dp, val item: Dp, val pill: Dp)
-fun homeStyle(preferences: HomePreferences): HomeStyle {
-    val preset = AccentPresets.firstOrNull { it.id == preferences.accent } ?: AccentPresets.first()
+/** Library style: the palette's primary colours (Nexo: from [colors], the theme in use) and the corner sizes. */
+fun homeStyle(preferences: HomePreferences, colors: com.maldolabs.nexo.design.NexoColors = com.maldolabs.nexo.design.NexoColors.from(
+    com.maldolabs.nexo.design.NexoPalettes.resolve(preferences.palette, preferences.accent, preferences.customColors, null))): HomeStyle {
+    val accent = colors.primary; val soft = colors.primaryContainer
     return when (preferences.corners) {
-        "sharp" -> HomeStyle(preset.primary, preset.soft, 3.dp, 4.dp, 6.dp)
-        "soft" -> HomeStyle(preset.primary, preset.soft, 24.dp, 22.dp, 28.dp)
-        else -> HomeStyle(preset.primary, preset.soft, 14.dp, 12.dp, 22.dp)
+        "sharp" -> HomeStyle(accent, soft, 3.dp, 4.dp, 6.dp)
+        "soft" -> HomeStyle(accent, soft, 24.dp, 22.dp, 28.dp)
+        else -> HomeStyle(accent, soft, 14.dp, 12.dp, 22.dp)
     }
 }
 val LocalHomeStyle = staticCompositionLocalOf { homeStyle(HomePreferences()) }

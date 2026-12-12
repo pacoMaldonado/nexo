@@ -329,7 +329,8 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
     BackHandler(enabled = current != null && !importing) { openNotebookId = null }
     BackHandler(enabled = showSettings && !importing) { showSettings = false }
 
-    FolioTheme(homePreferences) {
+    val systemPalette = remember(context) { com.maldolabs.nexo.design.SystemPalette.keys(context) }
+    FolioTheme(homePreferences, systemPalette) {
         Surface(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).semantics { testTagsAsResourceId = true }, color = Color.White) {
             when {
                 repository.loading -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -413,6 +414,8 @@ private fun FolioApp(repository: NotebookViewModel, backup: LocalBackupViewModel
                         onSaved = { id, photo -> repository.saveNotes(repository.notebooks.map { if (it.id == id) com.maldolabs.nexo.covers.CoverPhotos.withPhoto(it, photo) else it }) },
                         onError = { importError = it })
                     com.allient.folio.home.NotebookHome(
+                        systemPalette = systemPalette,
+                        paletteColourPicker = { initial, title, onDismiss, onApply -> BrushColorPicker(initial, onDismiss, onApply, title = title) },
                         tasksScreen = { onMenu -> com.maldolabs.nexo.tasks.TasksScreen(nexoTasks, tasksHost, onMenu, pendingTaskId) { pendingTaskId = null } },
                         tasksCount = tasksCount,
                         screenRequest = if (taskRequest != null) "tasks" else null,

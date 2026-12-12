@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,6 +18,11 @@ import com.allient.folio.home.AccentPresets
 import com.allient.folio.home.HomePreferences
 import com.allient.folio.home.LocalHomeStyle
 import com.allient.folio.home.homeStyle
+import androidx.compose.runtime.remember
+import com.maldolabs.nexo.design.LocalNexoColors
+import com.maldolabs.nexo.design.NexoColors
+import com.maldolabs.nexo.design.NexoPalettes
+import com.maldolabs.nexo.design.PaletteKeys
 
 /**
  * The one place that turns the user's Preferences (accent colour and corner style) into the app's Material theme,
@@ -45,11 +51,17 @@ fun folioShapes(corners: String): Shapes = when (corners) {
     else -> Shapes(RoundedCornerShape(8.dp), RoundedCornerShape(12.dp), RoundedCornerShape(16.dp), RoundedCornerShape(24.dp), RoundedCornerShape(28.dp))
 }
 
+/**
+ * Nexo: the palette's colour roles ([NexoColors], from the ten keys of the chosen palette; [system] are the device's
+ * colours where it has them) become the Material colour scheme and [LocalNexoColors] for Nexo's own roles.
+ */
 @Composable
-fun FolioTheme(preferences: HomePreferences, content: @Composable () -> Unit) {
-    val accent = folioAccent(preferences.accent)
-    MaterialTheme(colorScheme = folioColorScheme(accent), shapes = folioShapes(preferences.corners), typography = folioTypography()) {
-        CompositionLocalProvider(LocalHomeStyle provides homeStyle(preferences), content = content)
+fun FolioTheme(preferences: HomePreferences, system: PaletteKeys? = null, content: @Composable () -> Unit) {
+    val keys = NexoPalettes.resolve(preferences.palette, preferences.accent, preferences.customColors, system)
+    val colors = remember(keys) { NexoColors.from(keys) }
+    val scheme = remember(colors) { colors.toColorScheme() }
+    MaterialTheme(colorScheme = scheme, shapes = folioShapes(preferences.corners), typography = folioTypography()) {
+        CompositionLocalProvider(LocalNexoColors provides colors, LocalHomeStyle provides homeStyle(preferences, colors), content = content)
     }
 }
 

@@ -198,26 +198,10 @@ internal fun PreferenceSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
         uncheckedTrackColor = HomeHairline, uncheckedBorderColor = HomeLine, uncheckedThumbColor = Color.White))
 }
 
-/** The accent colours as round swatches; the chosen one has a ring in its own colour. */
 @Composable
-private fun AccentSwatches(selected: String, onSelect: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        AccentPresets.forEach { preset ->
-            val chosen = preset.id == selected
-            val name = accentName(preset)
-            Box(Modifier.size(44.dp).clip(CircleShape).border(if (chosen) 2.dp else 0.dp, if (chosen) preset.primary else Color.Transparent, CircleShape)
-                .selectable(chosen, role = Role.RadioButton) { onSelect(preset.id) }.padding(5.dp).testTag("accent-${preset.id}")
-                .semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
-                Box(Modifier.fillMaxSize().clip(CircleShape).background(preset.primary), contentAlignment = Alignment.Center) {
-                    if (chosen) HomeSymbol(Symbol.Check, Modifier.size(16.dp), tint = Color.White)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-internal fun PreferencesScreen(value: HomePreferences, onChange: (HomePreferences) -> Unit, onBack: () -> Unit, onOpenBackup: () -> Unit, onOpenPen: (() -> Unit)? = null) {
+internal fun PreferencesScreen(value: HomePreferences, onChange: (HomePreferences) -> Unit, onBack: () -> Unit, onOpenBackup: () -> Unit, onOpenPen: (() -> Unit)? = null,
+                               systemPalette: com.maldolabs.nexo.design.PaletteKeys? = null,
+                               colourPicker: (@Composable (initial: Int, title: String, onDismiss: () -> Unit, onApply: (Int) -> Unit) -> Unit)? = null) {
     val style = LocalHomeStyle.current
     var confirmReset by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(HomeBackground).testTag("preferences-screen")) {
@@ -263,8 +247,10 @@ internal fun PreferencesScreen(value: HomePreferences, onChange: (HomePreference
                     }
                 }
                 PreferenceGroup(stringResource(Res.string.prefs_group_appearance)) {
-                    PreferenceRow(stringResource(Res.string.prefs_accent_title), stringResource(Res.string.prefs_accent_detail),
-                        below = { AccentSwatches(value.accent) { onChange(value.copy(accent = it)) } })
+                    // Nexo: ready palettes, the system's colours and a custom palette replace the single accent colour.
+                    com.maldolabs.nexo.design.PaletteSettings(value.palette, value.accent, value.customColors, systemPalette, colourPicker) { palette, custom ->
+                        onChange(value.copy(palette = palette, customColors = custom))
+                    }
                     PreferenceDivider()
                     PreferenceRow(stringResource(Res.string.prefs_corners_title), stringResource(Res.string.prefs_corners_detail)) {
                         PreferenceSelect(CornerStyles.map { (id, _) -> id to cornerStyleName(id) }, value.corners, "pref-corners", "corners") { onChange(value.copy(corners = it)) }

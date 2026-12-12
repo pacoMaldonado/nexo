@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_design_palette">रंग पैलेट</string>
+    <string name="nexo_design_palette_detail">पूरे ऐप के रंग: बटन, मेनू, कार्य, संपादक और रीडर। आपके पन्नों का कागज़ और स्याही नहीं बदलते।</string>
+    <string name="nexo_design_palette_salvia">सेज</string>
+    <string name="nexo_design_palette_ocean">सागर</string>
+    <string name="nexo_design_palette_indigo">नील</string>
+    <string name="nexo_design_palette_lavender">लैवेंडर</string>
+    <string name="nexo_design_palette_rose">गुलाबी</string>
+    <string name="nexo_design_palette_terracotta">टेराकोटा</string>
+    <string name="nexo_design_palette_amber">एम्बर</string>
+    <string name="nexo_design_palette_forest">वन</string>
+    <string name="nexo_design_palette_graphite">ग्रेफाइट</string>
+    <string name="nexo_design_palette_system">सिस्टम से</string>
+    <string name="nexo_design_palette_custom">अपनी</string>
+    <string name="nexo_design_custom_title">आपके रंग: बदलने के लिए टैप करें</string>
+    <string name="nexo_design_contrast_warning">पृष्ठभूमि पर टेक्स्ट का रंग पढ़ना कठिन है। Nexo ज़रूरत पर पढ़ने योग्य रंग लेता है; गहरा टेक्स्ट या हल्की पृष्ठभूमि चुनें।</string>
+    <string name="nexo_design_key_primary">मुख्य</string>
+    <string name="nexo_design_key_secondary">द्वितीयक</string>
+    <string name="nexo_design_key_tertiary">तृतीयक</string>
+    <string name="nexo_design_key_urgent">अत्यावश्यक और देर</string>
+    <string name="nexo_design_key_soon">जल्द देय</string>
+    <string name="nexo_design_key_done">पूरा</string>
+    <string name="nexo_design_key_background">पृष्ठभूमि</string>
+    <string name="nexo_design_key_surface">सतह (कार्ड)</string>
+    <string name="nexo_design_key_text">टेक्स्ट</string>
+    <string name="nexo_design_key_outline">रूपरेखा</string>
+    <string name="nexo_design_preview">पूर्वावलोकन</string>
+    <string name="nexo_design_preview_button">सहेजें</string>
+    <string name="nexo_design_preview_chip">नोटबुक</string>
+    <string name="nexo_design_preview_title">उपयोगकर्ता मैनुअल भेजें</string>
+    <string name="nexo_design_preview_detail">क्लाइंट मीटिंग · पृ. 3</string>
+    <string name="nexo_design_preview_late">देर</string>
+    <string name="nexo_design_preview_soon">कल</string>
+    <string name="nexo_design_preview_done">पूरा</string>
+    <string name="nexo_design_preview_extra">#डिलीवरी</string>
+</resources>

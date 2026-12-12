@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_design_palette">配色方案</string>
+    <string name="nexo_design_palette_detail">整个应用的颜色：按钮、菜单、任务、编辑器和阅读器。页面的纸张和墨迹保持不变。</string>
+    <string name="nexo_design_palette_salvia">鼠尾草</string>
+    <string name="nexo_design_palette_ocean">海洋</string>
+    <string name="nexo_design_palette_indigo">靛蓝</string>
+    <string name="nexo_design_palette_lavender">薰衣草</string>
+    <string name="nexo_design_palette_rose">玫瑰</string>
+    <string name="nexo_design_palette_terracotta">赤陶</string>
+    <string name="nexo_design_palette_amber">琥珀</string>
+    <string name="nexo_design_palette_forest">森林</string>
+    <string name="nexo_design_palette_graphite">石墨</string>
+    <string name="nexo_design_palette_system">跟随系统</string>
+    <string name="nexo_design_palette_custom">自定义</string>
+    <string name="nexo_design_custom_title">你的颜色：点按即可更改</string>
+    <string name="nexo_design_contrast_warning">文字颜色在背景上不易阅读。Nexo 会在需要时改用易读的颜色；请选择更深的文字或更浅的背景。</string>
+    <string name="nexo_design_key_primary">主色</string>
+    <string name="nexo_design_key_secondary">次要色</string>
+    <string name="nexo_design_key_tertiary">第三色</string>
+    <string name="nexo_design_key_urgent">紧急与逾期</string>
+    <string name="nexo_design_key_soon">即将到期</string>
+    <string name="nexo_design_key_done">已完成</string>
+    <string name="nexo_design_key_background">背景</string>
+    <string name="nexo_design_key_surface">表面（卡片）</string>
+    <string name="nexo_design_key_text">文字</string>
+    <string name="nexo_design_key_outline">轮廓</string>
+    <string name="nexo_design_preview">预览</string>
+    <string name="nexo_design_preview_button">保存</string>
+    <string name="nexo_design_preview_chip">笔记本</string>
+    <string name="nexo_design_preview_title">发送用户手册</string>
+    <string name="nexo_design_preview_detail">客户会议 · 第 3 页</string>
+    <string name="nexo_design_preview_late">已逾期</string>
+    <string name="nexo_design_preview_soon">明天</string>
+    <string name="nexo_design_preview_done">已完成</string>
+    <string name="nexo_design_preview_extra">#交付</string>
+</resources>

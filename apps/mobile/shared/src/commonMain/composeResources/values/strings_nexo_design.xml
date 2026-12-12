@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexo_design_palette">Colour palette</string>
+    <string name="nexo_design_palette_detail">Colours of the whole app: buttons, menus, tasks, the editor and the reader. Your pages keep their own paper and ink.</string>
+    <string name="nexo_design_palette_salvia">Sage</string>
+    <string name="nexo_design_palette_ocean">Ocean</string>
+    <string name="nexo_design_palette_indigo">Indigo</string>
+    <string name="nexo_design_palette_lavender">Lavender</string>
+    <string name="nexo_design_palette_rose">Rose</string>
+    <string name="nexo_design_palette_terracotta">Terracotta</string>
+    <string name="nexo_design_palette_amber">Amber</string>
+    <string name="nexo_design_palette_forest">Forest</string>
+    <string name="nexo_design_palette_graphite">Graphite</string>
+    <string name="nexo_design_palette_system">From the system</string>
+    <string name="nexo_design_palette_custom">Custom</string>
+    <string name="nexo_design_custom_title">Your colours: tap one to change it</string>
+    <string name="nexo_design_contrast_warning">The text colour is hard to read on the background or surface. Nexo uses a readable one where needed; pick a darker text or a lighter background.</string>
+    <string name="nexo_design_key_primary">Primary</string>
+    <string name="nexo_design_key_secondary">Secondary</string>
+    <string name="nexo_design_key_tertiary">Tertiary</string>
+    <string name="nexo_design_key_urgent">Urgent and overdue</string>
+    <string name="nexo_design_key_soon">Due soon</string>
+    <string name="nexo_design_key_done">Completed</string>
+    <string name="nexo_design_key_background">Background</string>
+    <string name="nexo_design_key_surface">Surface (cards)</string>
+    <string name="nexo_design_key_text">Text</string>
+    <string name="nexo_design_key_outline">Outline</string>
+    <string name="nexo_design_preview">Preview</string>
+    <string name="nexo_design_preview_button">Save</string>
+    <string name="nexo_design_preview_chip">Notebooks</string>
+    <string name="nexo_design_preview_title">Send user manual</string>
+    <string name="nexo_design_preview_detail">Client meeting · p. 3</string>
+    <string name="nexo_design_preview_late">Overdue</string>
+    <string name="nexo_design_preview_soon">Tomorrow</string>
+    <string name="nexo_design_preview_done">Done</string>
+    <string name="nexo_design_preview_extra">#deliverable</string>
+</resources>

@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import androidx.compose.foundation.Canvas
@@ -27,7 +28,9 @@ import java.util.Locale
 
 /** RGB selection preserves the brush's independently configured opacity. */
 @Composable
-internal fun BrushColorPicker(initial: Int, onDismiss: () -> Unit, onApply: (Int) -> Unit, onPickFromPage: (() -> Unit)? = null, paper: Boolean = false, onNamedApply: ((Int, String) -> Unit)? = null) {
+internal fun BrushColorPicker(initial: Int, onDismiss: () -> Unit, onApply: (Int) -> Unit, onPickFromPage: (() -> Unit)? = null, paper: Boolean = false, onNamedApply: ((Int, String) -> Unit)? = null,
+    /** Nexo: a theme colour being edited; titles the dialog and leaves out the opacity note. */
+    title: String? = null) {
     val hsv = remember(initial) { FloatArray(3).also { android.graphics.Color.colorToHSV(initial, it) } }
     // Saved, so a rotation keeps the colour being chosen.
     var hue by rememberSaveable(initial) { mutableFloatStateOf(hsv[0]) }
@@ -42,7 +45,7 @@ internal fun BrushColorPicker(initial: Int, onDismiss: () -> Unit, onApply: (Int
     val currentHue by rememberUpdatedState(hue)
     val fieldDescription = stringResource(R.string.brush_saturation_description)
     val hueDescription = stringResource(R.string.brush_hue_description)
-    AlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(if (paper) R.string.paper_colour_title else R.string.tools_custom_color)) }, text = {
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(title ?: stringResource(if (paper) R.string.paper_colour_title else R.string.tools_custom_color)) }, text = {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.brush_saturation_hint), fontSize = 12.sp)
             Canvas(Modifier.fillMaxWidth().height(170.dp)
@@ -87,7 +90,7 @@ internal fun BrushColorPicker(initial: Int, onDismiss: () -> Unit, onApply: (Int
             if (onNamedApply != null) OutlinedTextField(name, { name = it.replace('\n', ' ').take(24) }, label = { Text(stringResource(R.string.paper_colour_name_optional)) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("paper-colour-picker-name"))
             if (!valid) Text(stringResource(R.string.brush_hex_error), fontSize = 11.sp, color = MaterialTheme.colorScheme.error)
-            if (!paper) Text(stringResource(R.string.brush_opacity_kept), fontSize = 11.sp, color = ChromeMuted)
+            if (!paper && title == null) Text(stringResource(R.string.brush_opacity_kept), fontSize = 11.sp, color = ChromeMuted)
             if (onPickFromPage != null) OutlinedButton(onClick = onPickFromPage, modifier = Modifier.fillMaxWidth()) {
                 InkSymbol(InkIcon.Eyedropper, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.tools_pick_from_page))
             }
