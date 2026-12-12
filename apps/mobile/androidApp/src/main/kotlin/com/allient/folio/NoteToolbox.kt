@@ -1,3 +1,4 @@
+// Modified by Maldolabs for Nexo, a fork of Folio by Allient (Apache License 2.0).
 package com.allient.folio
 
 import kotlinx.coroutines.launch
@@ -100,6 +101,8 @@ internal fun NoteToolbox(
     laserButton: @Composable () -> Unit,
     // While the laser is on it is the tool in use, so no pen shows as selected.
     laserOn: Boolean,
+    // Nexo: pens hidden from the top bar stay off this bar too.
+    hidden: Set<String> = emptySet(),
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("note-toolbox", Context.MODE_PRIVATE) }
@@ -217,6 +220,7 @@ internal fun NoteToolbox(
                 // At most five brushes are visible; extra presets scroll inside this strip only.
                 // In the toolbox's own order, which a drag changes.
                 val shown = brushNames.mapNotNull { name -> brushes.firstOrNull { it.presetId == name } }.distinctBy { it.presetId }
+                    .filter { it.presetId !in hidden }.ifEmpty { brushes.filter { it.presetId !in hidden }.ifEmpty { brushes.take(1) } }
                 val brushListState = androidx.compose.foundation.lazy.rememberLazyListState()
                 LaunchedEffect(selected.presetId) {
                     val index = shown.indexOfFirst { it.presetId == selected.presetId }
@@ -265,7 +269,7 @@ internal fun NoteToolbox(
                 }
                 val brushItem: @Composable (BrushStyle, Modifier) -> Unit = { brush, itemModifier ->
                     BrushPreset(brushLabel(brush), widthMillimetres(brush), brush.color, !laserOn && !selected.eraser && selected.presetId == brush.presetId, scale = scale,
-                        id = brush.presetId, glyph = brush.label, verticalDrag = vertical, onClick = {
+                        id = brush.presetId, glyph = brush.name, verticalDrag = vertical, onClick = {
                         if (!laserOn && !selected.eraser && selected.presetId == brush.presetId) panel = "brush" else onBrush(brush)
                     }, lifted = liftedId == brush.presetId, reorderable = false, modifier = itemModifier)
                 }
@@ -317,7 +321,7 @@ internal fun NoteToolbox(
             Text(stringResource(R.string.tools_size), fontSize = 13.sp)
             Slider(scale, { scale = it; persist() }, valueRange = .8f..1.2f)
             Text(stringResource(R.string.tools_brushes), fontSize = 14.sp)
-            brushes.forEach { brush -> Row(verticalAlignment = Alignment.CenterVertically) {
+            brushes.filter { it.presetId !in hidden }.forEach { brush -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(brush.presetId in brushNames, { checked -> brushNames = if (checked) brushNames + brush.presetId else brushNames - brush.presetId; persist() })
                 BrushGlyph(brush.name, brush.color, Modifier.size(22.dp, 26.dp)); Text(brushLabel(brush), Modifier.padding(start = 8.dp), fontSize = 13.sp)
             } }

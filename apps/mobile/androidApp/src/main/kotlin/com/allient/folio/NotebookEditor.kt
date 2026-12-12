@@ -2237,7 +2237,7 @@ internal fun NotebookEditor(
                                 "Ruler" -> { canvas?.flushInput(); rulerOn = !rulerOn }
                                 "Pages" -> { if (notebook.infiniteCanvas) sheet = "pins" else { focusMode = false; showPages = true } }
                                 else -> openToolPanel(when (tool) { "Templates" -> "templates"; "Share" -> "share & export"; else -> tool.lowercase(Locale.ROOT) })
-                            } }, onRestoreBrushes = brushState::restore,
+                            } }, onRestoreBrushes = brushState::restore, hidden = brushState.hidden,
                             brushSettings = { BrushSettings(selectedBrush, brushState.options, ::updateBrush, ::addBrush, ::deleteBrush, ::pickPageColor) },
                             widthMillimetres = { it.width },
                             laserOn = laser.on,
