@@ -39,4 +39,5 @@
     <string name="nexo_pref_pen_fields">A caneta escreve nos campos de texto</string>
     <string name="nexo_pref_pen_fields_detail">Tocar com a caneta em um nome, uma busca ou qualquer campo de texto abre uma faixa para escrever em vez do teclado. Com o dedo, o teclado continua aparecendo.</string>
     <string name="nexo_continue_open">Continuar escrevendo</string>
+    <string name="nexo_continue_reading">Continuar lendo</string>
 </resources>

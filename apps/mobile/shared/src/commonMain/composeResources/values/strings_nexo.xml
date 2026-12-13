@@ -40,4 +40,5 @@
     <string name="nexo_pref_pen_fields">Pen writes in text fields</string>
     <string name="nexo_pref_pen_fields_detail">A pen tap on a name, a search or any text field opens a writing pad instead of the keyboard. A finger tap still opens the keyboard.</string>
     <string name="nexo_continue_open">Keep writing</string>
+    <string name="nexo_continue_reading">Keep reading</string>
 </resources>

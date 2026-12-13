@@ -39,4 +39,5 @@
     <string name="nexo_pref_pen_fields">पेन से टेक्स्ट फ़ील्ड में लिखें</string>
     <string name="nexo_pref_pen_fields_detail">पेन से किसी नाम, खोज या टेक्स्ट फ़ील्ड पर टैप करने पर कीबोर्ड की जगह लिखने का पैड खुलता है। उंगली से टैप करने पर कीबोर्ड ही खुलता है।</string>
     <string name="nexo_continue_open">लिखना जारी रखें</string>
+    <string name="nexo_continue_reading">पढ़ना जारी रखें</string>
 </resources>

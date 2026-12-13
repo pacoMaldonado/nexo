@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import knotes.shared.generated.resources.Res
 import knotes.shared.generated.resources.nexo_continue
 import knotes.shared.generated.resources.nexo_continue_open
+import knotes.shared.generated.resources.nexo_continue_reading
 import org.jetbrains.compose.resources.stringResource
 
 /** One thing to pick up again: a notebook or canvas (drawn with its cover) or a book (its own cover image). */
@@ -83,7 +84,7 @@ private fun ContinueHero(item: ContinueItem, modifier: Modifier) {
                     Box(Modifier.fillMaxHeight().fillMaxWidth(done.coerceIn(0f, 1f)).background(c.primaryContainer))
                 }
             }
-            Text(stringResource(Res.string.nexo_continue_open), Modifier.padding(top = 14.dp).clip(RoundedCornerShape(20.dp)).background(c.primaryContainer)
+            Text(stringResource(if (item.key.startsWith("book-")) Res.string.nexo_continue_reading else Res.string.nexo_continue_open), Modifier.padding(top = 14.dp).clip(RoundedCornerShape(20.dp)).background(c.primaryContainer)
                 .padding(horizontal = 18.dp, vertical = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.onPrimaryContainer)
         }
         Box(Modifier.padding(start = 12.dp).width(96.dp).aspectRatio(.75f), contentAlignment = Alignment.Center) { item.cover(Modifier.fillMaxWidth()) }

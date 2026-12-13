@@ -536,8 +536,11 @@ fun NotebookHome(
                                         book.openedAt to ContinueItem("book-${book.id}", book.title, stringResource(Res.string.nexo_continue_read, "${(book.progress * 100).roundToInt()} %"), book.progress,
                                             { m -> Box(m.aspectRatio(.7f).shadow(3.dp, RoundedCornerShape(3.dp, 6.dp, 6.dp, 3.dp)).clip(RoundedCornerShape(3.dp, 6.dp, 6.dp, 3.dp)).background(Color(0xFFF4F4F2))) { bookCover(book.id, Modifier.fillMaxSize()) } }) { onOpenBook(book.id) }
                                     }
-                                    ContinueSection((noteItems + bookItems).sortedByDescending { it.first }.take(2).map { it.second }, style.accent, Modifier.padding(top = 4.dp, bottom = 8.dp))
-                                    homeToday?.invoke(Modifier.padding(top = 8.dp, bottom = 8.dp))
+                                    // One above the other: a grid item stacks its children, so without the column Today covered Continue.
+                                    Column(Modifier.fillMaxWidth()) {
+                                        ContinueSection((noteItems + bookItems).sortedByDescending { it.first }.take(2).map { it.second }, style.accent, Modifier.padding(top = 4.dp, bottom = 8.dp))
+                                        homeToday?.invoke(Modifier.padding(top = 8.dp, bottom = 8.dp))
+                                    }
                                 }
                                 sections.forEach { section ->
                                     val limit = if (grid) columns else columns * 4
