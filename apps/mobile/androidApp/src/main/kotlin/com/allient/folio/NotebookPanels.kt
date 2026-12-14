@@ -221,6 +221,7 @@ internal fun NotebookPageManager(
                             NotebookPageThumbnail(page, Modifier.width(48.dp).aspectRatio(1f / pageHeightRatio(notebook.widePageAspect ?: 0f)).clip(RoundedCornerShape(6.dp)), pageAspect = notebook.widePageAspect)
                             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                                 Text(stringResource(if (page.id == currentPageId) R.string.panel_page_current else R.string.panel_page_number, index + 1), fontSize = 14.sp, color = ChromeInk, fontWeight = FontWeight.Medium)
+                                if (com.maldolabs.nexo.templates.NexoSections.isSection(page.template)) com.maldolabs.nexo.templates.SectionRibbon(Modifier.padding(vertical = 2.dp))
                                 if (page.outline.isNotBlank()) Text(page.outline, fontSize = 12.sp, color = ChromeMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(pluralStringResource(R.plurals.panel_strokes, page.strokes.size, page.strokes.size), fontSize = 11.sp, color = ChromeMuted)
                             }
@@ -277,6 +278,8 @@ private fun PageManagerCard(page: NotebookPage, index: Int, selected: Boolean, o
         Column(Modifier.combinedClickable(role = Role.Button, onClick = onSelect, onLongClick = onLongPress).padding(7.dp).testTag("page-card-${index + 1}")) {
             Box {
                 NotebookPageThumbnail(page, Modifier.fillMaxWidth().aspectRatio(1f / pageHeightRatio(pageAspect ?: 0f)).clip(RoundedCornerShape(8.dp)), pageAspect = pageAspect)
+                // Nexo: dividers carry a ribbon, so the start of each section shows in the grid.
+                if (com.maldolabs.nexo.templates.NexoSections.isSection(page.template)) com.maldolabs.nexo.templates.SectionRibbon(Modifier.align(Alignment.BottomStart).padding(bottom = 10.dp))
                 if (checked != null) PageCheck(checked, Modifier.align(Alignment.TopEnd).padding(6.dp))
                 grip(Modifier.align(Alignment.TopStart))
             }
@@ -298,7 +301,7 @@ private fun PageManagerCard(page: NotebookPage, index: Int, selected: Boolean, o
 
 /** Page menu entries: the action ids go to the editor, the labels are resources. */
 private val pageActions = listOf("outline" to R.string.panel_edit_outline, "insert-before" to R.string.panel_insert_before,
-    "insert-after" to R.string.panel_insert_after, "duplicate" to R.string.panel_duplicate, "colour" to R.string.editor_page_colour,
+    "insert-after" to R.string.panel_insert_after, "insert-divider" to R.string.nexo_insert_divider_after, "duplicate" to R.string.panel_duplicate, "colour" to R.string.editor_page_colour,
     "move-up" to R.string.panel_move_earlier, "move-down" to R.string.panel_move_later, "delete" to R.string.tools_delete)
 
 private fun pageActionEnabled(action: String, index: Int, pageCount: Int): Boolean = when (action) {

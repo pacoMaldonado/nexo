@@ -43,4 +43,11 @@
     <string name="nexo_paper_header_title">शीर्षक और तारीख</string>
     <string name="nexo_paper_header_date">केवल तारीख</string>
     <string name="nexo_paper_header_open">खुला</string>
+    <string name="nexo_section_band">पट्टी</string>
+    <string name="nexo_section_meeting">बैठक</string>
+    <string name="nexo_section_tab">टैब</string>
+    <string name="nexo_section_number">संख्या</string>
+    <string name="nexo_section_card">कार्ड</string>
+    <string name="nexo_section_shapes">आकृतियाँ</string>
+    <string name="nexo_section_shelf">विभाजक</string>
 </resources>

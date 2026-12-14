@@ -44,4 +44,11 @@
     <string name="nexo_paper_header_title">Title and date</string>
     <string name="nexo_paper_header_date">Date only</string>
     <string name="nexo_paper_header_open">Open</string>
+    <string name="nexo_section_band">Band</string>
+    <string name="nexo_section_meeting">Meeting</string>
+    <string name="nexo_section_tab">Tab</string>
+    <string name="nexo_section_number">Number</string>
+    <string name="nexo_section_card">Card</string>
+    <string name="nexo_section_shapes">Shapes</string>
+    <string name="nexo_section_shelf">Dividers</string>
 </resources>

@@ -43,4 +43,11 @@
     <string name="nexo_paper_header_title">Título e data</string>
     <string name="nexo_paper_header_date">Só data</string>
     <string name="nexo_paper_header_open">Livre</string>
+    <string name="nexo_section_band">Faixa</string>
+    <string name="nexo_section_meeting">Reunião</string>
+    <string name="nexo_section_tab">Aba</string>
+    <string name="nexo_section_number">Número</string>
+    <string name="nexo_section_card">Cartão</string>
+    <string name="nexo_section_shapes">Formas</string>
+    <string name="nexo_section_shelf">Divisórias</string>
 </resources>

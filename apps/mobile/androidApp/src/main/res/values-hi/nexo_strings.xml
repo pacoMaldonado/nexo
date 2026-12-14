@@ -39,4 +39,15 @@
     <string name="nexo_zoom_unlock_action">अनलॉक</string>
     <string name="nexo_zoom_lock_panel">ज़ूम 100 % पर लॉक करें</string>
     <string name="nexo_zoom_lock_panel_detail">पेज पूरी चौड़ाई में रहता है; टिका हाथ उसे ज़ूम या खिसका नहीं सकता।</string>
+    <string name="nexo_section_badge">खंड</string>
+    <string name="nexo_insert_divider_after">बाद में विभाजक जोड़ें</string>
+    <string name="nexo_divider">खंड विभाजक</string>
+    <string name="nexo_divider_detail">एक पेज जो बताता है कि नई बैठक या विषय कहाँ से शुरू होता है</string>
+    <string name="nexo_divider_new">नया विभाजक</string>
+    <string name="nexo_divider_after">इस पेज के बाद</string>
+    <string name="nexo_divider_before">इस पेज से पहले</string>
+    <string name="nexo_divider_end">अंत में</string>
+    <string name="nexo_divider_insert">विभाजक जोड़ें</string>
+    <string name="nexo_divider_design">डिज़ाइन</string>
+    <string name="nexo_divider_colour">रंग</string>
 </resources>

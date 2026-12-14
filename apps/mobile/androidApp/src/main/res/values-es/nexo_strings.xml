@@ -39,4 +39,15 @@
     <string name="nexo_zoom_unlock_action">Desbloquear</string>
     <string name="nexo_zoom_lock_panel">Bloquear zoom en 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">La hoja ocupa todo el ancho; la mano apoyada ya no la acerca ni la mueve.</string>
+    <string name="nexo_section_badge">Sección</string>
+    <string name="nexo_insert_divider_after">Insertar separador después</string>
+    <string name="nexo_divider">Separador de sección</string>
+    <string name="nexo_divider_detail">Una hoja que marca dónde empieza otra junta u otro tema</string>
+    <string name="nexo_divider_new">Nuevo separador</string>
+    <string name="nexo_divider_after">Después de esta</string>
+    <string name="nexo_divider_before">Antes de esta</string>
+    <string name="nexo_divider_end">Al final</string>
+    <string name="nexo_divider_insert">Insertar separador</string>
+    <string name="nexo_divider_design">Diseño</string>
+    <string name="nexo_divider_colour">Color</string>
 </resources>

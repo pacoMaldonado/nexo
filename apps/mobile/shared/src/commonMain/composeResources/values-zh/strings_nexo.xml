@@ -43,4 +43,11 @@
     <string name="nexo_paper_header_title">标题和日期</string>
     <string name="nexo_paper_header_date">仅日期</string>
     <string name="nexo_paper_header_open">空白</string>
+    <string name="nexo_section_band">色带</string>
+    <string name="nexo_section_meeting">会议</string>
+    <string name="nexo_section_tab">标签</string>
+    <string name="nexo_section_number">编号</string>
+    <string name="nexo_section_card">卡片</string>
+    <string name="nexo_section_shapes">形状</string>
+    <string name="nexo_section_shelf">分隔页</string>
 </resources>

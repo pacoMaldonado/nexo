@@ -61,9 +61,9 @@ internal fun ColumnScope.TemplatesPanel(
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val aspect = notebook.widePageAspect ?: 0f
     val shape = pageHeightRatio(aspect)
-    val tabs = listOf("Custom", com.maldolabs.nexo.templates.NexoPaper.SHELF, "Recent", "General", "Learn", "Planner", "Write", "Work", "Art")
+    val tabs = listOf("Custom", com.maldolabs.nexo.templates.NexoPaper.SHELF, com.maldolabs.nexo.templates.NexoSections.SHELF, "Recent", "General", "Learn", "Planner", "Write", "Work", "Art")
     val active = tab.takeIf { it in tabs } ?: "General"
-    var nexoColour by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parse(page.template)?.second?.id ?: com.maldolabs.nexo.templates.NexoPaper.WHITE) }
+    var nexoColour by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parse(page.template)?.second?.id ?: com.maldolabs.nexo.templates.NexoSections.parse(page.template)?.second?.id ?: com.maldolabs.nexo.templates.NexoPaper.WHITE) }
     var nexoHeader by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parts(page.template)?.header ?: com.maldolabs.nexo.templates.NexoPaper.TITLE) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     deleting?.let { id -> DeleteOwnTemplateDialog(onConfirm = { own.api.onDelete(id); deleting = null }, onDismiss = { deleting = null }) }
@@ -94,11 +94,13 @@ internal fun ColumnScope.TemplatesPanel(
                 }
             } else {
                 val nexo = active == com.maldolabs.nexo.templates.NexoPaper.SHELF
-                val shown = if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour, nexoHeader) else NotebookTemplateCatalog.inCategory(active, recent)
-                if (nexo) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-colours") {
+                // Nexo: the dividers' shelf shares the colour row.
+                val sections = active == com.maldolabs.nexo.templates.NexoSections.SHELF
+                val shown = if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour, nexoHeader) else if (sections) com.maldolabs.nexo.templates.NexoSections.shelf(nexoColour) else NotebookTemplateCatalog.inCategory(active, recent)
+                if (nexo || sections) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-colours") {
                     com.maldolabs.nexo.templates.NexoColourChips(nexoColour, MaterialTheme.colorScheme.primary) { colour ->
                         nexoColour = colour
-                        com.maldolabs.nexo.templates.NexoPaper.recoloured(page.template, colour)?.let(onBuiltIn)
+                        (com.maldolabs.nexo.templates.NexoPaper.recoloured(page.template, colour) ?: com.maldolabs.nexo.templates.NexoSections.recoloured(page.template, colour))?.let(onBuiltIn)
                     }
                 }
                 if (nexo) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-headers") {

@@ -207,6 +207,7 @@ internal fun NotebookEditor(
     var showBrush by remember { mutableStateOf(false) }
     /** Nexo: the pen bar editor (which pens the bar shows, add a pen). */
     var showPenBar by remember { mutableStateOf(false) }
+    var dividerSheet by remember { mutableStateOf(false) }
     var showPages by remember { mutableStateOf(false) }
     var focusMode by remember { mutableStateOf(startInFocusMode) }
     var pageLayout by remember { mutableStateOf(preferences.getString("pageLayout", "Single Page") ?: "Single Page") }
@@ -846,6 +847,23 @@ internal fun NotebookEditor(
         val moved = current.withPageMoved(id, to)
         if (moved !== current) changePages(moved, openPageId(current))
     }
+    /** Nexo: a divider page next to page [index] (or at the end); it keeps that page's paper colour and becomes the open page. */
+    fun insertDivider(index: Int, design: String, colour: String, place: com.maldolabs.nexo.templates.DividerPlace) {
+        val current = latestNotebook
+        if (current.infiniteCanvas || current.pages.isEmpty()) return
+        canvas?.flushInput()
+        val near = current.pages[index.coerceIn(0, current.pages.lastIndex)]
+        val added = near.blankLike().withoutTemplatePicture().copy(template = com.maldolabs.nexo.templates.NexoSections.id(design, colour))
+        val at = when (place) { com.maldolabs.nexo.templates.DividerPlace.After -> index + 1; com.maldolabs.nexo.templates.DividerPlace.Before -> index; com.maldolabs.nexo.templates.DividerPlace.End -> current.pages.size }
+        val target = at.coerceIn(0, current.pages.size)
+        pageFromTouch[0] = false
+        changePages(current.withPageInserted(target, added), added.id)
+        // As with a page pulled in at the end: the list shows the new page a frame later, then scrolls to it.
+        if (effectivePageLayout == "Scroll") scope.launch {
+            snapshotFlow { pageListState.layoutInfo.totalItemsCount }.first { it > current.pages.size }
+            pageListState.animateScrollToItem(target)
+        }
+    }
     fun pageAction(id: String, action: String) {
         val current = latestNotebook
         if (current.infiniteCanvas) { sheet = "pins"; return }
@@ -866,6 +884,8 @@ internal fun NotebookEditor(
                 val added = target.blankLike()
                 changePages(current.withPageInserted(if (action == "insert-before") index else index + 1, added), added.id)
             }
+            // Nexo: a section divider after this page, in the design and colour picked last.
+            "insert-divider" -> insertDivider(index, com.maldolabs.nexo.templates.DividerChoice.design(preferences), com.maldolabs.nexo.templates.DividerChoice.colour(preferences), com.maldolabs.nexo.templates.DividerPlace.After)
         }
     }
     fun editableLayer(id: String) = page.layers.any { it.id == id && it.visible && !it.locked }
@@ -1501,6 +1521,7 @@ internal fun NotebookEditor(
                         ToolAction(InkIcon.Text, stringResource(R.string.editor_rail_text)) { openToolPanel("text") }
                         ToolAction(InkIcon.Microphone, stringResource(R.string.editor_recordings)) { sheet = "recordings" }
                     }
+                    if (!notebook.infiniteCanvas) ToolAction(InkIcon.Template, stringResource(R.string.nexo_divider), stringResource(R.string.nexo_divider_detail)) { sheet = null; dividerSheet = true }
                     if (focusMode || floatingToolbar || "Table" !in toolbarTools) ToolAction(InkIcon.Table, stringResource(R.string.editor_rail_table), stringResource(R.string.editor_insert_table_detail)) { sheet = "table" }
                     if (focusMode || floatingToolbar || "Stickers" !in toolbarTools) ToolAction(InkIcon.Sticker, stringResource(R.string.editor_rail_stickers), stringResource(R.string.editor_stickers_detail)) { sheet = "stickers" }
                     if (focusMode || floatingToolbar || "Sticky" !in toolbarTools) ToolAction(InkIcon.Sticky, stringResource(R.string.editor_sticky_note), stringResource(R.string.editor_sticky_note_detail)) { addStickyNote() }
@@ -1740,6 +1761,9 @@ internal fun NotebookEditor(
             dismissButton = { TextButton(onClick = { confirmAllPages = null }) { Text(stringResource(R.string.editor_cancel)) } })
     }
     ownFlow.Dialogs()
+    if (dividerSheet) com.maldolabs.nexo.templates.SectionDividerSheet(preferences, notebook.widePageAspect, onInsert = { design, colour, place ->
+        dividerSheet = false; insertDivider(safeIndex, design, colour, place)
+    }, onDismiss = { dividerSheet = false })
     templatePdf?.let { uri ->
         val target = importPageId
         fun close() { templatePdf = null; importPageId = null }

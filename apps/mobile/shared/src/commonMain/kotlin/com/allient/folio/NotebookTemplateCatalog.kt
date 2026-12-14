@@ -67,7 +67,7 @@ object NotebookTemplateCatalog {
         NotebookTemplate("custom-grid", "Custom grid", "Legacy"),
         NotebookTemplate("custom-ruled", "Custom ruled", "Legacy"),
         NotebookTemplate("custom-dots", "Custom dots", "Legacy"),
-    ) + com.maldolabs.nexo.templates.NexoPaper.catalog
+    ) + com.maldolabs.nexo.templates.NexoPaper.catalog + com.maldolabs.nexo.templates.NexoSections.catalog
 
     fun inCategory(category: String, recentIds: List<String> = emptyList()): List<NotebookTemplate> = when (category) {
         "All" -> all

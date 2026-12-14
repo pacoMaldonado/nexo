@@ -39,4 +39,15 @@
     <string name="nexo_zoom_unlock_action">解锁</string>
     <string name="nexo_zoom_lock_panel">将缩放锁定为 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">页面保持全宽；搁在屏幕上的手不会再缩放或移动它。</string>
+    <string name="nexo_section_badge">分节</string>
+    <string name="nexo_insert_divider_after">在后面插入分隔页</string>
+    <string name="nexo_divider">分节分隔页</string>
+    <string name="nexo_divider_detail">标记另一场会议或另一个主题开始的页面</string>
+    <string name="nexo_divider_new">新分隔页</string>
+    <string name="nexo_divider_after">在此页之后</string>
+    <string name="nexo_divider_before">在此页之前</string>
+    <string name="nexo_divider_end">在末尾</string>
+    <string name="nexo_divider_insert">插入分隔页</string>
+    <string name="nexo_divider_design">样式</string>
+    <string name="nexo_divider_colour">颜色</string>
 </resources>

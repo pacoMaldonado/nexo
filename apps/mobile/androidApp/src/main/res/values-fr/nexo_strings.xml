@@ -39,4 +39,15 @@
     <string name="nexo_zoom_unlock_action">Déverrouiller</string>
     <string name="nexo_zoom_lock_panel">Verrouiller le zoom à 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">La page reste en pleine largeur ; une main posée ne la zoome ni ne la déplace plus.</string>
+    <string name="nexo_section_badge">Section</string>
+    <string name="nexo_insert_divider_after">Insérer un intercalaire après</string>
+    <string name="nexo_divider">Intercalaire</string>
+    <string name="nexo_divider_detail">Une page qui marque le début d\'une autre réunion ou d\'un autre sujet</string>
+    <string name="nexo_divider_new">Nouvel intercalaire</string>
+    <string name="nexo_divider_after">Après cette page</string>
+    <string name="nexo_divider_before">Avant cette page</string>
+    <string name="nexo_divider_end">À la fin</string>
+    <string name="nexo_divider_insert">Insérer l\'intercalaire</string>
+    <string name="nexo_divider_design">Modèle</string>
+    <string name="nexo_divider_colour">Couleur</string>
 </resources>

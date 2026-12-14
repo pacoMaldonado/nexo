@@ -39,4 +39,15 @@
     <string name="nexo_zoom_unlock_action">Entsperren</string>
     <string name="nexo_zoom_lock_panel">Zoom bei 100 % sperren</string>
     <string name="nexo_zoom_lock_panel_detail">Die Seite bleibt in voller Breite; eine aufliegende Hand zoomt oder verschiebt sie nicht mehr.</string>
+    <string name="nexo_section_badge">Abschnitt</string>
+    <string name="nexo_insert_divider_after">Trennblatt danach einfügen</string>
+    <string name="nexo_divider">Trennblatt</string>
+    <string name="nexo_divider_detail">Eine Seite, die zeigt, wo eine neue Besprechung oder ein neues Thema beginnt</string>
+    <string name="nexo_divider_new">Neues Trennblatt</string>
+    <string name="nexo_divider_after">Nach dieser Seite</string>
+    <string name="nexo_divider_before">Vor dieser Seite</string>
+    <string name="nexo_divider_end">Am Ende</string>
+    <string name="nexo_divider_insert">Trennblatt einfügen</string>
+    <string name="nexo_divider_design">Design</string>
+    <string name="nexo_divider_colour">Farbe</string>
 </resources>
