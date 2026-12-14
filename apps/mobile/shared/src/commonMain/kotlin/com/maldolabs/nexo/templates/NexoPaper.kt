@@ -24,6 +24,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import knotes.shared.generated.resources.nexo_paper_header_title
+import knotes.shared.generated.resources.nexo_paper_header_open
+import knotes.shared.generated.resources.nexo_paper_header_date
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.foundation.layout.heightIn
 import com.allient.folio.NotebookTemplate
 import knotes.shared.generated.resources.Res
 import knotes.shared.generated.resources.nexo_paper_blue
@@ -42,15 +49,25 @@ import org.jetbrains.compose.resources.stringResource
 @Immutable
 data class NexoColour(val id: String, val margin: Int, val strong: Int)
 
+/** The parts of a Nexo template id: its writing area, its header and its colour. */
+@Immutable
+data class NexoParts(val body: String, val header: String, val colour: NexoColour)
+
 /**
- * Nexo's page templates: a margin all round, a title box and a date box at the top and a writing area that is blank,
- * ruled, a grid or a fine grid. The margin is white or one of eight colours. A page stores the id
- * `nexo-<body>-<colour>`; versions that do not know it draw plain ruled paper, so nothing in the format changes.
+ * Nexo's page templates: a margin all round, a header and a writing area that is blank, ruled, a grid or a fine grid.
+ * The header is a title box and a date box ([TITLE]), only the date box in the corner ([DATE]) or nothing ([OPEN]).
+ * The margin is white or one of eight colours. A page stores the id `nexo-<body>-<colour>` (title header) or
+ * `nexo-<body>-<header>-<colour>`; versions that do not know it draw plain ruled paper, so nothing in the format changes.
  */
 object NexoPaper {
     const val SHELF = "Nexo"
     private const val PREFIX = "nexo-"
     const val WHITE = "white"
+    const val TITLE = "title"
+    const val DATE = "date"
+    const val OPEN = "open"
+
+    val headers = listOf(TITLE, DATE, OPEN)
 
     val bodies = listOf("blank", "lined", "grid", "grid-small")
     val colours = listOf(
@@ -66,25 +83,73 @@ object NexoPaper {
     )
     private val bodyNames = mapOf("blank" to "Blank", "lined" to "Ruled", "grid" to "Grid", "grid-small" to "Fine grid")
 
-    fun id(body: String, colour: String) = "$PREFIX$body-$colour"
+    /** The id of a Nexo page; the title header keeps the original id, so pages made before headers existed still match. */
+    fun id(body: String, colour: String, header: String = TITLE) = if (header == TITLE) "$PREFIX$body-$colour" else "$PREFIX$body-$header-$colour"
 
-    /** The body and colour of a Nexo template id, or null for any other template. */
-    fun parse(template: String): Pair<String, NexoColour>? {
+    /** The body, header and colour of a Nexo template id, or null for any other template. */
+    fun parts(template: String): NexoParts? {
         if (!template.startsWith(PREFIX)) return null
         val rest = template.removePrefix(PREFIX)
         val colour = colours.firstOrNull { rest.endsWith("-${it.id}") } ?: return null
-        val body = rest.removeSuffix("-${colour.id}").takeIf { it in bodies } ?: return null
-        return body to colour
+        val front = rest.removeSuffix("-${colour.id}")
+        val header = headers.firstOrNull { it != TITLE && front.endsWith("-$it") } ?: TITLE
+        val body = (if (header == TITLE) front else front.removeSuffix("-$header")).takeIf { it in bodies } ?: return null
+        return NexoParts(body, header, colour)
     }
 
-    /** Every Nexo template, for the catalogue (search, "All", names). */
-    val catalog: List<NotebookTemplate> = colours.flatMap { colour -> bodies.map { NotebookTemplate(id(it, colour.id), bodyNames.getValue(it), SHELF) } }
+    /** The body and colour of a Nexo template id, or null for any other template. */
+    fun parse(template: String): Pair<String, NexoColour>? = parts(template)?.let { it.body to it.colour }
 
-    /** The shelf as shown: the four bodies in [colour]. */
-    fun shelf(colour: String): List<NotebookTemplate> = bodies.map { body -> catalog.first { it.id == id(body, colour) } }
+    /** Every Nexo template, for the catalogue (search, "All", names). */
+    val catalog: List<NotebookTemplate> = colours.flatMap { colour -> headers.flatMap { header -> bodies.map { NotebookTemplate(id(it, colour.id, header), bodyNames.getValue(it), SHELF) } } }
+
+    /** The shelf as shown: the four bodies in [colour] with [header]. */
+    fun shelf(colour: String, header: String = TITLE): List<NotebookTemplate> = bodies.map { body -> catalog.first { it.id == id(body, colour, header) } }
 
     /** [template] in [colour] when it is a Nexo template, else null. */
-    fun recoloured(template: String, colour: String): String? = parse(template)?.let { (body, _) -> id(body, colour) }
+    fun recoloured(template: String, colour: String): String? = parts(template)?.let { id(it.body, colour, it.header) }
+
+    /** [template] with [header] when it is a Nexo template, else null. */
+    fun withHeader(template: String, header: String): String? = parts(template)?.let { id(it.body, it.colour.id, header) }
+}
+
+/**
+ * The header row above the Nexo shelf: title and date, date only, or open. Each choice shows a small page with that
+ * header, so it reads without its label.
+ */
+@Composable
+fun NexoHeaderChips(selected: String, accent: Color, onHeader: (String) -> Unit) {
+    val c = com.maldolabs.nexo.design.NexoTheme.colors
+    FlowRow(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        NexoPaper.headers.forEach { header ->
+            val on = header == selected
+            val name = stringResource(when (header) { NexoPaper.DATE -> Res.string.nexo_paper_header_date; NexoPaper.OPEN -> Res.string.nexo_paper_header_open; else -> Res.string.nexo_paper_header_title })
+            val line = c.onSurfaceVariant
+            androidx.compose.material3.Surface(
+                onClick = { onHeader(header) }, shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                color = if (on) c.secondaryContainer else Color.Transparent, contentColor = if (on) c.onSecondaryContainer else c.onSurface,
+                border = if (on) null else androidx.compose.foundation.BorderStroke(1.dp, c.outlineVariant),
+                modifier = Modifier.heightIn(min = 48.dp).semantics { this.selected = on; role = Role.RadioButton }.testTag("nexo-header-$header"),
+            ) {
+                androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(22.dp, 30.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp)).background(Color.White)
+                        .border(1.dp, if (on) accent else c.outlineVariant, androidx.compose.foundation.shape.RoundedCornerShape(3.dp)).drawBehind {
+                            val u = size.width / 22f
+                            val stroke = 1.2f * u
+                            fun box(x: Float, w: Float) = drawRoundRect(line, Offset(x * u, 3 * u), androidx.compose.ui.geometry.Size(w * u, 5 * u),
+                                androidx.compose.ui.geometry.CornerRadius(u, u), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                            if (header == NexoPaper.TITLE) box(3f, 10f)
+                            if (header != NexoPaper.OPEN) box(14.5f, 5f)
+                            val top = if (header == NexoPaper.OPEN) 5f else 11f
+                            var y = top
+                            while (y < 27f) { drawLine(line.copy(alpha = .45f), Offset(3 * u, y * u), Offset(19 * u, y * u), .8f * u); y += 3.5f }
+                        })
+                    androidx.compose.material3.Text(name, fontSize = 13.sp, maxLines = 1)
+                }
+            }
+        }
+    }
 }
 
 /** The colour row above the Nexo shelf: white and eight colours, each a disc split into its margin and strong tones. */

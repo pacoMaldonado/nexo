@@ -40,4 +40,7 @@
     <string name="nexo_pref_pen_fields_detail">Tocar con el lápiz un nombre, una búsqueda o cualquier campo de texto abre una franja para escribir en vez del teclado. Con el dedo sigue apareciendo el teclado.</string>
     <string name="nexo_continue_open">Seguir escribiendo</string>
     <string name="nexo_continue_reading">Seguir leyendo</string>
+    <string name="nexo_paper_header_title">Título y fecha</string>
+    <string name="nexo_paper_header_date">Solo fecha</string>
+    <string name="nexo_paper_header_open">Libre</string>
 </resources>

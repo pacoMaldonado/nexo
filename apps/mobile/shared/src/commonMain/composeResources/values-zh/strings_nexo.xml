@@ -40,4 +40,7 @@
     <string name="nexo_pref_pen_fields_detail">用笔点按名称、搜索或任何文本框时，会打开书写板而不是键盘。用手指点按仍会打开键盘。</string>
     <string name="nexo_continue_open">继续书写</string>
     <string name="nexo_continue_reading">继续阅读</string>
+    <string name="nexo_paper_header_title">标题和日期</string>
+    <string name="nexo_paper_header_date">仅日期</string>
+    <string name="nexo_paper_header_open">空白</string>
 </resources>

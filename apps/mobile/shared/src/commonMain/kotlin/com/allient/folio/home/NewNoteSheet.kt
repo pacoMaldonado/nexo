@@ -136,8 +136,9 @@ internal fun NewNoteSheet(
     val caption = NewNotePage.size(sizeId).let { stringResource(Res.string.new_note_shape_detail, it.id, if (landscape) it.heightMm else it.widthMm, if (landscape) it.widthMm else it.heightMm, orientation) }
     // Nexo's shelf shows its four pages in the colour picked above them; that colour stays while the sheet is open.
     var nexoColour by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parse(template)?.second?.id ?: com.maldolabs.nexo.templates.NexoPaper.WHITE) }
+    var nexoHeader by rememberSaveable { mutableStateOf(com.maldolabs.nexo.templates.NexoPaper.parts(template)?.header ?: com.maldolabs.nexo.templates.NexoPaper.TITLE) }
     val nexo = activeTab == com.maldolabs.nexo.templates.NexoPaper.SHELF
-    val shown = if (activeTab == "Custom") emptyList() else if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour) else NotebookTemplateCatalog.inCategory(activeTab)
+    val shown = if (activeTab == "Custom") emptyList() else if (nexo) com.maldolabs.nexo.templates.NexoPaper.shelf(nexoColour, nexoHeader) else NotebookTemplateCatalog.inCategory(activeTab)
     SheetScaffold(
         title = stringResource(Res.string.new_note_title), name = name, onName = onName, onClose = onClose, onCreate = onCreate,
         previewShape = shape, previewTag = "new-note-preview", previewDescription = stringResource(Res.string.new_note_preview),
@@ -168,6 +169,12 @@ internal fun NewNoteSheet(
                     com.maldolabs.nexo.templates.NexoColourChips(nexoColour, primary) { colour ->
                         nexoColour = colour
                         com.maldolabs.nexo.templates.NexoPaper.recoloured(template, colour)?.let(onTemplate)
+                    }
+                }
+                if (nexo) item(span = { GridItemSpan(maxLineSpan) }, key = "nexo-headers") {
+                    com.maldolabs.nexo.templates.NexoHeaderChips(nexoHeader, primary) { header ->
+                        nexoHeader = header
+                        com.maldolabs.nexo.templates.NexoPaper.withHeader(template, header)?.let(onTemplate)
                     }
                 }
                 items(shown, key = { it.id }) { paper ->

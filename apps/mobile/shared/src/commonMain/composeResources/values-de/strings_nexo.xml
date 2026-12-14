@@ -40,4 +40,7 @@
     <string name="nexo_pref_pen_fields_detail">Ein Tippen mit dem Stift auf einen Namen, eine Suche oder ein anderes Textfeld öffnet ein Schreibfeld statt der Tastatur. Mit dem Finger erscheint weiter die Tastatur.</string>
     <string name="nexo_continue_open">Weiterschreiben</string>
     <string name="nexo_continue_reading">Weiterlesen</string>
+    <string name="nexo_paper_header_title">Titel und Datum</string>
+    <string name="nexo_paper_header_date">Nur Datum</string>
+    <string name="nexo_paper_header_open">Frei</string>
 </resources>
