@@ -33,4 +33,10 @@
     <string name="nexo_editor_tools">Tools</string>
     <string name="nexo_editor_floating_toolbar">Floating toolbar</string>
     <string name="nexo_editor_floating_toolbar_detail">Pens and tools at the foot of the page, an Insert button and a tools menu. Off: pens on the top bar and the side rail.</string>
+    <string name="nexo_zoom_lock">Lock zoom</string>
+    <string name="nexo_zoom_unlock">Unlock zoom</string>
+    <string name="nexo_zoom_locked_notice">Zoom locked at 100 %</string>
+    <string name="nexo_zoom_unlock_action">Unlock</string>
+    <string name="nexo_zoom_lock_panel">Lock zoom at 100 %</string>
+    <string name="nexo_zoom_lock_panel_detail">The page stays full width; a resting hand can no longer zoom or move it.</string>
 </resources>

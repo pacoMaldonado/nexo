@@ -278,6 +278,11 @@ internal fun NotebookEditor(
     var floatingToolbar by remember { mutableStateOf(com.maldolabs.nexo.editor.FloatingToolbar.enabled(preferences)) }
     var toolsMenu by remember { mutableStateOf(false) }
     val floatInset = if (floatingToolbar && !focusMode) 76.dp else 0.dp
+    remember { com.maldolabs.nexo.editor.FloatingToolbar.addEverydayTools(context) }
+    // Nexo: the zoom lock keeps a notebook's pages at full width; a hand resting on the screen can no longer pinch them.
+    var zoomLocked by remember(notebook.id) { mutableStateOf(com.maldolabs.nexo.editor.ZoomLock.locked(preferences, notebook.id)) }
+    var zoomLockNotice by remember { mutableStateOf(false) }
+    val touchZoom = pinchToZoom && !zoomLocked
     var railOrder by remember { mutableStateOf(readRailOrder(preferences)) }
     var toolbarTools by remember {
         mutableStateOf(initialToolbarTools(preferences.getStringSet("toolbarTools", null)?.toSet(), preferences.getBoolean("toolbarBlockToolsAdded", false),
@@ -384,6 +389,18 @@ internal fun NotebookEditor(
         else preferences.getInt("page-width-portrait", 0).takeIf { it > 0 } ?: context.estimatedPortraitPageWidth(drawingViewportWidthPx)
     val panelXdpi = context.resources.displayMetrics.xdpi
     var zoom by remember(savedPage.id) { mutableFloatStateOf(1f) }
+    /** Back to the full-width view: the shared zoom of the Scroll layout and the page view's own. A canvas keeps its zoom. */
+    fun fullWidth() {
+        if (notebook.infiniteCanvas) return
+        documentZoom = 1f; documentPanX = 0f; zoom = 1f; canvas?.resetViewport()
+    }
+    fun setZoomLock(on: Boolean) {
+        canvas?.flushInput()
+        zoomLocked = on; com.maldolabs.nexo.editor.ZoomLock.save(preferences, notebook.id, on)
+        if (on) { fullWidth(); zoomLockNotice = true }
+    }
+    // A locked notebook opens (and turns pages) at full width, whatever zoom was saved or left from a rotation.
+    LaunchedEffect(zoomLocked, savedPage.id, canvas) { if (zoomLocked) fullWidth() }
     var viewportCenterX by remember(savedPage.id) { mutableFloatStateOf(.5f) }
     var viewportCenterY by remember(savedPage.id) { mutableFloatStateOf(.5f) }
     var pendingPin by remember { mutableStateOf<Offset?>(null) }
@@ -1586,8 +1603,10 @@ internal fun NotebookEditor(
                     ToolAction(InkIcon.Share, stringResource(R.string.editor_share_current_page)) { export("png", true) }
                 }
                 "zoom" -> {
+                    // Nexo: the same lock as the bars; picking a zoom level unlocks it first.
+                    ToolToggle(stringResource(R.string.nexo_zoom_lock_panel), stringResource(R.string.nexo_zoom_lock_panel_detail), zoomLocked, { setZoomLock(it) })
                     ZoomControls(zoom, if (notebook.infiniteCanvas) MIN_INFINITE_ZOOM else .25f,
-                        if (notebook.infiniteCanvas) CanvasZoomLevels else PageZoomLevels) { canvas?.setZoom(it) }
+                        if (notebook.infiniteCanvas) CanvasZoomLevels else PageZoomLevels) { if (zoomLocked) setZoomLock(false); canvas?.setZoom(it) }
                     if (notebook.infiniteCanvas) {
                         // Issue #14: the zoom every canvas opens at (unless it opens on a pin), saved in the editor preferences.
                         HorizontalDivider(Modifier.padding(top = 6.dp), color = ChromeLine)
@@ -1848,6 +1867,9 @@ internal fun NotebookEditor(
                     InkToolButton(InkIcon.Redo, stringResource(R.string.editor_redo), ::redo, enabled = redoStack.isNotEmpty(), tag = english.getString(R.string.editor_redo))
                     ChromeDivider()
                     }
+                    InkToolButton(if (zoomLocked) InkIcon.Lock else InkIcon.LockOpen, stringResource(if (zoomLocked) R.string.nexo_zoom_unlock else R.string.nexo_zoom_lock),
+                        { setZoomLock(!zoomLocked) }, selected = zoomLocked, tag = "zoom-lock")
+                    ChromeDivider()
                     if (!notebook.infiniteCanvas) {
                     val pageManagerLabel = stringResource(R.string.editor_page_manager_position, safeIndex + 1, notebook.pages.size)
                     InkToolButton(InkIcon.Previous, stringResource(R.string.editor_previous_page), { canvas?.flushInput(); pageIndex = safeIndex - 1 }, enabled = safeIndex > 0, buttonSize = 28.dp, tag = english.getString(R.string.editor_previous_page))
@@ -1861,7 +1883,7 @@ internal fun NotebookEditor(
                         Box {
                             InkToolButton(InkIcon.Tools, stringResource(R.string.nexo_editor_tools), { canvas?.flushInput(); toolsMenu = !toolsMenu }, selected = toolsMenu, tag = "editor-tools")
                             com.maldolabs.nexo.editor.ToolsMenu(toolsMenu, { toolsMenu = false },
-                                railItems().filter { it.id !in com.maldolabs.nexo.editor.FloatingToolbar.inPill }.sortedBy { railOrder.indexOf(it.id) }.map { it.id to it.content })
+                                railItems().filter { it.id !in com.maldolabs.nexo.editor.FloatingToolbar.inToolbox }.sortedBy { railOrder.indexOf(it.id) }.map { it.id to it.content })
                         }
                         InkToolButton(InkIcon.More, stringResource(R.string.editor_more), { openToolPanel("more") }, tag = "editor-more")
                     }
@@ -1900,7 +1922,7 @@ internal fun NotebookEditor(
                                 val pinchAnchor = remember(pageListState) { PinchListAnchor(pageListState) }
                                 fun zoomLimit(factor: Float) = (documentZoom * factor).coerceIn(.25f, 5f) / documentZoom
                                 LazyColumn(state = pageListState, modifier = Modifier.fillMaxSize().then(if (sharedZoom) Modifier.background(Color(PAGE_DESK_COLOR)) else Modifier)
-                                    .documentPinch(sharedZoom && pinchToZoom, ::zoomLimit, blocked = if (sharesPen) penState::blocks else null,
+                                    .documentPinch(sharedZoom && touchZoom, ::zoomLimit, blocked = if (sharesPen) penState::blocks else null,
                                         take = if (sharesPen) takeFingers else null, onPenCalledOff = { penState.displacedDown = true }) { factor, from, to ->
                                         // One relayout, with the point that was between the fingers left where they ended.
                                         val next = documentZoom * factor
@@ -1943,7 +1965,7 @@ internal fun NotebookEditor(
                                             tiltCurveEnabled = tiltCurveEnabled, tiltCurve = tiltCurve,
                                             mode = mode, shape = shape, shapeFilled = shapeFilled, shapeFillColor = shapeFillColor, shapeBorderNone = shapeBorderNone, shapeColor = shapeColor, shapeWidth = shapeWidth,
                                             shapeLineStyle = shapeLineStyle, fillColor = fillColor, eraserMode = eraserMode, eraserWidth = eraserWidth,
-                                            eraseActiveLayerOnly = eraseActiveLayerOnly, eraseHighlighterOnly = eraseHighlighterOnly, lassoKind = lassoKind, fingerDrawing = fingerDrawing, pinchToZoom = pinchToZoom,
+                                            eraseActiveLayerOnly = eraseActiveLayerOnly, eraseHighlighterOnly = eraseHighlighterOnly, lassoKind = lassoKind, fingerDrawing = fingerDrawing, pinchToZoom = touchZoom,
                                             penButtons = penButtons, onPenButton = { penButton(it) },
                                             holdForShapes = holdForShapes, scribbleErases = scribbleErases, unwritten = unwritten,
                                             activeLayerId = if (model.id == page.id) activeLayer else model.layers.takeIf { it.isNotEmpty() }?.let(::startLayer) ?: "ink",
@@ -2057,7 +2079,7 @@ internal fun NotebookEditor(
                                         view.taskMarks = taskMarks[page.id]
                                         view.onEraseFinished = { if (autoReturnToPen) { selectedBrush = previousPen; mode = CanvasMode.Write } }
                                         view.layers = page.layers; view.activeLayerId = activeLayer; view.template = page.template; view.paperColor = page.paperColor
-                                        view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = pinchToZoom
+                                        view.fingerDrawing = fingerDrawing; view.pinchToZoomEnabled = touchZoom
                                         view.penButtons = penButtons; view.onPenButton = { penButton(it) }
                                         view.holdForShapes = holdForShapes; view.scribbleErases = scribbleErases
                                         view.unwritten = unwritten
@@ -2285,21 +2307,32 @@ internal fun NotebookEditor(
                             }
                         }
                     }
-                    if (focusMode) {
-                        NoteToolbox(brushState.options, selectedBrush, { brush -> laser.on = false; selectedBrush = brush; mode = CanvasMode.Write; selectedIds = emptySet() },
+                    // Nexo: the full-screen toolbox is the everyday bar in the floating layout too (it keeps its place, pens and tools).
+                    if (focusMode || floatingToolbar) {
+                        NoteToolbox(brushState.options, selectedBrush, ::pickBrush,
                             onExit = { focusMode = false }, canUndo = undoStack.isNotEmpty(), canRedo = redoStack.isNotEmpty(),
                             onAction = { tool -> when (tool) {
                                 "Undo" -> undo(); "Redo" -> redo()
-                                "Eraser" -> { laser.on = false; if (selectedBrush.eraser) sheet = "eraser" else selectEraser() }
+                                "Eraser" -> eraserTap()
                                 // Same as the side rail: Lasso opens its options on a second tap, Shapes switches to drawing shapes.
-                                "Lasso" -> { canvas?.flushInput(); laser.on = false; if (mode == CanvasMode.Lasso) sheet = "lasso" else { mode = CanvasMode.Lasso; selectedIds = emptySet() } }
-                                "Shapes" -> { canvas?.flushInput(); laser.on = false; mode = CanvasMode.Shape; if (selectedBrush.eraser) selectedBrush = previousPen; selectedIds = emptySet(); sheet = "shapes" }
+                                "Lasso" -> lassoTap()
+                                "Shapes" -> shapesTap()
                                 "Page +" -> addPage()
                                 "Sticky" -> addStickyNote()
                                 "Ruler" -> { canvas?.flushInput(); rulerOn = !rulerOn }
                                 "Pages" -> { if (notebook.infiniteCanvas) sheet = "pins" else { focusMode = false; showPages = true } }
                                 else -> openToolPanel(when (tool) { "Templates" -> "templates"; "Share" -> "share & export"; else -> tool.lowercase(Locale.ROOT) })
                             } }, onRestoreBrushes = brushState::restore, hidden = brushState.hidden,
+                            focusMode = focusMode,
+                            selectedTool = { tool -> when (tool) {
+                                "Eraser" -> !laser.on && selectedBrush.eraser && mode == CanvasMode.Write
+                                "Lasso" -> mode == CanvasMode.Lasso || mode == CanvasMode.MoveSelection
+                                "Shapes" -> mode == CanvasMode.Shape
+                                else -> false
+                            } },
+                            penBarButton = { InkToolButton(InkIcon.PlusSmall, stringResource(R.string.nexo_pens_edit), { showPenBar = true }, buttonSize = 32.dp, tag = "edit-pen-bar") },
+                            lockButton = { InkToolButton(if (zoomLocked) InkIcon.Lock else InkIcon.LockOpen, stringResource(if (zoomLocked) R.string.nexo_zoom_unlock else R.string.nexo_zoom_lock),
+                                { setZoomLock(!zoomLocked) }, selected = zoomLocked, tag = "toolbox-zoom-lock") },
                             brushSettings = { BrushSettings(selectedBrush, brushState.options, ::updateBrush, ::addBrush, ::deleteBrush, ::pickPageColor) },
                             widthMillimetres = { it.width },
                             laserOn = laser.on,
@@ -2309,32 +2342,10 @@ internal fun NotebookEditor(
                                 }
                             })
                     }
-                    // Nexo: the floating layout's pill of pens and tools and its Insert button. Above the zoom window when it is open.
-                    if (floatingToolbar && !focusMode) androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-                        val lift = if (zoomBox != null) maxHeight * .4f else 0.dp
-                        val wide = maxWidth >= 600.dp
-                        com.maldolabs.nexo.editor.InsertButton(stringResource(R.string.editor_rail_insert), { canvas?.flushInput(); openToolPanel("insert") },
-                            Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = 16.dp + lift))
-                        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 88.dp, end = if (wide) 88.dp else 12.dp, bottom = 16.dp + lift),
-                            contentAlignment = if (wide) Alignment.Center else Alignment.CenterEnd) {
-                            com.maldolabs.nexo.editor.FloatingPenBar {
-                                BrushPresetBar(brushState.visible, selectedBrush.presetId, highlighted = !laser.on && !selectedBrush.eraser && mode == CanvasMode.Write && sheet == null,
-                                    reselectOpensSettings = mode == CanvasMode.Write && !laser.on, maxVisible = brushState.visible.size, settingsOpen = showBrush, onSettingsOpenChange = { showBrush = it },
-                                    onSelect = ::pickBrush, onMove = brushState::move, modifier = Modifier.weight(1f, fill = false)) {
-                                    BrushSettings(selectedBrush, brushState.options, ::updateBrush, ::addBrush, ::deleteBrush, ::pickPageColor)
-                                }
-                                InkToolButton(InkIcon.PlusSmall, stringResource(R.string.nexo_pens_edit), { showPenBar = true }, buttonSize = 28.dp, tag = "edit-pen-bar")
-                                ChromeDivider()
-                                InkToolButton(InkIcon.Eraser, stringResource(R.string.editor_eraser), ::eraserTap,
-                                    selected = selectedBrush.eraser && mode == CanvasMode.Write && sheet == null, buttonSize = 44.dp, tag = english.getString(R.string.editor_eraser))
-                                if ("Lasso" in toolbarTools) InkToolButton(InkIcon.Lasso, stringResource(R.string.editor_rail_lasso), ::lassoTap, selected = mode == CanvasMode.Lasso, buttonSize = 44.dp, tag = "Lasso")
-                                if ("Shapes" in toolbarTools) InkToolButton(InkIcon.Shapes, stringResource(R.string.editor_rail_shapes), ::shapesTap, selected = mode == CanvasMode.Shape, buttonSize = 44.dp, tag = "Shapes")
-                                ChromeDivider()
-                                InkToolButton(InkIcon.Undo, stringResource(R.string.editor_undo), ::undo, enabled = undoStack.isNotEmpty(), buttonSize = 44.dp, tag = english.getString(R.string.editor_undo))
-                                InkToolButton(InkIcon.Redo, stringResource(R.string.editor_redo), ::redo, enabled = redoStack.isNotEmpty(), buttonSize = 44.dp, tag = english.getString(R.string.editor_redo))
-                            }
-                        }
-                    }
+                    // Nexo: the zoom lock's notice, above the toolbox.
+                    if (zoomLockNotice) com.maldolabs.nexo.editor.ZoomLockNotice(stringResource(R.string.nexo_zoom_locked_notice), stringResource(R.string.nexo_zoom_unlock_action),
+                        onUnlock = { setZoomLock(false) }, onGone = { zoomLockNotice = false },
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp + floatInset))
                     if (recording) Surface(Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp + floatInset).widthIn(max = 420.dp).fillMaxWidth(),
                         color = Color.White, shape = RoundedCornerShape(16.dp), shadowElevation = 6.dp,
                         border = androidx.compose.foundation.BorderStroke(1.dp, ChromeLine)) {

@@ -53,7 +53,8 @@ private val toolboxTools = linkedMapOf(
     "Pages" to InkIcon.PageGrid, "Share" to InkIcon.Share, "Gestures" to InkIcon.Hand,
     "Table" to InkIcon.Table, "Stickers" to InkIcon.Sticker, "Sticky" to InkIcon.Sticky, "Ruler" to InkIcon.Ruler, "Laser" to InkIcon.Laser,
 )
-private val defaultTools = listOf("Undo", "Redo", "Eraser")
+// Nexo: the toolbox is the everyday bar too, so it comes with the lasso, shapes and Insert.
+private val defaultTools = listOf("Undo", "Redo", "Eraser", "Lasso", "Shapes", "Insert")
 
 /** Tool ids are saved in preferences and sent to the editor; only their labels are translated. */
 @StringRes private fun toolLabel(tool: String): Int = when (tool) {
@@ -105,13 +106,20 @@ internal fun NoteToolbox(
     laserOn: Boolean,
     // Nexo: pens hidden from the top bar stay off this bar too.
     hidden: Set<String> = emptySet(),
+    // Nexo: the toolbox is also the everyday bar. Outside full screen it has no exit button; [selectedTool] marks the tool
+    // in use (eraser, lasso, shapes), [penBarButton] follows the pens (choose or add pens) and [lockButton] (the zoom
+    // lock) stays on the bar whatever the toolbox lists.
+    focusMode: Boolean = true,
+    selectedTool: (String) -> Boolean = { false },
+    penBarButton: (@Composable () -> Unit)? = null,
+    lockButton: (@Composable () -> Unit)? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("note-toolbox", Context.MODE_PRIVATE) }
     var scenario by remember { mutableStateOf(prefs.getString("scenario", "Default") ?: "Default") }
     var names by remember { mutableStateOf((listOf("Default", "Meeting", "Sketching", "Journaling") + prefs.getStringSet("names", emptySet()).orEmpty().sorted()).distinct()) }
     fun toolsFor(name: String): List<String> = prefs.getString("tools-$name", null)?.split('|')?.filter { it in toolboxTools }
-        ?: when (name) { "Meeting" -> listOf("Undo", "Redo", "Lasso", "Text", "Pages"); "Sketching" -> listOf("Undo", "Redo", "Eraser", "Layers", "Shapes"); "Journaling" -> listOf("Undo", "Eraser", "Templates", "Page +"); else -> defaultTools }
+        ?: when (name) { "Meeting" -> listOf("Undo", "Redo", "Eraser", "Lasso", "Shapes", "Text", "Insert", "Pages"); "Sketching" -> listOf("Undo", "Redo", "Eraser", "Lasso", "Layers", "Shapes", "Insert"); "Journaling" -> listOf("Undo", "Eraser", "Lasso", "Shapes", "Templates", "Insert", "Page +"); else -> defaultTools }
     var tools by remember { mutableStateOf(toolsFor(scenario)) }
     var brushNames by remember { mutableStateOf(prefs.getString("brushes-$scenario", null)?.split('|')?.filter { name -> brushes.any { it.presetId == name } } ?: brushes.map { it.presetId }) }
     var knownBrushIds by remember { mutableStateOf(brushes.map { it.presetId }.toSet()) }
@@ -216,7 +224,7 @@ internal fun NoteToolbox(
                             dropTarget = dockAt(finger, currentArea, snapZone)
                         }
                     }, contentAlignment = Alignment.Center) { Text("⠿", color = ChromeMuted) }
-                InkToolButton(InkIcon.Collapse, stringResource(R.string.tools_exit_full_screen), onExit, tag = "Exit full screen")
+                if (focusMode) InkToolButton(InkIcon.Collapse, stringResource(R.string.tools_exit_full_screen), onExit, tag = "Exit full screen")
                 // Marks where the pens start; the matching line after them is below.
                 if (vertical) HorizontalDivider(Modifier.padding(vertical = 3.dp).width(24.dp), color = ChromeLine) else ChromeDivider()
                 // At most five brushes are visible; extra presets scroll inside this strip only.
@@ -282,9 +290,11 @@ internal fun NoteToolbox(
                     .horizontalFadeEdges(brushListState, shown.size > 5).then(reorder),
                     state = brushListState, userScrollEnabled = shown.size > 5 && liftedId == null, horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically) { items(shown, key = { it.presetId }) { brushItem(it, Modifier.animateItem()) } }
+                penBarButton?.invoke()
                 if (vertical) HorizontalDivider(Modifier.padding(vertical = 3.dp).width(24.dp), color = ChromeLine) else ChromeDivider()
                 tools.forEach { tool -> if (tool == "Laser") laserButton() else InkToolButton(toolboxTools.getValue(tool), stringResource(toolLabel(tool)), { onAction(tool) },
-                    enabled = when(tool) { "Undo" -> canUndo; "Redo" -> canRedo; else -> true }, tag = tool) }
+                    enabled = when(tool) { "Undo" -> canUndo; "Redo" -> canRedo; else -> true }, selected = selectedTool(tool), tag = tool) }
+                lockButton?.invoke()
                 Box {
                     InkToolButton(InkIcon.More, stringResource(R.string.tools_more_toolbar_options), { panel = "more" }, tag = "More toolbar options")
                     DropdownMenu(panel == "more", { panel = null }, modifier = Modifier.penPressureFilter()) {

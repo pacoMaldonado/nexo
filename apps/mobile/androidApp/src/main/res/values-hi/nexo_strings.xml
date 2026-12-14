@@ -33,4 +33,10 @@
     <string name="nexo_editor_tools">टूल</string>
     <string name="nexo_editor_floating_toolbar">तैरता टूलबार</string>
     <string name="nexo_editor_floating_toolbar_detail">पेन और टूल पेज के नीचे, एक जोड़ें बटन और टूल मेनू। बंद: पेन ऊपर की पट्टी पर और साइड रेल।</string>
+    <string name="nexo_zoom_lock">ज़ूम लॉक करें</string>
+    <string name="nexo_zoom_unlock">ज़ूम अनलॉक करें</string>
+    <string name="nexo_zoom_locked_notice">ज़ूम 100 % पर लॉक</string>
+    <string name="nexo_zoom_unlock_action">अनलॉक</string>
+    <string name="nexo_zoom_lock_panel">ज़ूम 100 % पर लॉक करें</string>
+    <string name="nexo_zoom_lock_panel_detail">पेज पूरी चौड़ाई में रहता है; टिका हाथ उसे ज़ूम या खिसका नहीं सकता।</string>
 </resources>

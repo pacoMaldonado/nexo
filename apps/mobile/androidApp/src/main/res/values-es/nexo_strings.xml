@@ -33,4 +33,10 @@
     <string name="nexo_editor_tools">Herramientas</string>
     <string name="nexo_editor_floating_toolbar">Barra flotante</string>
     <string name="nexo_editor_floating_toolbar_detail">Plumas y herramientas al pie de la página, un botón Insertar y un menú de herramientas. Desactivada: plumas en la barra superior y barra lateral.</string>
+    <string name="nexo_zoom_lock">Bloquear zoom</string>
+    <string name="nexo_zoom_unlock">Desbloquear zoom</string>
+    <string name="nexo_zoom_locked_notice">Zoom bloqueado en 100 %</string>
+    <string name="nexo_zoom_unlock_action">Desbloquear</string>
+    <string name="nexo_zoom_lock_panel">Bloquear zoom en 100 %</string>
+    <string name="nexo_zoom_lock_panel_detail">La hoja ocupa todo el ancho; la mano apoyada ya no la acerca ni la mueve.</string>
 </resources>

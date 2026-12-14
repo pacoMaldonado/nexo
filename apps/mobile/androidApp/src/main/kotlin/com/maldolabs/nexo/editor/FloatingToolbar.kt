@@ -1,39 +1,37 @@
 package com.maldolabs.nexo.editor
 
+import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.allient.folio.LucideGlyph
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Plus
-import com.maldolabs.nexo.design.NexoTheme
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 
 /**
- * The notebook editor's floating layout: pens and drawing tools in a pill at the foot of the page, an Insert button at the
- * bottom left, and the side rail's other tools in a menu on the top bar. The classic layout (pens on the top bar and the
- * side rail) stays one switch away in Customize toolbar.
+ * The notebook editor's floating layout: the full-screen toolbox (pens, eraser, lasso, shapes, undo, the zoom lock,
+ * Insert) stays on screen outside full screen too, and the side rail's other tools are in a menu on the top bar. The
+ * classic layout (pens on the top bar and the side rail) stays one switch away in Customize toolbar.
  */
 object FloatingToolbar {
     /** In the `editor` preferences; on by default. */
@@ -43,27 +41,55 @@ object FloatingToolbar {
 
     fun save(preferences: SharedPreferences, on: Boolean) = preferences.edit().putBoolean(KEY, on).apply()
 
-    /** Rail tools the pill or the Insert button already offer, so the tools menu leaves them out. */
-    val inPill = setOf("Lasso", "Shapes", "Insert")
+    /** Rail tools the toolbox already has, so the top bar's tools menu leaves them out. */
+    val inToolbox = setOf("Lasso", "Shapes", "Insert")
 
     /** Rail tools with a menu of their own (opened by a second tap): picking them keeps the tools menu open. */
     val ownMenu = setOf("Laser", "Beautify")
-}
 
-/** The pill of pens and tools. Its content is the same buttons the top bar uses, so they behave the same. */
-@Composable
-fun FloatingPenBar(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    Surface(modifier.testTag("floating-pen-bar"), shape = RoundedCornerShape(28.dp), color = NexoTheme.colors.surfaceContainer, shadowElevation = 6.dp) {
-        Row(Modifier.height(56.dp).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, content = content)
+    private const val TOOLS_ADDED = "nexo-toolbox-tools-added"
+    private val added = listOf("Lasso", "Shapes", "Insert")
+
+    /**
+     * Once per install: the toolboxes saved before the toolbox became the everyday bar get the lasso, shapes and Insert
+     * (after their own tools), so a saved bar is not left without them. Choices made after that are kept.
+     */
+    fun addEverydayTools(context: Context) {
+        val prefs = context.getSharedPreferences("note-toolbox", Context.MODE_PRIVATE)
+        if (prefs.getBoolean(TOOLS_ADDED, false)) return
+        val edit = prefs.edit()
+        prefs.all.keys.filter { it.startsWith("tools-") }.forEach { key ->
+            val tools = prefs.getString(key, null)?.split('|')?.filter { it.isNotEmpty() } ?: return@forEach
+            edit.putString(key, (tools + added.filterNot { it in tools }).joinToString("|"))
+        }
+        edit.putBoolean(TOOLS_ADDED, true).apply()
     }
 }
 
-/** The bottom-left + that opens the Insert panel. */
+/**
+ * The zoom lock: while on, a notebook page stays at its full-width zoom and two fingers (or a resting hand) can no
+ * longer pinch it. Kept per notebook in the `editor` preferences, so each notebook opens the way it was left.
+ */
+object ZoomLock {
+    private const val KEY = "nexo-zoom-locked"
+
+    fun locked(preferences: SharedPreferences, notebookId: String): Boolean = notebookId in preferences.getStringSet(KEY, emptySet()).orEmpty()
+
+    fun save(preferences: SharedPreferences, notebookId: String, on: Boolean) {
+        val ids = preferences.getStringSet(KEY, emptySet()).orEmpty()
+        preferences.edit().putStringSet(KEY, if (on) ids + notebookId else ids - notebookId).apply()
+    }
+}
+
+/** The short notice shown when the zoom is locked, with a way to unlock it again; it leaves by itself after 4 s. */
 @Composable
-fun InsertButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FloatingActionButton(onClick, modifier.testTag("editor-insert").semantics { contentDescription = label }, shape = RoundedCornerShape(18.dp),
-        containerColor = NexoTheme.colors.primaryContainer, contentColor = NexoTheme.colors.onPrimaryContainer) {
-        LucideGlyph(Lucide.Plus, Modifier.size(24.dp), NexoTheme.colors.onPrimaryContainer)
+fun ZoomLockNotice(text: String, action: String, onUnlock: () -> Unit, onGone: () -> Unit, modifier: Modifier = Modifier) {
+    LaunchedEffect(Unit) { delay(4_000); onGone() }
+    Surface(modifier.testTag("zoom-lock-notice"), shape = RoundedCornerShape(10.dp), color = Color(0xFF2B3138), shadowElevation = 6.dp) {
+        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text, color = Color(0xFFEEF2F6), fontSize = 13.sp)
+            TextButton(onClick = { onUnlock(); onGone() }) { Text(action, color = Color(0xFFA9CCEA)) }
+        }
     }
 }
 
