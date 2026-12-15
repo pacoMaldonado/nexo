@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">Trennblatt einfügen</string>
     <string name="nexo_divider_design">Design</string>
     <string name="nexo_divider_colour">Farbe</string>
+    <string name="nexo_elements">Elemente</string>
+    <string name="nexo_elements_detail">Fertige Teile für jede Seite. Es sind Striche wie alle anderen: mit dem Lasso verschieben, vergrößern oder kopieren.</string>
+    <string name="nexo_elements_nexo">Von Nexo</string>
+    <string name="nexo_elements_mine">Meine · %1$d</string>
+    <string name="nexo_elements_none">Noch keine eigenen Elemente. Umkreise etwas mit dem Lasso und wähle Mehr › Als Element speichern.</string>
+    <string name="nexo_element_attendees">Teilnehmerliste</string>
+    <string name="nexo_element_date_time">Datum und Uhrzeit</string>
+    <string name="nexo_element_box">Kasten</string>
+    <string name="nexo_element_title_line">Titelzeile</string>
+    <string name="nexo_element_number">Sitzungsnummer</string>
+    <string name="nexo_element_tasks">Aufgabenkästchen</string>
+    <string name="nexo_element_delete_question">%1$s löschen?</string>
+    <string name="nexo_element_delete_detail">Seiten, die es schon nutzen, behalten es.</string>
+    <string name="nexo_element_delete">Löschen</string>
+    <string name="nexo_element_save">Als Element speichern</string>
+    <string name="nexo_element_save_detail">Du findest es unter Einfügen › Elemente › Meine, bereit für jedes Notizbuch.</string>
+    <string name="nexo_element_name">Name</string>
+    <string name="nexo_element_shapes_only">Nur Linien und Kästen behalten, nicht das Geschriebene</string>
+    <string name="nexo_element_save_action">Speichern</string>
+    <string name="nexo_element_saved">Gespeichert unter Einfügen › Elemente › Meine.</string>
+    <string name="nexo_element_nothing">Nichts zu speichern: die Auswahl hat keine Linien oder Kästen.</string>
 </resources>

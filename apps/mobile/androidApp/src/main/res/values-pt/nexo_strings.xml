@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">Inserir divisória</string>
     <string name="nexo_divider_design">Modelo</string>
     <string name="nexo_divider_colour">Cor</string>
+    <string name="nexo_elements">Elementos</string>
+    <string name="nexo_elements_detail">Peças prontas para qualquer página. São traços como qualquer outro: mova, aumente ou copie com o laço.</string>
+    <string name="nexo_elements_nexo">Do Nexo</string>
+    <string name="nexo_elements_mine">Meus · %1$d</string>
+    <string name="nexo_elements_none">Ainda não há elementos seus. Circule algo com o laço e escolha Mais › Salvar como elemento.</string>
+    <string name="nexo_element_attendees">Lista de participantes</string>
+    <string name="nexo_element_date_time">Data e hora</string>
+    <string name="nexo_element_box">Quadro</string>
+    <string name="nexo_element_title_line">Linha de título</string>
+    <string name="nexo_element_number">Número da sessão</string>
+    <string name="nexo_element_tasks">Caixas de tarefas</string>
+    <string name="nexo_element_delete_question">Apagar %1$s?</string>
+    <string name="nexo_element_delete_detail">As páginas que já o usam o mantêm.</string>
+    <string name="nexo_element_delete">Apagar</string>
+    <string name="nexo_element_save">Salvar como elemento</string>
+    <string name="nexo_element_save_detail">Você o encontra em Inserir › Elementos › Meus, pronto para qualquer caderno.</string>
+    <string name="nexo_element_name">Nome</string>
+    <string name="nexo_element_shapes_only">Manter só as linhas e quadros, não o que está escrito</string>
+    <string name="nexo_element_save_action">Salvar</string>
+    <string name="nexo_element_saved">Salvo em Inserir › Elementos › Meus.</string>
+    <string name="nexo_element_nothing">Nada para salvar: a seleção não tem linhas nem quadros.</string>
 </resources>

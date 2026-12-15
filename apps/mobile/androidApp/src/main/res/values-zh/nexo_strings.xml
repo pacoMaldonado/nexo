@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">插入分隔页</string>
     <string name="nexo_divider_design">样式</string>
     <string name="nexo_divider_colour">颜色</string>
+    <string name="nexo_elements">元素</string>
+    <string name="nexo_elements_detail">可用于任何页面的现成部件。它们和其他笔画一样：用套索移动、放大或复制。</string>
+    <string name="nexo_elements_nexo">Nexo 自带</string>
+    <string name="nexo_elements_mine">我的 · %1$d</string>
+    <string name="nexo_elements_none">还没有你自己的元素。用套索圈选内容，然后选择 更多 › 存为元素。</string>
+    <string name="nexo_element_attendees">参会名单</string>
+    <string name="nexo_element_date_time">日期和时间</string>
+    <string name="nexo_element_box">方框</string>
+    <string name="nexo_element_title_line">标题线</string>
+    <string name="nexo_element_number">场次编号</string>
+    <string name="nexo_element_tasks">任务方框</string>
+    <string name="nexo_element_delete_question">删除 %1$s？</string>
+    <string name="nexo_element_delete_detail">已经使用它的页面会保留它。</string>
+    <string name="nexo_element_delete">删除</string>
+    <string name="nexo_element_save">存为元素</string>
+    <string name="nexo_element_save_detail">它会出现在 插入 › 元素 › 我的，可用于任何笔记本。</string>
+    <string name="nexo_element_name">名称</string>
+    <string name="nexo_element_shapes_only">只保留线条和方框，不保留书写内容</string>
+    <string name="nexo_element_save_action">保存</string>
+    <string name="nexo_element_saved">已保存到 插入 › 元素 › 我的。</string>
+    <string name="nexo_element_nothing">没有可保存的内容：所选内容没有线条或方框。</string>
 </resources>

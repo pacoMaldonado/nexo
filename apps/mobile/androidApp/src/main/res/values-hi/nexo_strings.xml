@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">विभाजक जोड़ें</string>
     <string name="nexo_divider_design">डिज़ाइन</string>
     <string name="nexo_divider_colour">रंग</string>
+    <string name="nexo_elements">तत्व</string>
+    <string name="nexo_elements_detail">किसी भी पेज के लिए तैयार टुकड़े। ये भी आम स्ट्रोक हैं: लैसो से हिलाएँ, बड़ा करें या कॉपी करें।</string>
+    <string name="nexo_elements_nexo">Nexo के</string>
+    <string name="nexo_elements_mine">मेरे · %1$d</string>
+    <string name="nexo_elements_none">अभी आपके अपने तत्व नहीं हैं। लैसो से कुछ घेरें और और › तत्व के रूप में सहेजें चुनें।</string>
+    <string name="nexo_element_attendees">उपस्थित सूची</string>
+    <string name="nexo_element_date_time">तारीख और समय</string>
+    <string name="nexo_element_box">बॉक्स</string>
+    <string name="nexo_element_title_line">शीर्षक रेखा</string>
+    <string name="nexo_element_number">सत्र संख्या</string>
+    <string name="nexo_element_tasks">कार्य बॉक्स</string>
+    <string name="nexo_element_delete_question">%1$s हटाएँ?</string>
+    <string name="nexo_element_delete_detail">जो पेज इसे पहले से उपयोग करते हैं, वे इसे रखते हैं।</string>
+    <string name="nexo_element_delete">हटाएँ</string>
+    <string name="nexo_element_save">तत्व के रूप में सहेजें</string>
+    <string name="nexo_element_save_detail">यह जोड़ें › तत्व › मेरे में मिलेगा, किसी भी नोटबुक के लिए तैयार।</string>
+    <string name="nexo_element_name">नाम</string>
+    <string name="nexo_element_shapes_only">केवल रेखाएँ और बॉक्स रखें, लिखा हुआ नहीं</string>
+    <string name="nexo_element_save_action">सहेजें</string>
+    <string name="nexo_element_saved">जोड़ें › तत्व › मेरे में सहेजा गया।</string>
+    <string name="nexo_element_nothing">सहेजने को कुछ नहीं: चयन में रेखाएँ या बॉक्स नहीं हैं।</string>
 </resources>

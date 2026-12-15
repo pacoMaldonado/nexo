@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">Insérer l\'intercalaire</string>
     <string name="nexo_divider_design">Modèle</string>
     <string name="nexo_divider_colour">Couleur</string>
+    <string name="nexo_elements">Éléments</string>
+    <string name="nexo_elements_detail">Des pièces prêtes pour n\'importe quelle page. Ce sont des traits comme les autres : déplacez-les, agrandissez-les ou copiez-les au lasso.</string>
+    <string name="nexo_elements_nexo">De Nexo</string>
+    <string name="nexo_elements_mine">Les miens · %1$d</string>
+    <string name="nexo_elements_none">Pas encore d\'éléments à vous. Entourez quelque chose au lasso et choisissez Plus › Enregistrer comme élément.</string>
+    <string name="nexo_element_attendees">Liste des participants</string>
+    <string name="nexo_element_date_time">Date et heure</string>
+    <string name="nexo_element_box">Cadre</string>
+    <string name="nexo_element_title_line">Ligne de titre</string>
+    <string name="nexo_element_number">Numéro de séance</string>
+    <string name="nexo_element_tasks">Cases de tâches</string>
+    <string name="nexo_element_delete_question">Supprimer %1$s ?</string>
+    <string name="nexo_element_delete_detail">Les pages qui l\'utilisent déjà le gardent.</string>
+    <string name="nexo_element_delete">Supprimer</string>
+    <string name="nexo_element_save">Enregistrer comme élément</string>
+    <string name="nexo_element_save_detail">Vous le trouverez dans Insérer › Éléments › Les miens, prêt pour tout carnet.</string>
+    <string name="nexo_element_name">Nom</string>
+    <string name="nexo_element_shapes_only">Garder seulement les lignes et les cadres, pas ce qui est écrit</string>
+    <string name="nexo_element_save_action">Enregistrer</string>
+    <string name="nexo_element_saved">Enregistré dans Insérer › Éléments › Les miens.</string>
+    <string name="nexo_element_nothing">Rien à enregistrer : la sélection n\'a ni lignes ni cadres.</string>
 </resources>

@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">Insertar separador</string>
     <string name="nexo_divider_design">Diseño</string>
     <string name="nexo_divider_colour">Color</string>
+    <string name="nexo_elements">Elementos</string>
+    <string name="nexo_elements_detail">Piezas listas para cualquier hoja. Son trazos como cualquier otro: muévelos, agrándalos o cópialos con el lazo.</string>
+    <string name="nexo_elements_nexo">De Nexo</string>
+    <string name="nexo_elements_mine">Míos · %1$d</string>
+    <string name="nexo_elements_none">Todavía no tienes elementos propios. Encierra algo con el lazo y elige Más › Guardar como elemento.</string>
+    <string name="nexo_element_attendees">Lista de asistentes</string>
+    <string name="nexo_element_date_time">Fecha y hora</string>
+    <string name="nexo_element_box">Recuadro</string>
+    <string name="nexo_element_title_line">Línea de título</string>
+    <string name="nexo_element_number">Número de sesión</string>
+    <string name="nexo_element_tasks">Casillas de tareas</string>
+    <string name="nexo_element_delete_question">¿Borrar %1$s?</string>
+    <string name="nexo_element_delete_detail">Las hojas que ya lo usan lo conservan.</string>
+    <string name="nexo_element_delete">Borrar</string>
+    <string name="nexo_element_save">Guardar como elemento</string>
+    <string name="nexo_element_save_detail">Lo encontrarás en Insertar › Elementos › Míos, listo para cualquier libreta.</string>
+    <string name="nexo_element_name">Nombre</string>
+    <string name="nexo_element_shapes_only">Quitar lo escrito encima (dejar solo las líneas y recuadros)</string>
+    <string name="nexo_element_save_action">Guardar</string>
+    <string name="nexo_element_saved">Guardado en Insertar › Elementos › Míos.</string>
+    <string name="nexo_element_nothing">No hay nada que guardar: la selección no tiene líneas ni recuadros.</string>
 </resources>

@@ -208,6 +208,9 @@ internal fun NotebookEditor(
     /** Nexo: the pen bar editor (which pens the bar shows, add a pen). */
     var showPenBar by remember { mutableStateOf(false) }
     var dividerSheet by remember { mutableStateOf(false) }
+    var elementsDialog by remember { mutableStateOf(false) }
+    var elementStrokes by remember { mutableStateOf<List<InkStroke>?>(null) }
+    val elementLibrary = remember { com.maldolabs.nexo.elements.ElementLibrary(context.applicationContext) }
     var showPages by remember { mutableStateOf(false) }
     var focusMode by remember { mutableStateOf(startInFocusMode) }
     var pageLayout by remember { mutableStateOf(preferences.getString("pageLayout", "Single Page") ?: "Single Page") }
@@ -907,6 +910,18 @@ internal fun NotebookEditor(
         if (!notebook.infiniteCanvas) { x = x.coerceIn(0f, (1f - width).coerceAtLeast(0f)); y = y.coerceIn(0f, (1f - height).coerceAtLeast(0f)) }
         return android.graphics.RectF(x, y, x + width, y + height)
     }
+    /** Nexo: puts [element] in the middle of the view on the active layer, selected, so it can be moved or resized at once. */
+    fun placeElement(element: com.maldolabs.nexo.elements.NexoElement) {
+        if (!requireEditableLayer()) return
+        canvas?.flushInput()
+        val box = placeBlock(element.width.coerceIn(.08f, .9f), element.aspect)
+        // Shapes take the pen in use (the eraser and highlighters give way to the shapes' colour); saved ink keeps its own.
+        val colour = if (selectedBrush.eraser || selectedBrush.name.contains("Highlight", true)) shapeColor else selectedBrush.color
+        // The built-in lines are a little finer than the shapes pen, so a list reads as paper, not as a drawing.
+        val unit = if (element.own) box.width() else (shapeWidth * .5f).coerceIn(.8f, 4f)
+        val added = element.strokes(box, colour, unit, activeLayer)
+        applyPage(page.copy(strokes = page.strokes + added)); selectedIds = added.map { it.id }.toSet(); mode = CanvasMode.Lasso
+    }
     /** A z just in front of the active layer's items under the ink, so a new sticker or note lands on top of them. */
     fun frontUnderInk(): Float = PageOrder.objects(page, activeLayer).map { PageOrder.z(it) }.filter { it < PageOrder.INK }.maxOrNull()
         ?.let { (it + PageOrder.INK) / 2f } ?: 0f
@@ -1253,6 +1268,8 @@ internal fun NotebookEditor(
                     }
                     Column {
                         ToolAction(InkIcon.Layers, stringResource(R.string.editor_move_to_layer)) { sheet = "selection layer" }
+                        // Nexo: keep the selection as an element for any page (Insert › Elements › Mine).
+                        ToolAction(InkIcon.Shapes, stringResource(R.string.nexo_element_save)) { canvas?.flushInput(); elementStrokes = page.strokes.filter { it.id in selectedIds }; sheet = null }
                         ToolAction(InkIcon.Tag, stringResource(R.string.editor_tag_selection)) { draft = ""; sheet = "tags" }
                         ToolAction(InkIcon.Close, stringResource(R.string.editor_deselect)) { selectedIds = emptySet(); if (mode == CanvasMode.MoveSelection) mode = CanvasMode.Lasso; sheet = null }
                     }
@@ -1522,6 +1539,7 @@ internal fun NotebookEditor(
                         ToolAction(InkIcon.Microphone, stringResource(R.string.editor_recordings)) { sheet = "recordings" }
                     }
                     if (!notebook.infiniteCanvas) ToolAction(InkIcon.Template, stringResource(R.string.nexo_divider), stringResource(R.string.nexo_divider_detail)) { sheet = null; dividerSheet = true }
+                    ToolAction(InkIcon.Shapes, stringResource(R.string.nexo_elements), stringResource(R.string.nexo_elements_detail)) { sheet = null; elementsDialog = true }
                     if (focusMode || floatingToolbar || "Table" !in toolbarTools) ToolAction(InkIcon.Table, stringResource(R.string.editor_rail_table), stringResource(R.string.editor_insert_table_detail)) { sheet = "table" }
                     if (focusMode || floatingToolbar || "Stickers" !in toolbarTools) ToolAction(InkIcon.Sticker, stringResource(R.string.editor_rail_stickers), stringResource(R.string.editor_stickers_detail)) { sheet = "stickers" }
                     if (focusMode || floatingToolbar || "Sticky" !in toolbarTools) ToolAction(InkIcon.Sticky, stringResource(R.string.editor_sticky_note), stringResource(R.string.editor_sticky_note_detail)) { addStickyNote() }
@@ -1761,6 +1779,14 @@ internal fun NotebookEditor(
             dismissButton = { TextButton(onClick = { confirmAllPages = null }) { Text(stringResource(R.string.editor_cancel)) } })
     }
     ownFlow.Dialogs()
+    if (elementsDialog) com.maldolabs.nexo.elements.ElementsDialog(elementLibrary, Color(if (selectedBrush.eraser) shapeColor else selectedBrush.color), onPick = { elementsDialog = false; placeElement(it) },
+        onDismiss = { elementsDialog = false })
+    elementStrokes?.let { strokes -> com.maldolabs.nexo.elements.SaveElementDialog(strokes.any { it.engine != "shape-v1" }, onSave = { name, shapesOnly ->
+        val w = (canvas?.width ?: drawingViewportWidthPx).coerceAtLeast(1).toFloat()
+        val h = w * (canvas?.pageAspect ?: 1.6f)
+        message = resources.getString(if (elementLibrary.save(name, strokes, w, h, shapesOnly)) R.string.nexo_element_saved else R.string.nexo_element_nothing)
+        elementStrokes = null
+    }, onDismiss = { elementStrokes = null }) }
     if (dividerSheet) com.maldolabs.nexo.templates.SectionDividerSheet(preferences, notebook.widePageAspect, onInsert = { design, colour, place ->
         dividerSheet = false; insertDivider(safeIndex, design, colour, place)
     }, onDismiss = { dividerSheet = false })

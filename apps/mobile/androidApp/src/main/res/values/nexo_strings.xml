@@ -50,4 +50,25 @@
     <string name="nexo_divider_insert">Insert divider</string>
     <string name="nexo_divider_design">Design</string>
     <string name="nexo_divider_colour">Colour</string>
+    <string name="nexo_elements">Elements</string>
+    <string name="nexo_elements_detail">Ready pieces for any page. They are lines like any other: move, resize or copy them with the lasso.</string>
+    <string name="nexo_elements_nexo">From Nexo</string>
+    <string name="nexo_elements_mine">Mine · %1$d</string>
+    <string name="nexo_elements_none">No elements of your own yet. Circle something with the lasso and choose More › Save as element.</string>
+    <string name="nexo_element_attendees">Attendee list</string>
+    <string name="nexo_element_date_time">Date and time</string>
+    <string name="nexo_element_box">Box</string>
+    <string name="nexo_element_title_line">Title line</string>
+    <string name="nexo_element_number">Session number</string>
+    <string name="nexo_element_tasks">Task boxes</string>
+    <string name="nexo_element_delete_question">Delete %1$s?</string>
+    <string name="nexo_element_delete_detail">Pages that already use it keep it.</string>
+    <string name="nexo_element_delete">Delete</string>
+    <string name="nexo_element_save">Save as element</string>
+    <string name="nexo_element_save_detail">You will find it in Insert › Elements › Mine, ready for any notebook.</string>
+    <string name="nexo_element_name">Name</string>
+    <string name="nexo_element_shapes_only">Keep only the lines and boxes, not what is written</string>
+    <string name="nexo_element_save_action">Save</string>
+    <string name="nexo_element_saved">Saved in Insert › Elements › Mine.</string>
+    <string name="nexo_element_nothing">Nothing to save: the selection has no lines or boxes.</string>
 </resources>
