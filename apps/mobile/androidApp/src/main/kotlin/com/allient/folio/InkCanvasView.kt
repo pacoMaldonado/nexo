@@ -1186,11 +1186,19 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.pointerCount == 0) return true
+        com.maldolabs.nexo.pen.PenTrace.event("canvas", event)
+        // Nexo: a two-finger touch (often the hand resting on the screen) ends with its gesture. Its last finger can lift,
+        // or the system can cancel it (HarmonyOS's palm rejection), through a branch that returns early (the one-finger
+        // scroll when finger drawing is off, the shared page gesture), which left this on: the next pen stroke was then
+        // ignored and had to be written again. A new first touch or a cancel always starts fresh.
+        if (multitouch && (event.actionMasked == MotionEvent.ACTION_DOWN || event.actionMasked == MotionEvent.ACTION_CANCEL)) {
+            multitouch = false; endPageDrag(false)
+        }
         val penTouching = (0 until event.pointerCount).any { isStylus(event.getToolType(it)) }
         if (penTouching) { penProximity.touched(event.eventTime); penButtonsChanged(event) }
         if (penTouching && event.actionMasked == MotionEvent.ACTION_DOWN) keepPenKeys()
         if (event.actionMasked == MotionEvent.ACTION_DOWN) palmGesture = !penTouching && penProximity.near(event.eventTime)
-        penState?.let { if (shareGesture(it, event, penTouching)) return true }
+        penState?.let { if (shareGesture(it, event, penTouching)) { com.maldolabs.nexo.pen.PenTrace.dropped("canvas", "taken by the shared page gesture", event); return true } }
         if (palmGesture && !penTouching) {
             if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) palmGesture = false
             return true
@@ -1314,6 +1322,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
         // pen), only that pointer is dropped: the stroke in progress stays.
         if (canceled && event.actionMasked == MotionEvent.ACTION_POINTER_UP && event.getPointerId(event.actionIndex) != activePointerId) return true
         if (event.actionMasked == MotionEvent.ACTION_CANCEL || canceled) {
+            com.maldolabs.nexo.pen.PenTrace.dropped("canvas", "gesture cancelled (system palm rejection or parent): stroke in progress removed (${activePoints.size} points)", event)
             abortGesture()
             if (penState == null) onVerticalFingerScrollEnd?.invoke()
             return true
@@ -1363,6 +1372,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             return true
         }
         if (multitouch) {
+            if (hasPen) com.maldolabs.nexo.pen.PenTrace.dropped("canvas", "two-finger gesture still running (pinch/scroll): pen ignored", event)
             if (event.actionMasked == MotionEvent.ACTION_UP) { multitouch = false; endPageDrag(true); if (penState == null) onVerticalFingerScrollEnd?.invoke() }
             return true
         }
@@ -1584,6 +1594,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
             if (point.x.isFinite() && point.y.isFinite()) lastPosition = point
             return
         }
+        if (drawingContact && !underWay && (raw <= contactAt || !raw.isFinite())) com.maldolabs.nexo.pen.PenTrace.note { "canvas: pen pressure %.3f under the start %.3f: not drawing yet".format(raw, contactAt) }
         if ((drawingContact && (raw <= contactAt || !raw.isFinite())) || !point.x.isFinite() || !point.y.isFinite() ||
             (!infiniteCanvas && !movingSelection && (point.x !in 0f..1f || point.y !in 0f..1f))) {
             // A faulty stylus can keep emitting MOVE after lift. Finish this drag once
@@ -2003,6 +2014,7 @@ internal class InkCanvasView(context: Context, onChanged: (List<InkStroke>) -> U
     }
     private fun commitSegment() {
         if (activePoints.isNotEmpty()) {
+            com.maldolabs.nexo.pen.PenTrace.note { "canvas: stroke kept, ${activePoints.size} points" }
             val committed = makeStroke(activePoints.toList())
             if (scribbleOut(committed)) return
             if (Build.VERSION.SDK_INT >= 29 && frontInk?.hasActive == true) frontInk?.finish(committed)

@@ -82,6 +82,7 @@ internal class PenPressureFilter(
 
     fun dispatch(event: MotionEvent, next: (MotionEvent) -> Boolean): Boolean {
         root?.let { com.maldolabs.nexo.penfields.PenFieldInput.onTouch(event, it()) }
+        com.maldolabs.nexo.pen.PenTrace.event("window", event)
         val tool = event.getToolType(0)
         val pen = tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER
         if (!pen || event.pointerCount != 1) {
@@ -91,7 +92,7 @@ internal class PenPressureFilter(
         // Nexo: a leaning pen reports less pressure, so it counts as touching sooner (com.maldolabs.nexo.pen.PenContact).
         val firm = event.pressure > com.maldolabs.nexo.pen.PenContact.start(PenSettings.threshold, event.getAxisValue(MotionEvent.AXIS_TILT))
         return when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { engaged = firm; if (firm) next(event) else true }
+            MotionEvent.ACTION_DOWN -> { engaged = firm; if (firm) next(event) else { com.maldolabs.nexo.pen.PenTrace.dropped("window", "pen too light to start, held back", event); true } }
             MotionEvent.ACTION_MOVE -> when {
                 engaged -> next(event)
                 firm -> {
@@ -100,9 +101,9 @@ internal class PenPressureFilter(
                     press.setAction(MotionEvent.ACTION_DOWN)
                     try { next(press) } finally { press.recycle() }
                 }
-                else -> true
+                else -> { com.maldolabs.nexo.pen.PenTrace.dropped("window", "pen still too light", event); true }
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { val was = engaged; engaged = false; if (was) next(event) else true }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { val was = engaged; engaged = false; if (was) next(event) else { com.maldolabs.nexo.pen.PenTrace.dropped("window", "pen lifted before pressing firmly enough: nothing drawn", event); true } }
             else -> next(event)
         }
     }
