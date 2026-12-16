@@ -282,7 +282,8 @@ internal fun NotebookEditor(
     var floatingToolbar by remember { mutableStateOf(com.maldolabs.nexo.editor.FloatingToolbar.enabled(preferences)) }
     var toolsMenu by remember { mutableStateOf(false) }
     val floatInset = if (floatingToolbar && !focusMode) 76.dp else 0.dp
-    remember { com.maldolabs.nexo.editor.FloatingToolbar.addEverydayTools(context) }
+    // Before the toolbox reads its saved tools, so it shows them on the first frame.
+    remember { com.maldolabs.nexo.editor.FloatingToolbar.addEverydayTools(context); true }
     // Nexo: the zoom lock keeps a notebook's pages at full width; a hand resting on the screen can no longer pinch them.
     var zoomLocked by remember(notebook.id) { mutableStateOf(com.maldolabs.nexo.editor.ZoomLock.locked(preferences, notebook.id)) }
     var zoomLockNotice by remember { mutableStateOf(false) }

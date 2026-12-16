@@ -35,9 +35,9 @@
     <string name="nexo_editor_floating_toolbar_detail">Stifte und Werkzeuge unten auf der Seite, eine Einfügen-Taste und ein Werkzeugmenü. Aus: Stifte oben und seitliche Leiste.</string>
     <string name="nexo_zoom_lock">Zoom sperren</string>
     <string name="nexo_zoom_unlock">Zoom entsperren</string>
-    <string name="nexo_zoom_locked_notice">Zoom bei 100 % gesperrt</string>
+    <string name="nexo_zoom_locked_notice" formatted="false">Zoom bei 100 % gesperrt</string>
     <string name="nexo_zoom_unlock_action">Entsperren</string>
-    <string name="nexo_zoom_lock_panel">Zoom bei 100 % sperren</string>
+    <string name="nexo_zoom_lock_panel" formatted="false">Zoom bei 100 % sperren</string>
     <string name="nexo_zoom_lock_panel_detail">Die Seite bleibt in voller Breite; eine aufliegende Hand zoomt oder verschiebt sie nicht mehr.</string>
     <string name="nexo_section_badge">Abschnitt</string>
     <string name="nexo_insert_divider_after">Trennblatt danach einfügen</string>

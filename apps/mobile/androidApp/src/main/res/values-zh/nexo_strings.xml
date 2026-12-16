@@ -35,9 +35,9 @@
     <string name="nexo_editor_floating_toolbar_detail">笔和工具位于页面底部，另有插入按钮和工具菜单。关闭时：笔在顶部栏，工具在侧边栏。</string>
     <string name="nexo_zoom_lock">锁定缩放</string>
     <string name="nexo_zoom_unlock">解锁缩放</string>
-    <string name="nexo_zoom_locked_notice">缩放已锁定为 100 %</string>
+    <string name="nexo_zoom_locked_notice" formatted="false">缩放已锁定为 100 %</string>
     <string name="nexo_zoom_unlock_action">解锁</string>
-    <string name="nexo_zoom_lock_panel">将缩放锁定为 100 %</string>
+    <string name="nexo_zoom_lock_panel" formatted="false">将缩放锁定为 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">页面保持全宽；搁在屏幕上的手不会再缩放或移动它。</string>
     <string name="nexo_section_badge">分节</string>
     <string name="nexo_insert_divider_after">在后面插入分隔页</string>

@@ -35,9 +35,9 @@
     <string name="nexo_editor_floating_toolbar_detail">Stylos et outils en bas de la page, un bouton Insérer et un menu d\'outils. Désactivée : stylos en haut et barre latérale.</string>
     <string name="nexo_zoom_lock">Verrouiller le zoom</string>
     <string name="nexo_zoom_unlock">Déverrouiller le zoom</string>
-    <string name="nexo_zoom_locked_notice">Zoom verrouillé à 100 %</string>
+    <string name="nexo_zoom_locked_notice" formatted="false">Zoom verrouillé à 100 %</string>
     <string name="nexo_zoom_unlock_action">Déverrouiller</string>
-    <string name="nexo_zoom_lock_panel">Verrouiller le zoom à 100 %</string>
+    <string name="nexo_zoom_lock_panel" formatted="false">Verrouiller le zoom à 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">La page reste en pleine largeur ; une main posée ne la zoome ni ne la déplace plus.</string>
     <string name="nexo_section_badge">Section</string>
     <string name="nexo_insert_divider_after">Insérer un intercalaire après</string>

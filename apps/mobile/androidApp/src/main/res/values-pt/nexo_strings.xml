@@ -35,9 +35,9 @@
     <string name="nexo_editor_floating_toolbar_detail">Canetas e ferramentas no pé da página, um botão Inserir e um menu de ferramentas. Desligada: canetas na barra superior e barra lateral.</string>
     <string name="nexo_zoom_lock">Bloquear zoom</string>
     <string name="nexo_zoom_unlock">Desbloquear zoom</string>
-    <string name="nexo_zoom_locked_notice">Zoom bloqueado em 100 %</string>
+    <string name="nexo_zoom_locked_notice" formatted="false">Zoom bloqueado em 100 %</string>
     <string name="nexo_zoom_unlock_action">Desbloquear</string>
-    <string name="nexo_zoom_lock_panel">Bloquear zoom em 100 %</string>
+    <string name="nexo_zoom_lock_panel" formatted="false">Bloquear zoom em 100 %</string>
     <string name="nexo_zoom_lock_panel_detail">A página ocupa toda a largura; a mão apoiada já não a aproxima nem a move.</string>
     <string name="nexo_section_badge">Seção</string>
     <string name="nexo_insert_divider_after">Inserir divisória depois</string>
